@@ -1,0 +1,24 @@
+html{scroll-padding-top:10px;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(86px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.appbar,.dock,.appbar a,.appbar button,.dock a{display:flex;align-items:center;text-decoration:none}
+.appbar{min-height:64px;gap:9px;padding:8px 0}
+.appbar a,.appbar button,#install button{justify-content:center;font:700 13px Manrope,sans-serif;color:var(--text);min-height:42px;min-width:42px;border:1px solid var(--line);border-radius:99px;background:none;cursor:pointer}
+.appbar .logo{font-size:clamp(14px,4.2vw,19px);letter-spacing:-.045em;border:none;gap:9px;margin-right:auto;line-height:1.15}
+.logo img{width:33px;height:33px;border-radius:50%}
+.appbar [hidden]{display:none}
+.appbar .agenda{padding:0 13px;color:var(--accent)}
+.dock{position:fixed;z-index:30;bottom:0;left:0;right:0;justify-content:center;gap:0;background:var(--background);border-top:1px solid var(--line);padding:5px env(safe-area-inset-right) calc(5px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.dock a{font:700 11px/1.25 Manrope,sans-serif;flex-direction:column;gap:5px;color:var(--muted);flex:1;justify-content:center;max-width:145px;height:55px}
+.dock a[aria-current],.dock a:hover,.appbar a:hover{color:var(--accent)}
+.dock a[aria-current] svg{stroke-width:2.3}
+.dock .talk svg{background:var(--accent);color:var(--dark-ink);box-sizing:content-box;padding:6px 14px;border-radius:32px;margin:-6px 0 -4px}
+.dock svg,.appbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#install{max-width:min(375px,90vw);margin:auto;padding:25px 24px;border:1px solid var(--line);background:var(--surface);border-radius:23px;color:var(--text)}
+#install h2{font-size:1.55rem;letter-spacing:-.04em}
+#install p{font-size:16px;line-height:1.5;margin:14px 0}
+#install button{background:var(--accent);color:var(--dark-ink);width:100%;font-size:15px}
+#install::backdrop{background:#0009}
+@media(max-width:600px){.hero{border-radius:22px}.hero-cta{border-radius:42px}.appbar{gap:6px}.appbar .agenda{padding:0 10px}.hero .hero-content{padding-top:21px}.hero .hero-desc{font-size:15px}.content{padding-block:30px}}
+@media(max-width:370px){.appbar .logo img{display:none}.appbar .logo{font-size:14px}.appbar .agenda{padding:0 7px}.appbar{gap:4px}}
+@media(display-mode:standalone){#setup{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
