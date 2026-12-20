@@ -1,0 +1,458 @@
+# Один файл на репозиторий. Проверки не получают прав на запись.
+name: Проверка сайта после публикации
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  site:
+    if: >-
+      github.event.repository.fork == false &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    concurrency:
+      group: public-site-${{ github.repository }}-${{ github.event_name }}
+      cancel-in-progress: true
+    steps:
+      - name: Проверить домены, страницы и ресурсы
+        shell: bash
+        env:
+          PAGES_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          PAGES_SHA: ${{ github.event.workflow_run.head_sha }}
+          PAGES_RUN: ${{ github.event.workflow_run.id }}
+          SITE_CONFIG: |
+            {
+              "treplevrobot-lang/kashtanka-artist-site": {
+                "domain": "kashtanka-artist.ru",
+                "pages_branch": "main",
+                "headings": {
+                  "/": "Робот Каштанка",
+                  "/en/": "Robot Kashtanka",
+                  "/press/": "Публикации",
+                  "/en/press/": "Press",
+                  "/creators/": "Создатели",
+                  "/en/creators/": "Creators",
+                  "/simulator.html": "Робот Каштанка",
+                  "/simulator-en.html": "Robot Kashtanka"
+                },
+                "required_assets": {
+                  "both": [
+                    "/landing.css",
+                    "/edition.css",
+                    "/masthead.js",
+                    "/character.webp",
+                    "/gallery.js"
+                  ],
+                  "ru": [
+                    "/entry.js"
+                  ],
+                  "en": [
+                    "/entry-en.js"
+                  ]
+                }
+              }
+            }
+        run: |
+          python3 -I - <<'PAGES_CHECK'
+          #!/usr/bin/env python3
+          """Read-only checks for a public GitHub Pages site. Python 3.10+ and curl 8."""
+          import argparse
+          import datetime as dt
+          import html
+          import json
+          import os
+          import re
+          import signal
+          import socket
+          import ssl
+          import subprocess
+          import sys
+          import tempfile
+          import time
+          import uuid
+          from dataclasses import dataclass
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit, urldefrag
+
+          REDIRECTS = {301, 302, 303, 307, 308}
+          LIMIT = 64
+          WARN_DAYS = 14
+          TIMEOUT = 12
+          MIME = {
+              "css": {"text/css"},
+              "js": {"text/javascript", "application/javascript", "application/x-javascript"},
+              "jpg": {"image/jpeg"}, "png": {"image/png"}, "webp": {"image/webp"},
+              "svg": {"image/svg+xml"}, "gif": {"image/gif"}, "avif": {"image/avif"},
+              "woff": {"font/woff", "application/font-woff", "application/x-font-woff", "application/octet-stream"},
+              "woff2": {"font/woff2", "application/font-woff2", "application/octet-stream"},
+              "pdf": {"application/pdf"},
+          }
+          MIME.update(jpeg=MIME["jpg"], mjs=MIME["js"])
+          MAGIC = {
+              "woff": b"wOFF", "woff2": b"wOF2", "png": b"\x89PNG\r\n\x1a\n",
+              "jpg": b"\xff\xd8\xff", "jpeg": b"\xff\xd8\xff", "pdf": b"%PDF-", "gif": b"GIF8",
+          }
+
+
+          class Problem(Exception):
+              pass
+
+
+          def require(ok, why):
+              if not ok:
+                  raise Problem(why)
+
+
+          @dataclass(frozen=True)
+          class Reply:
+              code: int
+              mime: str = ""
+              body: bytes = b""
+              location: str = ""
+              protocol: str = ""
+
+
+          def fetch(url):
+              """One GET only. Inspect Location before making another request."""
+              with tempfile.TemporaryDirectory() as tmp:
+                  output = Path(tmp) / "body"
+                  args = ["curl", "-q", "--silent", "--show-error", "--globoff",
+                          "--proto", "=https,http", "--connect-timeout", "5", "--max-time", str(TIMEOUT),
+                          "--max-filesize", str(16 * 1024 * 1024), "--compressed",
+                          "--user-agent", "PagesPostDeploy/1.0", "--header", "Cache-Control: no-cache",
+                          "--output", str(output), "--write-out",
+                          "%{http_code}\n%{content_type}\n%{redirect_url}\n%{http_version}", "--url", url]
+                  # curl negotiates HTTP/2 over TLS when available. Never pass -k or -L.
+                  p = subprocess.run(args, capture_output=True, timeout=TIMEOUT + 3)
+                  if p.returncode:
+                      category = {6: "DNS", 7: "TCP", 16: "HTTP/2", 28: "тайм-аут", 35: "TLS",
+                                  60: "сертификат TLS", 63: "лимит размера", 92: "HTTP/2"}
+                      raise Problem(f"{category.get(p.returncode, 'curl')} ({p.returncode}) " +
+                                    p.stderr.decode("utf-8", "replace").strip()[:220])
+                  code, mime, location, version = p.stdout.decode("utf-8", "replace").split("\n", 3)
+                  return Reply(int(code), mime.split(";")[0].strip().lower(), output.read_bytes(),
+                               location, version)
+
+
+          def certificate(host):
+              """The default trust store, SNI and hostname validation apply to both names."""
+              ctx = ssl.create_default_context()
+              with socket.create_connection((host, 443), timeout=6) as tcp:
+                  with ctx.wrap_socket(tcp, server_hostname=host) as tls:
+                      until = ssl.cert_time_to_seconds(tls.getpeercert()["notAfter"])
+                      days = (until - time.time()) / 86400
+                      require(days > 0, "сертификат истёк")
+                      date = dt.datetime.fromtimestamp(until, dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+                      return f"{tls.version()} · до {date} · осталось {days:.1f} дн.", days < WARN_DAYS
+
+
+          def redirect(start, target, get):
+              """Follow only the two declared hosts. The target is checked as its own page."""
+              seen = set()
+              current = start
+              log = []
+              dest = urlsplit(target)
+              for _ in range(5):
+                  require(current not in seen, "цикл перенаправлений")
+                  seen.add(current)
+                  response = get(current)
+                  require(response.code in REDIRECTS and response.location,
+                          f"ожидался редирект, получен HTTP {response.code} на {current}")
+                  nxt = urljoin(current, response.location)
+                  u = urlsplit(nxt)
+                  require(u.netloc in {dest.netloc, "www." + dest.netloc}, "переход на другой хост")
+                  require(u.scheme in {"https", "http"} and
+                          not (current.startswith("https:") and u.scheme == "http"), "понижение HTTPS")
+                  require((u.path, u.query, u.fragment) == (dest.path, dest.query, dest.fragment),
+                          f"изменился путь или параметры, ожидался {target}")
+                  log.append(str(response.code))
+                  if nxt == target:
+                      return " → ".join(log + [target])
+                  current = nxt
+              raise Problem("больше пяти перенаправлений")
+
+
+          def ext(url):
+              return Path(urlsplit(url).path).suffix.lower().lstrip(".")
+
+
+          def check_asset(reply, kind):
+              require(reply.code == 200, f"HTTP {reply.code}, ожидался 200")
+              data = reply.body
+              require(data.strip(), "пустой файл")
+              require(reply.mime in MIME[kind], f"неверный Content-Type {reply.mime!r} для {kind}")
+              require(not re.search(br"<(?:!doctype\s+html|html\b|head\b|body\b)", data[:180].lower()),
+                      "вместо ресурса пришла HTML-страница")
+              if kind in MAGIC:
+                  require(data.startswith(MAGIC[kind]), f"неверная сигнатура {kind}")
+              if kind == "webp":
+                  require(data.startswith(b"RIFF") and data[8:12] == b"WEBP", "неверная сигнатура WebP")
+              if kind == "svg":
+                  require(b"<svg" in data[:2048].lower(), "в SVG нет элемента svg")
+              if kind == "avif":
+                  require(b"ftypavi" in data[:32], "неверная сигнатура AVIF")
+
+
+          class Page(HTMLParser):
+              def __init__(self, raw):
+                  super().__init__()
+                  self.lang = ""
+                  self.parts = {"title": [], "h1": []}
+                  self.active = None
+                  self.links = []
+                  self.assets = []
+                  self.feed(raw.decode("utf-8-sig"))
+                  self.close()
+
+              def handle_starttag(self, tag, attributes):
+                  a = {k: v or "" for k, v in attributes}
+                  if tag == "html":
+                      self.lang = a.get("lang", "").lower().split("-")[0]
+                  if tag in self.parts:
+                      self.active = tag
+                  if tag == "a" and a.get("href"):
+                      self.links.append((a["href"], (a.get("hreflang") or a.get("lang", "")).lower()))
+                  if tag in {"img", "script"} and a.get("src"):
+                      self.assets.append(a["src"])
+                  if tag == "link" and a.get("href") and {"stylesheet", "icon", "modulepreload"} & set(a.get("rel", "").lower().split()):
+                      self.assets.append(a["href"])
+
+              def handle_endtag(self, tag):
+                  if self.active == tag:
+                      self.active = None
+
+              def handle_data(self, data):
+                  if self.active:
+                      self.parts[self.active].append(data)
+
+              def content(self, tag):
+                  return " ".join(" ".join(self.parts[tag]).split())
+
+
+          def lang_for(path):
+              return "en" if path.startswith("/en/") or path.endswith("-en.html") else "ru"
+
+
+          def validate_page(reply, path, expected=None):
+              require(reply.code == 200, f"HTTP {reply.code}, ожидался 200")
+              require(reply.mime == "text/html", f"ожидался HTML, получен {reply.mime!r}")
+              page = Page(reply.body)
+              title, heading = page.content("title"), page.content("h1")
+              require(title and not re.search(r"\b404\b|page not found|file not found|страница не найдена",
+                                              f"{title} {heading}", re.I), "пустой title или скрытая 404")
+              require(page.lang == lang_for(path), f"lang={page.lang!r}, ожидался {lang_for(path)}")
+              if expected:
+                  require(heading.casefold() == expected.casefold(), f"ожидался H1 «{expected}»")
+              return page
+
+
+          def local_path(base, reference, *, link=False):
+              """Only static files on this origin. No third-party, admin, API or user actions."""
+              u = urlsplit(urldefrag(urljoin(base, reference))[0])
+              if u.scheme not in {"http", "https"} or u.netloc != urlsplit(base).netloc:
+                  return None
+              require(u.scheme == "https", "внутренний адрес использует HTTP")
+              if re.search(r"/(?:api|admin|kabinet|auth|logout|login|checkout|payment)(?:[./]|$)", u.path, re.I):
+                  return None
+              require(re.fullmatch(r"/[A-Za-z0-9._~/-]*", u.path) and not u.path.startswith("//"),
+                      "недопустимый локальный путь")
+              if link:
+                  # Only verify the static target, never replay query strings from navigation.
+                  return u.path if u.path.endswith(("/", ".html")) or ext(u.path) in MIME else None
+              require(ext(u.path) in MIME, f"неизвестный формат файла {u.path}")
+              require(re.fullmatch(r"[\w.=~&+-]{0,120}", u.query, re.ASCII), "необычные параметры ресурса")
+              return u.path + ("?" + u.query if u.query else "")
+
+
+          class Audit:
+              def __init__(self, site):
+                  self.site = site
+                  self.host = site["domain"]
+                  self.base = "https://" + self.host
+                  self.rows = []
+                  self.pages = dict(site["headings"])
+                  self.assets = set()
+                  self.cache = {}
+                  self.unreachable = 0
+
+              def get(self, url):
+                  if url not in self.cache:
+                      require(len(self.cache) < LIMIT, "превышен лимит адресов")
+                      self.cache[url] = fetch(url)
+                  return self.cache[url]
+
+              def record(self, label, fn, *args):
+                  try:
+                      result = fn(*args)
+                      info, warn = result if isinstance(result, tuple) else (result, False)
+                      self.rows.append(("WARN" if warn else "OK", label, info))
+                  except (Problem, OSError, ValueError, subprocess.SubprocessError) as e:
+                      self.rows.append(("FAIL", label, str(e)))
+
+              def home(self, path, page):
+                  base = self.base + path
+                  other, target = ("en", "/en/") if path == "/" else ("ru", "/")
+                  switch = False
+                  for href, lang in page.links:
+                      item = local_path(base, href, link=True)
+                      if not item:
+                          continue
+                      if item == target and lang == other:
+                          switch = True
+                      if ext(item) in MIME:
+                          self.assets.add(item)
+                      else:
+                          self.pages.setdefault(item, None)
+                  refs = {p for ref in page.assets if (p := local_path(base, ref))}
+                  self.assets.update(refs)
+                  required = self.site["required_assets"]
+                  missing = set(required["both"] + required.get(page.lang, [])) - {urlsplit(p).path for p in refs}
+                  require(not missing, "нет ссылок на " + ", ".join(sorted(missing)))
+                  require(switch, f"нет переключателя {other.upper()} → {target}")
+
+              def page(self, path):
+                  try:
+                      reply = self.get(self.base + path)
+                  except (Problem, OSError, subprocess.SubprocessError):
+                      if path in ("/", "/en/"):
+                          self.unreachable += 1
+                      raise
+                  page = validate_page(reply, path, self.pages[path])
+                  if path in ("/", "/en/"):
+                      self.home(path, page)
+                  return f"HTTP/{reply.protocol} 200 · {page.lang.upper()} · {self.pages[path] or 'HTML'}"
+
+              def asset(self, path):
+                  reply = self.get(self.base + path)
+                  kind = ext(path)
+                  check_asset(reply, kind)
+                  if kind == "css":
+                      for ref in re.findall(r"""url\(\s*['"]?([^'")\s]+)""", reply.body.decode("utf-8"), re.I):
+                          if ref.startswith(("#", "data:")):
+                              continue
+                          item = local_path(self.base + path, ref)
+                          if item and ext(item) != "css":
+                              self.assets.add(item)
+                  return f"200 · {reply.mime} · {len(reply.body):,} Б"
+
+              def negative(self):
+                  path = "/pages-missing-" + uuid.uuid4().hex + ".html"
+                  reply = self.get(self.base + path)
+                  require(reply.code == 404, f"HTTP {reply.code} вместо 404 на {path}")
+                  return f"404 · {path}"
+
+              def run(self):
+                  for host in (self.host, "www." + self.host):
+                      self.record("TLS " + host, certificate, host)
+                  deep = next(p for p in self.pages if p.startswith("/en/") and p != "/en/")
+                  for source, path in [("http://" + self.host, "/"), ("http://www." + self.host, "/"),
+                                       ("https://www." + self.host, "/"), ("https://www." + self.host, deep)]:
+                      self.record(source + path, redirect, source + path, self.base + path, self.get)
+                  for path in ("/", "/en/"):
+                      self.record(path, self.page, path)
+                  if self.unreachable == 2:
+                      self.rows.append(("FAIL", "Дальнейшие проверки", "нет соединения с обеими главными страницами"))
+                      return self.rows
+                  # Exactly one level of links from each homepage, plus required pages even if unlinked.
+                  for path in sorted(set(self.pages) - {"/", "/en/"})[:LIMIT]:
+                      self.record(path, self.page, path)
+                  self.record("Контроль 404", self.negative)
+                  css = {p for p in self.assets if ext(p) == "css"}
+                  for path in sorted(css)[:LIMIT]:
+                      self.record(path, self.asset, path)
+                  for path in sorted(self.assets - css)[:LIMIT]:
+                      self.record(path, self.asset, path)
+                  if len(self.pages) + len(self.assets) > LIMIT:
+                      self.rows.append(("FAIL", "Лимит", "слишком много локальных URL для одного запуска"))
+                  return self.rows
+
+
+          def clean(text):
+              return " ".join(str(text).split())[:400]
+
+
+          def summarize(site, rows, attempt, prior):
+              failed = [row for row in rows if row[0] == "FAIL"]
+              warnings = [row for row in rows if row[0] == "WARN"]
+              host = site["domain"]
+              lines = [f"## {host} · {'Есть ошибки' if failed else 'Проверка пройдена'}", "",
+                       f"Проверок {len(rows)} · ошибок {len(failed)} · предупреждений {len(warnings)} · попытка {attempt}"]
+              run = os.getenv("PAGES_RUN", "")
+              sha = os.getenv("PAGES_SHA", "")
+              if run.isdigit() and re.fullmatch("[0-9a-f]{40}", sha):
+                  lines.extend(["", f"[Публикация №{run}](https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run})"
+                                f" · {site['pages_branch']} · {sha[:12]}"])
+              if prior:
+                  lines.extend(["", "На предыдущих попытках были ошибки. Подробности в журнале шага."])
+              lines.extend(["", "| Итог | Адрес или проверка | Результат |", "|---|---|---|"])
+              for status, label, info in sorted(rows, key=lambda r: {"FAIL": 0, "WARN": 1, "OK": 2}[r[0]]):
+                  print(f"[{status}] {clean(label)} — {clean(info)}")
+                  cells = [html.escape(clean(s)).replace("|", "&#124;").replace(chr(96), "&#96;")
+                           for s in (status, label, info)]
+                  lines.append("| " + " | ".join(chr(96) + c + chr(96) for c in cells) + " |")
+                  if status != "OK" and os.getenv("GITHUB_ACTIONS") == "true":
+                      level = "error" if status == "FAIL" else "warning"
+                      msg = clean(f"{host} {label} — {info}").replace("%", "%25")
+                      print(f"::{level}::{msg}")
+              if os.getenv("GITHUB_STEP_SUMMARY"):
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                      f.write("\n".join(lines) + "\n")
+              return int(bool(failed))
+
+
+          class BudgetExceeded(Exception):
+              pass
+
+
+          def deadline(*_):
+              raise BudgetExceeded("превышен лимит одной попытки (130 секунд)")
+
+
+          def main():
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument("--repo", default=os.getenv("GITHUB_REPOSITORY", ""))
+              args = parser.parse_args()
+              sites = json.loads(os.environ["SITE_CONFIG"])
+              site = sites.get(args.repo.lower())
+              if not site:
+                  parser.error("Нужен известный --repo OWNER/REPO из sites.json")
+              if os.getenv("PAGES_BRANCH") and os.environ["PAGES_BRANCH"] != site["pages_branch"]:
+                  parser.error("Ветка публикации отличается от указанной в sites.json. Сверьте источник Pages.")
+              automatic = os.getenv("GITHUB_EVENT_NAME") == "workflow_run"
+              delays = (5, 15, 40) if automatic else (0,)
+              for attempt, delay in enumerate(delays, 1):
+                  if delay:
+                      time.sleep(delay)
+                  print(f"Попытка {attempt} · {site['domain']}", flush=True)
+                  audit = Audit(site)
+                  # Keep time for the final summary even if every network operation stalls.
+                  if hasattr(signal, "SIGALRM"):
+                      signal.signal(signal.SIGALRM, deadline)
+                      signal.alarm(130)
+                  try:
+                      rows = audit.run()
+                  except BudgetExceeded as e:
+                      rows = audit.rows + [("FAIL", "Тайм-аут", str(e))]
+                  finally:
+                      if hasattr(signal, "SIGALRM"):
+                          signal.alarm(0)
+                  errors = [r for r in rows if r[0] == "FAIL"]
+                  if not errors or attempt == len(delays):
+                      return summarize(site, rows, attempt, attempt > 1)
+                  for _, label, info in errors:
+                      print(f"[повтор] {clean(label)} — {clean(info)}", flush=True)
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
+          PAGES_CHECK
