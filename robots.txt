@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin
+Disallow: /en/admin
+Disallow: /api/
+Sitemap: https://kashtanka-artist.ru/sitemap.xml
