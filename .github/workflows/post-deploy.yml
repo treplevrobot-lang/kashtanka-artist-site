@@ -2,7 +2,7 @@
 name: Проверка сайта после публикации
 on:
   workflow_run:
-    workflows: ["pages build and deployment"]
+    workflows: ["pages-build-deployment"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -193,6 +193,10 @@ jobs:
               require(reply.mime in MIME[kind], f"неверный Content-Type {reply.mime!r} для {kind}")
               require(not re.search(br"<(?:!doctype\s+html|html\b|head\b|body\b)", data[:180].lower()),
                       "вместо ресурса пришла HTML-страница")
+              if kind in ("jpg", "jpeg") and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+                  require(len(data) > 20 and data[12:16] in (b"VP8 ", b"VP8L", b"VP8X")
+                          and len(data) == 8 + int.from_bytes(data[4:8], "little"), "повреждённый WebP")
+                  return "Расширение JPEG, содержимое WebP"
               if kind in MAGIC:
                   require(data.startswith(MAGIC[kind]), f"неверная сигнатура {kind}")
               if kind == "webp":
@@ -335,7 +339,9 @@ jobs:
               def asset(self, path):
                   reply = self.get(self.base + path)
                   kind = ext(path)
-                  check_asset(reply, kind)
+                  warning = check_asset(reply, kind)
+                  if warning:
+                      return f"200 · {warning}", True
                   if kind == "css":
                       for ref in re.findall(r"""url\(\s*['"]?([^'")\s]+)""", reply.body.decode("utf-8"), re.I):
                           if ref.startswith(("#", "data:")):
