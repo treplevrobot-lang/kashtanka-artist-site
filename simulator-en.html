@@ -193,6 +193,48 @@ textarea::placeholder{color:#807e75}
 #sheet .sound-keys{margin:13px auto 19px}
 #sheet .sound-keys button{height:54px;max-width:122px;width:30%}
 @media(prefers-reduced-motion:reduce){.sound-keys .key{transition:none}}
+#initial .play-text{display:flex;align-items:center;justify-content:space-around;gap:5px}
+#initial .play-text button{flex:1;font-size:14px;font-weight:700;min-height:38px;line-height:1.2;gap:6px;border:1px solid var(--line);border-radius:13px}
+#initial .play-text svg,.read-tools svg,.listen-take svg{height:16px;width:16px}
+.page-lines{margin:10px auto 22px;max-width:730px}
+.page-lines .dossier-find{margin:12px 0 2px}
+.page-lines .readings{margin-top:10px}
+.page-lines .piece{border-top:1px solid var(--line);padding:19px 0}
+.page-lines blockquote,.bubble .chekhov-text{display:block;margin:8px 0 12px;font:normal 22px/1.35 Georgia,"Times New Roman",serif;white-space:pre-wrap;user-select:text}
+.bubble .chekhov-text{margin-top:0}
+.bubble .by-text{display:block;font-size:12px;color:#625b52;line-height:1.45}
+.bubble .direction{font-weight:700;font-size:14px;display:block;padding:12px 0 5px;border-top:1px solid var(--line);margin-top:11px}
+.read-tools{display:flex;flex-wrap:wrap;gap:7px}
+.read-tools button,.bubble button.listen-take{border:1px solid var(--line);padding:7px 12px;min-height:38px;border-radius:12px;font-size:14px;gap:7px;font-weight:bold;min-width:0}
+.read-tools button.read-try,.bubble button.listen-take{background:var(--warm);border:0}
+.bubble button.listen-take{margin-top:12px}
+@media(max-width:360px){#initial .play-text button{font-size:13px}#initial .play-text svg{display:none}}
+/* Keep title and language selector on separate lines in the compact header. */
+.top .presence{display:contents}
+@media(max-width:839px), (max-height:539px){
+ #app.small header{--edge:clamp(10px,4.5vw,24px);--avatar-size:44px;--space:9px;--tool:42px;--row:72px;--tools:calc(var(--tool) * 2 + 6px);position:relative;height:calc(var(--row) + env(safe-area-inset-top));min-height:0;background:var(--paper);border-bottom:1px solid var(--line)}
+ #app.small header .photo,#app.small header .sub{display:none}
+ #app.small header .top{position:absolute;inset:env(safe-area-inset-top) var(--edge) 0;padding:0;display:flex;align-items:center;gap:6px;justify-content:end;pointer-events:none;z-index:2}
+ #app.small .top>.round{width:var(--tool);height:var(--tool);flex:none;pointer-events:auto}
+ #app.small .top .return{position:absolute;left:0}
+ #app.small .presence{position:absolute;display:flex;align-items:center;left:calc(var(--avatar-size) + var(--space));right:calc(var(--tools) + 6px);top:50%;height:27px;min-width:0;gap:6px}
+ #app.small .top .live{display:flex;min-width:0;margin:0;gap:6px;font-size:12px;font-weight:400;line-height:1.2}
+ #app.small .top .live .dot{width:6px;height:6px;flex:none}
+ #app.small #state{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #app.small #lang{position:static;display:inline-flex;align-items:center;justify-content:center;pointer-events:auto;flex:none;min-width:33px;height:28px;padding:0 5px!important;font:700 12px/1 Manrope,Arial,sans-serif!important;text-decoration:none;letter-spacing:.02em;color:#4a4844!important}
+ #app.small #lang:before{content:'';width:1px;height:11px;background:#ccc9c2;position:relative;left:-7px}
+ #app.small #head{position:absolute;top:calc(env(safe-area-inset-top) + var(--row) / 2);transform:translateY(-50%);left:var(--edge);width:calc(100% - var(--edge) * 2 - var(--tools) - 6px);height:var(--avatar-size);min-height:0;justify-content:start;align-items:center;flex-direction:row;gap:var(--space);padding:0;margin:0}
+ #app.small #head .face{height:var(--avatar-size);width:var(--avatar-size);flex:none}
+ #app.small #head>div:nth-child(2){position:absolute;top:0;left:calc(var(--avatar-size) + var(--space));right:0;min-width:0;margin:0;height:50%;display:flex;align-items:center}
+ #app.small #head h1{font:700 clamp(14px,4.35vw,18px)/1.2 Manrope,Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;align-self:center;margin:0;max-width:100%}
+ #app.small #head h1 span{display:inline}
+ #app.small .chat{margin-top:0;border-radius:0}
+ #app.small header:has(.return) #head{left:calc(var(--edge) + var(--avatar-size) + var(--space));width:calc(100% - var(--edge) * 2 - var(--tools) - 6px - var(--avatar-size) - var(--space))}
+ #app.small header:has(.return) #head>div:nth-child(2){left:0}
+ #app.small header:has(.return) #head .face{display:none}
+}
+@media(max-width:360px){#app.small header{--edge:11px;--avatar-size:38px;--tool:37px;--space:8px;--row:65px}#app.small .top .live{font-size:11px}#app.small #head h1{font-size:14px}}
+@media(max-height:540px){#app.small header{--row:60px;--avatar-size:39px;--tool:37px}}
 </style><meta name="referrer" content="no-referrer"><script id="tg-sdk" async src="https://telegram.org/js/telegram-web-app.js?65"></script><link rel="canonical" href="https://kashtanka-artist.ru/simulator-en.html">
 <link rel="alternate" hreflang="ru" href="https://kashtanka-artist.ru/simulator.html">
 <link rel="alternate" hreflang="en" href="https://kashtanka-artist.ru/simulator-en.html">
@@ -208,8 +250,8 @@ textarea::placeholder{color:#807e75}
 <body class="dog"><main id="app" class="welcome">
 <header>
 <div class="photo"></div>
-<div class="top"><div class="live"><i class="dot"></i><span id="state">Online</span></div>
-<a id="lang" style="color:inherit;font:600 13px sans-serif;text-decoration:none;padding:8px" href="./simulator.html">RU</a><button id="sound" class="round" aria-label="Read replies aloud"></button>
+<div class="top"><div class="presence"><div class="live"><i class="dot"></i><span id="state">Online</span></div>
+<a id="lang" hreflang="ru" style="color:inherit;font:600 13px sans-serif;text-decoration:none;padding:8px" href="./simulator.html">RU</a></div><button id="sound" class="round" aria-label="Read replies aloud"></button>
 <button id="menu" class="round" aria-label="Menu"></button></div>
 <button id="head" aria-label="About the character"><div class="face"></div><div><h1>Robot <span>Kashtanka</span></h1></div><div class="sub">Anton Chekhov</div></button>
 </header>
@@ -606,25 +648,79 @@ function playSound(what){
    for(let i=0;i<22;i++){const w=i*(roll?.028:.046)+i*i*(roll?.0018:0);note(roll?175+i:92+4*Math.sin(i/3),w,.11,.12);if(roll)tap(w,.05,.16)}
    return
  }
+ if(what==='distant'){
+   note(369.99,0,2.3,.16,367.4);note(740.8,0,1.45,.05,734);note(553.9,.16,2.25,.077,548);return
+ }
  if(what==='bell'){[0,.62].forEach(w=>{note(850,w,1.9);note(1555,w,1.2,.22);note(2320,w,.46,.12)});return}
  if(what==='steps'){[0,.19,.56,.75,1.13,1.32,1.7,1.89].forEach((w,i)=>{tap(w,.24,.89);note(i%2?175:132,w,.17,.48,72);note(630,w+.03,.084,.06)});return}
  if(what==='ball'){[0,.55,.95,1.24,1.46,1.61,1.71,1.79].forEach((w,i)=>{tap(w,.045,.58);note(240+w*11,w,.27,.68-i*.06,98);note(455,w,.09,.16)});return}
  let parts=({moon:[[50,0],[57,0],[66,.23],[69,.52],[73,1],[69,1.46],[64,1.95],[59,2.38],[62,2.38],[66,2.39]],soft:[[45,0],[52,.5],[59,1],[60,1.75],[55,2.4],[52,3.2],[48,3.2]],ink:[[52,0],[64,0],[62,.19],[68,.39],[63,.58],[46,.81],[59,.82],[71,1.2],[50,1.63],[54,1.63],[61,1.67]]})[what];
  if(parts)parts.forEach(([key,w])=>{let f=440*2**((key-69)/12);note(f,w,3,.32);note(f*2.002,w,1.55,.085);note(f*3.003,w,.98,.041);note(f*4.01,w,.55,.013);tap(w,.043,.1)});
 }
+let voiceRun=0,actingTimer=0;
+const performanceEN=true;
 function hush(){
- if(window.Android)Android.stopVoice();else if(window.speechSynthesis)speechSynthesis.cancel()
+ voiceRun++;clearTimeout(actingTimer);
+ if(window.Android&&typeof Android.stopVoice==='function')Android.stopVoice();
+ if(window.speechSynthesis)window.speechSynthesis.cancel()
 }
-function readAloud(text){
- const plain=text.replace(/[«»]/g,'').slice(0,1700);
- 
- if(!window.speechSynthesis)return toast("This device has no text-to-speech service");
+function stageVoice(){
+ if(!window.speechSynthesis)return null;
+ const desired=performanceEN?/^en/i:/^ru/i;
+ let v=window.speechSynthesis.getVoices().filter(v=>desired.test(v.lang));
+ const chosen=v.find(q=>q.voiceURI===store.stageVoice);
+ if(chosen)return chosen;
+ const male=performanceEN?/\b(Daniel|Alex|Oliver|Tom|David|Ryan|George|Aaron|Arthur|male)\b/i:/Pavel|Dmitr|Maxim|Yuri|Milov|Павел|Юрий|Дмитрий|Максим|Александр|\bmale\b/i;
+ return v.find(q=>q.localService&&male.test(q.name))||v.find(q=>q.localService)||v.find(q=>male.test(q.name))||v[0]||null
+}
+function readAloud(text,take=null){
+ if(!text)return;
  hush();
- const msg=new SpeechSynthesisUtterance(plain);
- msg.lang='en-GB';msg.rate=C.dog?1.02:.93;msg.pitch=C.dog?1.1:.88;
- const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(v.length)msg.voice=v.find(v=>v.localService)||v[0];
- msg.onerror=ev=>{if(!['interrupted','canceled'].includes(ev.error))toast("Check the English voice in your device settings")};
- speechSynthesis.speak(msg);
+ const seq=voiceRun,plain=text.replace(/[«»“”]/g,'').slice(0,1700);
+ if(window.Android&&typeof Android.speak==='function'&&(!window.speechSynthesis||!window.speechSynthesis.getVoices().length))return Android.speak(plain,C.dog);
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return toast(performanceEN?'No speech engine on this device':'На устройстве нет синтезатора речи');
+ const chosen=stageVoice(),actor=!C.dog;
+ let parts=take&&take.split>0?[text.slice(0,take.split),text.slice(take.split)]:take?[text]:actor?(plain.match(/[^.!?…\n]+[.!?…]*/g)||[plain]):[plain];
+ parts=parts.map(p=>p.trim()).filter(Boolean);
+ function act(i){
+  if(seq!==voiceRun||i>=parts.length)return;
+  let phrase=parts[i],msg=new SpeechSynthesisUtterance(phrase);
+  msg.lang=chosen?.lang||(performanceEN?'en-GB':'ru-RU');if(chosen)msg.voice=chosen;
+  const question=phrase.endsWith('?'),last=i===parts.length-1;
+  msg.rate=take?(take.style?(last?.85:.92):(last?.99:1.01)):actor?(question?.95:last?.89:.96):1.02;
+  msg.pitch=take?(take.style?.91:.99):actor?(question?.98:last?.91:.95):1.1;
+  msg.volume=take?.style ? .91 : 1;
+  msg.onend=()=>{
+    if(seq!==voiceRun)return;
+    if(last){if(take?.after)actingTimer=setTimeout(()=>{if(seq===voiceRun)playSound('distant')},500);return}
+    const wait=take?(take.style?1300:45):/[.…]{2,}$|…$/.test(phrase)?700:question?420:270;
+    actingTimer=setTimeout(()=>act(i+1),wait)
+  };
+  msg.onerror=e=>{if(seq===voiceRun&&!['interrupted','canceled'].includes(e.error))toast(performanceEN?'Check the English voice on this device':'Проверьте русский голос в настройках устройства')};
+  window.speechSynthesis.speak(msg)
+ }
+ if(take?.before){playSound('distant');actingTimer=setTimeout(()=>act(0),950)}else act(0)
+}
+function speakTake(take){silence();readAloud(take.words,take)}
+function selectActor(){
+ const t=(r,e)=>performanceEN?e:r;
+ panel(t('Голос Кости','Kostya’s voice'),()=>{hush();menu()});
+ sheet.append(node('small','',t('Сценическое чтение с паузами. Тембр зависит от синтезатора на вашем устройстве.','A staged reading with pauses. Voice timbre depends on your device.')));
+ const example=node('small',''),selector=node('select','dossier-find');selector.setAttribute('aria-label',t('Голос','Voice'));
+ const list=()=>{
+   const all=window.speechSynthesis?.getVoices().filter(q=>(performanceEN?/^en/i:/^ru/i).test(q.lang))||[];
+   selector.replaceChildren(new Option(t('Автоматически','Automatic'),''));
+   for(const q of all)selector.append(new Option(q.name+(q.localService?'':t(' · онлайн',' · online')),q.voiceURI));
+   selector.value=all.some(q=>q.voiceURI===store.stageVoice)?store.stageVoice:'';
+   example.textContent=all.length?(t('Выбран голос — ','Selected voice — ')+stageVoice().name):t('Если звук не слышен, проверьте, установлен ли русский голос на устройстве.','If there’s no sound, check if an English voice is installed on your device.');
+ };
+ list();if(window.speechSynthesis&&!window.speechSynthesis.getVoices().length)window.speechSynthesis.addEventListener('voiceschanged',list,{once:true});
+ selector.onchange=()=>{hush();store.stageVoice=selector.value;save();list()};
+ selector.style.margin='14px 0';sheet.append(selector,example);
+ const phrase=bot.order[0].line,split=phrase.indexOf(t('Давайте сядем.','Let’s sit down.'));
+ sheet.append(node('p','quote',phrase),node('small','',bot.order[0].by));
+ for(const style of [0,1])row(style?t('С паузой','With a pause'):t('Сразу','Without a pause'),'on',()=>speakTake({words:phrase,split,style}));
+ row(t('Остановить','Stop'),'off',()=>{hush();silence()})
 }
 let rec;
 function dictate(){
@@ -661,7 +757,65 @@ function Company(base,C,roles,en){
  const t=(ru,eng)=>en?eng:ru,d=C.dog, lead=roles[0],pick=t('Персонажи','Characters'),kids=t('Повтори за мной','Follow my lead'),story=t('Как создавали спектакль','Making the show'),meaning=t('В чём замысел?','The idea'),exit=t('Закончить','Finish'),again=t('Сыграть иначе','Play it differently');
  const norm=x=>String(x).toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
  const is=(x,label)=>norm(label)===x;
- const entries={characters:pick,kids,idea:meaning,history:story,mystery:lead.title,...Object.fromEntries(roles.map((r,i)=>[r.key,i?r.name:r.title]))};
+ const play=t('Сыграть Чехова','Perform Chekhov'),book=t('Читать Чехова','Read Chekhov'),next=t('Другой отрывок','Another passage'),againPlay=t('Другой вариант','Another take');
+ const season=[
+  ['c1545',t('Два стула','Two chairs'),t('Около вашего дома была много раз и не решалась войти. Давайте сядем.','I came up to your house many times and never dared go in. Let’s sit down.'),
+   t('Сыграй Нину. Когда она решается сказать последние два слова?','Play Nina. When does she manage to say those last words?'),
+   t('Сразу','Straight away'),t('После паузы','After a pause'),
+   t('Я успел пододвинуть ей стул. Пока я искал второй, она уже рассказывала, как жила эти два года.','I pulled up a chair. By the time I found another, she was telling me about the last two years.'),
+   t('В этой паузе я успел вообразить целую жизнь с Ниной. А ей просто понадобилось присесть.','In that pause I imagined an entire life with Nina. She just needed to sit down.'),
+   t('Ты поставишь стулья рядом или напротив?','Would you put the chairs side by side or facing each other?'),
+   t('Рядом','Side by side'),t('Напротив','Facing each other'),
+   t('Теперь можно говорить, глядя в окно. В стекле я вижу, что Нина тоже смотрит на меня.','Now we can talk looking out of the window. In the glass I can see Nina looking at me too.'),
+   t('Она села. Я остался стоять. Мне вдруг показалось, что свободный стул тоже кого-то ждёт.','She sat down. I stayed on my feet. Suddenly the empty chair seemed to be waiting for someone too.')],
+  ['c95',t('Новые формы','New forms'),Q.c95[0]+' '+Q.c96[0],
+   t('Кому Треплев говорит это на нашей репетиции?','Who is Treplev speaking to at our rehearsal?'),
+   t('Матери','His mother'),t('Себе','Himself'),
+   t('Она всё ещё поправляет волосы перед зеркалом. Зато в зеркале мы встретились глазами.','She is still doing her hair in the mirror. But our eyes met in the glass.'),
+   t('На второй фразе мой мотор загудел громче меня. Неловко спорить с собственным голосом.','My motor drowned out the second sentence. Arguing with my own voice is awkward.'),
+   t('Открыть занавес?','Shall I raise the curtain?'),t('Открыть','Raise it'),t('Оставить закрытым','Keep it closed'),
+   t('За ним озеро. Оно было здесь задолго до меня. А я вижу его впервые.','There’s the lake. It was here long before I was. I’m seeing it for the first time.'),
+   t('За тканью зашевелились тени. Похоже, спектакль уже идёт.','Shadows are moving behind the curtain. It seems the performance has begun.')],
+  ['k167',t('Пустой стул','An empty chair'),Q.k167[0],
+   t('Жорж второй раз поправляет ровно стоящий стул. Как ему позвать Ивана Иваныча?','Georges straightens an already straight chair for the second time. How should he call Ivan Ivanych?'),
+   t('Как на арене','Like a ringmaster'),t('Почти шёпотом','Almost a whisper'),
+   t('Голос долетел до самой галёрки. В первом ряду мужчина снял шляпу и положил её на колени.','His voice reached the gods. In the front row a man took off his hat and laid it on his knees.'),
+   t('Я услышала. Гусь, должно быть, тоже. Почему же Жорж всё ещё держится за спинку стула?','I heard him. The goose must have heard him too. Why is Georges still holding on to the back of the chair?'),
+   t('Что мне сделать?','What shall I do?'),t('Спросить, кого ждёт','Ask who he’s waiting for'),t('Сесть рядом','Sit beside him'),
+   t('Я тяну его за рукав. «Да я тебя и ждал», — говорит он. А я ведь всё это время была здесь.','I tug his sleeve. “I was waiting for you,” he says. But I’ve been here all along.'),
+   t('Я села. Жорж наконец отпустил стул. Теперь его рука лежит у меня между ушами.','I sat down. At last Georges let go of the chair. Now his hand rests between my ears.')],
+  ['k247',t('Два имени','Two names'),t('Я хочу из тебя артистку сделать... Ты хочешь быть артисткой?','I want to make a performer of you… Do you want to be a performer?'),
+   t('Как меня позовут перед выходом?','What name will they call before I go on?'),
+   t('Тётка!','Auntie!'),t('Каштанка!','Kashtanka!'),
+   t('Этим именем меня зовут на репетицию. Лапы сами несут меня к свету.','That’s my name at rehearsals. My paws take me straight into the light.'),
+   t('На секунду запахло стружкой. Как целая мастерская поместилась в одном слове?','For a second I smelt wood shavings. How did a whole workshop fit inside a single word?'),
+   t('В зале кто-то встаёт. Я вижу только его руки.','Someone stands up in the audience. I can only see their hands.'),
+   t('Поклониться','Take a bow'),t('Пойти на запах','Follow the scent'),
+   t('Он тоже кланяется. Странно, я думала, в зале сидят зрители.','He bows too. How odd. I thought the audience sat out there.'),
+   t('Я уткнулась носом в ладонь. И сразу вспомнила, куда сворачивать после булочной.','I buried my nose in his palm. Suddenly I remembered which way to turn after the bakery.')],
+  ['t2019',t('Скамейка','The bench'),t('Давайте посидим вместе, хоть помолчим. Ведь завтра я уезжаю...','Let’s sit together a while, even if we don’t say a word. I’m leaving tomorrow…'),
+   t('На каком слове Ирина посмотрит на того, с кем прощается?','On which word does Irina look at the person she’s leaving?'),
+   t('«Вместе»','“Together”'),t('«Завтра»','“Tomorrow”'),
+   t('На скамейке стало чуть теснее. А никто не шевельнулся.','The bench feels a little more crowded. Nobody has moved.'),
+   t('Она успела улыбнуться. У того, кто сидит рядом, не получилось.','She managed to smile. The person next to her couldn’t.'),
+   t('Слышны шаги. Уйти первым или остаться?','Footsteps. Shall we leave first or stay?'),t('Уйти первым','Leave first'),t('Остаться','Stay'),
+   t('Не оборачиваюсь. Слушаю, не станет ли шагов вдвое больше.','I don’t turn round. I listen for a second pair of footsteps.'),
+   t('Мы так долго молчали, что я уже не помню, о чём собирался спросить.','We kept quiet so long I forgot what I was going to ask.').replace('собирался',d?'собиралась':'собирался')],
+  ['v701',t('За сценой','Offstage'),Q.v701[0],
+   t('Раневская прислушивается. Пусть звук возникнет до её слов или после?','Ranevskaya listens. Should the sound come before her words or after?'),
+   t('До слов','Before'),t('После слов','After'),
+   t('Она обернулась первой. Все остальные посмотрели на неё, а не туда, откуда донёсся звук.','She turned first. Everyone looked at her instead of looking towards the sound.'),
+   t('Пока она говорила, было тихо. Ты тоже ждал, что сейчас что-нибудь прозвучит?','It was quiet as she spoke. Were you waiting for a sound too?'),
+   t('Повторим звук?','Shall we repeat the sound?'),t('Повторить','Repeat it'),t('Пусть исчезнет','Let it fade'),
+   t('Второй раз уже никто не обернулся. Стало слышно, как кто-то сложил программку.','Nobody turned the second time. Someone folded a programme. We could hear it.'),
+   t('В первом ряду женщина всё ещё слушает. Как ей сказать, что на сегодня это был последний звук?','Someone in the front row is still listening. How do we tell her it was the last sound of the evening?')]
+ ].map(([id,title,line,question,l,r,left,right,more,a,b,finishA,finishB])=>({id,title,line,question,l,r,left,right,more,a,b,finishA,finishB,by:[t('А. П. Чехов','A. P. Chekhov'),Q[id][1],Q[id][2]||(id[0]==='k'?t('Незнакомец','The stranger'):'')].filter(Boolean).join(' · ')}));
+ const order=(d?[2,3,4,5,0,1]:[0,1,4,5,2,3]).map(i=>season[i]);
+ const showName=p=>t('Этюд «','Study “')+p.title+t('»','”');
+ const stageMap=Object.fromEntries(order.map(p=>['act'+p.id,showName(p)]));
+
+ const lineInput=id=>t('Прочитать строку ','Read line ')+id;
+ const entries={...stageMap,chekhov:play,text:book,characters:pick,kids,idea:meaning,history:story,mystery:lead.title,...Object.fromEntries(roles.map((r,i)=>[r.key,i?r.name:r.title]))};
  const origins=d?['Фонтанка · Иван Заславец','https://www.fontanka.ru/2024/02/24/73264343/']:['Александринский театр · «Робот Костя 2.0»','https://alexandrinsky.ru/afisha-i-bilety/robot-kostya-2-0/'];
  const idea=d?lead.source:['Театръ · Иван Заславец','https://oteatre.info/v-chajke-chehova-sygraet-robot/'];
  function opening(){
@@ -683,6 +837,45 @@ function Company(base,C,roles,en){
   const baby=()=>send(lead,'kids',t('Чей жест или звук повторим?','Whose gesture or sound shall we try?'),roles.map(v=>v.name).concat(d?[]:[exit]));
   const close=()=>send(lead,'done',d?t('Я снова рядом. Погуляем?','I’m back beside you. Go for a walk?'):t('Занавес. У меня как раз освободился рояль.','Curtain. The piano is free now.'),[C.tune,C.story,pick,meaning]);
   if(eq(exit)||a&&/^(стоп|закончить игру|не хочу|нет|хватит|выход|выйти|выйти из сцены|отмена|назад|другая тема|stop|no|cancel|quit|back|exit|leave scene)$/.test(x))return close();
+  function rehearsal(p,which=0,choice=0){
+   const scene=which===0?'read':which===1?'direct':'curtain',line=which===0?p.question:which===1?(choice?p.right:p.left)+'\n\n'+p.more:choice?p.finishB:p.finishA;
+   const buttons=which===0?[p.l,p.r,next,exit]:which===1?[p.a,p.b,againPlay,next]:[againPlay,next,book,exit];
+   const snd=p.id==='v701'&&((which===1&&choice===0)||(which===2&&choice===0))?'distant':which===2&&p.id==='t2019'&&!choice?'steps':which===1&&p.id==='k167'&&!choice&&d?'horn':'';
+   const txt=which?line:t('«','“')+p.line+t('»','”')+'\n'+p.by+'\n\n'+t('На репетиции','In rehearsal')+'\n'+p.question;
+   const m=send(lead,scene,txt,buttons,snd,null,{piece:p.id,take:which===1?choice:a?.take});
+   const actor=p.id[0]==='c'?t('Костя','Kostya'):p.id[0]==='k'?t('Каштанка','Kashtanka'):lead.voice;
+   m.speaker=which?actor+' · '+t('этюд','study'):null;m.studyKey='act'+p.id;m.piece=p.id;
+   if(!which){m.excerpt=p.line;m.by=p.by;m.direction=p.question}
+   if(which===1){
+    const splitAt={c1545:'Давайте сядем.',t2019:'Ведь завтра',c95:'Новые формы',k247:'Ты хочешь'}[p.id];
+    const splitEng={c1545:'Let’s sit',t2019:'I’m leaving',c95:'We need new forms',k247:'Do you want'}[p.id];
+    const split=p.id==='c95'?Q.c95[0].length+1:p.line.indexOf(en?splitEng:splitAt,1);
+    m.take={words:p.line,split,style:choice,before:p.id==='v701'&&!choice,after:p.id==='v701'&&!!choice};
+   }
+   return m
+  }
+  const p=order.find(o=>eq(showName(o)))||(stage==='library'?order.find(o=>eq(o.title)):null),current=order.find(v=>a?.piece===v.id);
+  if(p)return rehearsal(p);
+  if(eq(play)||/^(сыграем чехова|чеховский театр|чеховская сцена|театр чехова|поставим чехова|play chekhov)$/.test(x))return rehearsal(order[0]);
+  if(eq(next))return rehearsal(order[(order.indexOf(current)+1)%order.length]);
+  if(eq(againPlay)&&current)return rehearsal(current);
+  const readPrompt=eq(book)||/^(текст(ы)? чехова|чеховский текст|почитай( мне)? чехова|read chekhov|chekhov texts)$/.test(x);
+  if(readPrompt||stage==='library'&&eq(t('Дальше','More'))){
+    const offset=readPrompt?0:a.offset?0:3;
+    const m=send(lead,'library',t('Реплики Чехова. Выбери отрывок для репетиции.','Lines by Chekhov. Choose a passage to rehearse.'),order.slice(offset,offset+3).map(p=>p.title).concat(t('Дальше','More')),'',null,{offset});
+    m.speaker=null;return m;
+  }
+  if(current&&['read','direct'].includes(stage)){
+   const u=stage==='read',first=u?current.l:current.a,second=u?current.r:current.b;
+   if(eq(first)||/^(1|первый|первое|first)$/.test(x))return rehearsal(current,u?1:2,0);
+   if(eq(second)||/^(2|второй|второе|second)$/.test(x))return rehearsal(current,u?1:2,1);
+  }
+  const foundLine=x.match(/^(?:прочитать строку|read line) ([ctvk][0-9]{1,5})$/);
+  if(foundLine&&Q[foundLine[1]]){
+    const [line,work,voice]=Q[foundLine[1]];
+    const m=send(lead,'lineOfChekhov',line,[book,play,pick,exit]);
+    m.speaker=[t('А. П. Чехов','A. P. Chekhov'),work,voice].filter(Boolean).join(' · ');m.q=foundLine[1];return m
+  }
   if(eq(kids)||/для малыше|для маленьких|для детей|детск(ая|ие) (игр|практик)|^малыш|практики|little ones|for kids|for toddlers/.test(x))return baby();
   if(!d&&/^(роза для нины|роза для меня|a rose for nina|a rose for me)$/.test(x)){
    const nina=/нины|nina/.test(x);
@@ -739,7 +932,7 @@ function Company(base,C,roles,en){
   }
   return pass()
  }
- return {...base,reply,opening,entries,roles,pick,kids,story,meaning}
+ return {...base,reply,opening,entries,roles,pick,kids,story,meaning,order,play,book,lineInput}
 }
 
 const bot=Company(Voice(C,Theatre,Q),C,[{"key":"steps","name":"Kashtanka","title":"Whose step?","voice":"Kashtanka","cue":"halting","first":"I know Georges by his footsteps. One is missing today. His shoe is in the air and the floor is waiting. Run to him or stop too?","left":["Run to him","I ran over. His face filled the wall. He’s looking just past my camera."],"right":["Stop too","I stopped. My paws went quiet. I could hear Georges calling me softly."],"again":"Shall we follow his gaze or sit beside him?","a":"Look","ea":"There I am on the wall. Well, my shadow. While I was watching Georges, he was watching me. Which of us was the audience?","b":"Sit beside him","eb":"All you can see now is two shoes and two paws. Georges moved over to make room for me. And I thought I was the one comforting him.","practice":"Walk two fingers across your palm. Tap, tap.","yes":"Tap, tap","echo":"I know those footsteps! Rest your hand on your knee. I’ll put my paw beside it.","source":["Александринский театр · «В учёном обществе»","https://alexandrinsky.ru/afisha-i-bilety/m-150-11-v-uchyenom-obshchestve-nauchno-tekhnologicheskiy-performans-/"],"alias":["чей это шаг","чей шаг","про жоржа","след жоржа","whose step","georges"]},{"key":"goose","name":"Goose","title":"The third note","voice":"Ivan Ivanovich the Goose","cue":"horn","first":"Silence, please. I played two notes. The third came after I lowered my horn. Was that you?","left":["That was me","Then we’re a duet. How odd. Before I even take a breath, you know when to come in."],"right":["An echo","Let’s find out. I’ll play softly. If it comes back louder, someone’s hiding in the stalls."],"again":"Who gets the last note?","a":"Kashtanka","ea":"Toot, toot… tap! Kashtanka played her note with a paw. I might do that when I take my bow.","b":"Silence","eb":"Toot, toot… Hear the whole room waiting? There it is. The longest note I’ve ever played.","practice":"I’ll go “honk, honk”. Now clap softly once.","yes":"Clap!","echo":"Honk, honk, clap! You finished my song. Now I’ll clap a wing. You do the honking.","source":["Петербургский театральный журнал · «Спросить у другого»","https://ptj.spb.ru/blog/sprosit-u-drugogo/"],"alias":["гусь","гуся","иван иванович","иван иваныч","га га","goose","ivan ivanovich","goose ivan","the goose"]},{"key":"cat","name":"Cat","title":"Whose glove?","voice":"Fyodor Timofeyevich the Cat","cue":"purr","first":"The glove on my tail is waving at someone. I’m fast asleep. Is it saying hello or goodbye?","left":["Hello","Then I’ve met everyone. All that’s left is to wake up and find out who they are."],"right":["Goodbye","How thoughtful. I like to leave last. My tail gets a head start on the goodbyes."],"again":"Will you wave back or keep still?","a":"Wave back","ea":"The glove has stopped. It’s in the audience now. You’re the one on stage.","b":"Keep still","eb":"We’re both still. The shadow of my glove is still waving. The light wants a part too.","practice":"Hide your thumb in your fist. Now let it peek out.","yes":"Peekaboo","echo":"Spotted you! Now I’ll close one eye. Hide your thumb again.","source":["Петербургский театральный журнал · «Спросить у другого»","https://ptj.spb.ru/blog/sprosit-u-drugogo/"],"alias":["кот","кота","федор","федор тимофеевич","кот федор","котик","cat","the cat","fyodor"]},{"key":"pig","name":"Khavronya","title":"A door on wheels","voice":"Khavronya Ivanovna","cue":"roll","first":"All evening I’ve been shutting the door in front of Georges. Today he stopped a step short. For once I have nothing to do. Shall I open it?","left":["Open it","It’s open. He’s still standing there. And I thought the door was in his way."],"right":["Wait","I wait. My wheels are quiet. A soft knock comes from the other side."],"again":"How shall we let him know someone’s here?","a":"Knock","ea":"Knock. A knock comes back. Two sides of a door, one conversation.","b":"Call him","eb":"“Georges!” He turns. I haven’t seen his face in ages. I’ve been watching the door handle.","practice":"Roll a finger across your palm like a wheel. Stop at the edge.","yes":"Stopped","echo":"My wheels have stopped too. Open your hand like a door. Come in, Kashtanka!","source":["Петербургский театральный журнал · «Спросить у другого»","https://ptj.spb.ru/blog/sprosit-u-drugogo/"],"alias":["свинья","свинку","свинка","хавронья","хавронья ивановна","хавронью","хавроня","pig","the pig","khavronya"]}],true),key='mini.en.'+C.id+'.1'+miniScope(),clock=d=>new Date(d).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
@@ -801,7 +994,7 @@ function bubble(m,prev){
  if(!prev||new Date(prev.at).toDateString()!==new Date(m.at).toDateString())stamp(m.at);
  const item=node('div','item'+(m.me?' me':'')),box=node('div','bubble'),meta=node('div','meta');
  if(!m.me&&m.speaker)box.append(node('span','speaking',m.speaker));
- const tx=node('span','text',m.text);box.append(tx);
+ stageWords(box,m);
  if(!m.me){
   box.tabIndex=0;box.setAttribute('aria-label',"About this line. "+(m.speaker?m.speaker+'. ':'')+m.text);box.title="About this line";
   box.onclick=()=>{if(!window.getSelection()?.toString())detail(m)};
@@ -826,12 +1019,54 @@ function render(){
  store.log.forEach((m,i)=>bubble(m,store.log[i-1]));
  showOptions();repaintVoice();fit();if(!intro())toEnd()
 }
+function showTexts(back){
+ const t=(ru,eng)=>true?eng:ru;
+ hush();silence();panel(bot.book,back);sheet.classList.add('reading');
+ const front=node('section','page-lines'),hint=node('small','',t('А. П. Чехов  /  Отрывки для чтения и репетиции','A. P. Chekhov  /  Passages for reading and rehearsal'));
+ const field=node('input','dossier-find'),nav=node('div','dossier-nav'),list=node('div','readings'),count=node('small','dossier-count');
+ const all=t('Все','All'),work=id=>Q[id][1].split(' · ')[0],books=[all,...new Set(bot.order.map(p=>work(p.id)))];
+ let section=all;
+ field.type='search';field.autocomplete='off';field.placeholder=t('Слово, роль или название','Line, character or title');field.setAttribute('aria-label',field.placeholder);
+ const fold=s=>s.toLowerCase().replace(/ё/g,'е').trim();
+ const chips=books.map(w=>btn(w,'',()=>{section=w;paint();field.blur()},'dossier-chip'));
+ nav.append(...chips);front.append(hint,field,nav,count,list);sheet.append(front);
+ const parts=bot.order.map(p=>p.id).concat(Object.keys(Q).filter(id=>!bot.order.some(p=>p.id===id)).sort((a,b)=>a[0].localeCompare(b[0])||Number(a.slice(1))-Number(b.slice(1))));
+ function paint(){
+   list.replaceChildren();chips.forEach((b,i)=>b.setAttribute('aria-pressed',String(books[i]===section)));
+   const search=fold(field.value).split(/\s+/);
+   let n=0;
+   for(const id of parts){
+     const p=bot.order.find(p=>p.id===id),[quote,tag,voice]=Q[id],line=p?.line||quote,source=p?.by||[tag,voice].filter(Boolean).join(' · ');
+     if(section!==all&&section!==work(id)||!search.every(w=>fold(line+' '+source+' '+(p?.title||'')).includes(w)))continue;
+     const item=node('article','piece'),ft=node('div','read-tools');
+     item.append(node('small','',source),node('blockquote','',line));
+     if(p)ft.append(btn(bot.play,'stage',()=>{hush();close();send(bot.entries['act'+id])},'read-try'));
+     ft.append(btn(t('Слушать','Listen'),'on',()=>{silence();readAloud(line)}));
+     if(!p)ft.append(btn(t('В диалог','In chat'),'quote',()=>{hush();close();send(bot.lineInput(id))}));
+     item.append(ft);list.append(item);n++
+   }
+   count.textContent=n?t('Отрывков · ','Passages · ')+n:t('Ничего не найдено. Попробуйте другое слово.','No results. Try a different word.');
+   sheet.scrollTop=0
+ }
+ field.oninput=paint;paint()
+}
+function stageWords(box,m){
+ const t=(r,e)=>true?e:r;
+ if(m.excerpt){
+   box.append(node('span','chekhov-text',m.excerpt),node('small','by-text',m.by),node('span','direction',t('На репетиции','In rehearsal')),node('span','text',m.direction));
+   return
+ }
+ box.append(node('span','text',m.text));
+ if(m.take)box.append(btn(t('Послушать вариант','Listen to this take'),'on',()=>speakTake(m.take),'listen-take'));
+}
 function roleButtons(target){
  const group=node('div','roles');
  for(const label of [bot.roles[0].title,bot.pick]){
    group.append(btn(label,'',()=>send(label)));
  }
- target.append(group,soundKeys())
+ const extra=node('div','play-text');
+ extra.append(btn(bot.play,'stage',()=>send(bot.play)),btn(bot.book,'quote',()=>showTexts()));
+ target.append(group,extra,soundKeys())
 }
 function soundKeys(){
  const t=(ru,en)=>true?en:ru;
@@ -887,11 +1122,14 @@ function showOptions(){
 }
 function send(t){
  if(!t.trim()||busy)return;
+ if(t===bot.book||/^(тексты? чехова|читать чехова|почитай чехова|read chekhov|chekhov texts)[.?!]*$/i.test(t.trim())){
+   input.value='';fit();showTexts();return
+ }
  const text=t.trim().slice(0,600),id0=Date.now(),run=resetNum;busy=true;hush();ready();silence();
  if(input.value.trim()===text)input.value='';
  fit();app.classList.remove('welcome');app.classList.add('small','busy');
  id('state').textContent=C.dog?"Listening…":"Thinking…";
- const mine={id:id0,at:id0,me:true,text};
+ const mine={id:id0,at:id0,me:true,text:/^(Прочитать строку |Read line )/.test(text)?bot.book:text};
  showOptions();bubble(mine,store.log[store.log.length-1]);store.log.push(mine);
  const dots=node('div');dots.id='thinking';dots.innerHTML='<i></i><i></i><i></i>';tape.append(dots);toEnd();
  const response=bot.reply(store.state,text);
@@ -902,10 +1140,10 @@ function send(t){
   busy=false;app.classList.remove('busy');id('state').textContent="Online";
   dots.remove();bubble(result,mine);showOptions();fit();toEnd();
   if(response.sound)playSound(response.sound);
-  if(store.voice)readAloud(result.text);
+  if(store.voice){if(result.take)speakTake(result.take);else readAloud(result.excerpt||result.text)}
  },matchMedia('(prefers-reduced-motion: reduce)').matches?15:Math.min(800,290+response.text.length*2))
 }
-function close(){sheet.classList.remove('reading');id('veil').classList.remove('open');sheet.replaceChildren();backAction=null}
+function close(){if(sheet.querySelector(".page-lines,select"))hush();sheet.classList.remove('reading');id('veil').classList.remove('open');sheet.replaceChildren();backAction=null}
 let backAction;
 function panel(title,back){sheet.classList.remove('reading');
  input.blur();backAction=back;sheet.replaceChildren();
@@ -922,7 +1160,7 @@ function row(txt,icon,fn,hint='',extra=''){
 }
 function detail(m,back){
  panel(m.q?"Chekhov’s words":"Line",back);
- if(m.study){
+ if(m.study&&!m.q){
   if(!m.pose)sheet.append(node('p','',m.text));
   sheet.append(node('small','',m.fact?'Based on published accounts of the production. The wording is original.':'An original scene written for this chat. Any sound effects are synthesised.'));
   if(["https://alexandrinsky.ru/afisha-i-bilety/m-150-11-v-uchyenom-obshchestve-nauchno-tekhnologicheskiy-performans-/", "https://alexandrinsky.ru/afisha-i-bilety/robot-kostya-2-0/", "https://oteatre.info/v-chajke-chehova-sygraet-robot/", "https://ptj.spb.ru/blog/sprosit-u-drugogo/", "https://www.fontanka.ru/2024/02/24/73264343/"].includes(m.sourceURL)){
@@ -937,7 +1175,7 @@ function detail(m,back){
  }
  if(m.backstage)row("Production materials",'edit',()=>showArchive(()=>detail(m,back),"Kashtanka"));
  if(m.sound)row("Replay sound",'wave',()=>playSound(m.sound));
- row("Read aloud",'on',()=>readAloud(m.text));
+ row("Read aloud",'on',()=>readAloud(m.excerpt||m.text));
  row(hasFav(m)?"Remove from favourites":"Add to favourites",'bookmark',()=>{mark(m);(back||close)()});
  if(!busy)row("Another quote",'quote',()=>{close();send("Another quote")})
 }
@@ -974,6 +1212,9 @@ function reset(all){
 function menu(){
  panel(C.title);
  if(!busy){
+  row(bot.play,'stage',()=>{close();send(bot.play)});
+  row(bot.book,'quote',()=>showTexts(menu));
+  if(!C.dog)row(performanceEN?'Kostya’s voice':'Голос Кости','on',selectActor);
   for(const [label,icon] of [[bot.pick,'person'],[bot.meaning,'chat'],[bot.story,'stage'],[bot.kids,'play']]){
    row(label,icon,()=>{close();store.state.flow='';send(label)});
   }
@@ -993,7 +1234,7 @@ function menu(){
 }
 id('veil').onclick=e=>{if(e.target===id('veil'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')backFromAndroid()});
 id('menu').onclick=menu;id('menu').innerHTML=svg('more');id('head').onclick=()=>about();
-id('sound').onclick=()=>{store.voice=!store.voice;save();repaintVoice();if(store.voice){let m=store.log[store.log.length-1];if(!busy)readAloud(m.text)}else hush();toast(store.voice?"Voice on":"Voice off")};
+id('sound').onclick=()=>{store.voice=!store.voice;save();repaintVoice();if(store.voice){let m=store.log[store.log.length-1];if(!busy)readAloud(m.excerpt||m.text)}else hush();toast(store.voice?"Voice on":"Voice off")};
 id('mic').onclick=dictate;id('mic').innerHTML=svg('mic');id('send').innerHTML=svg('send');
 input.oninput=fit;
 input.onfocus=()=>{fit();if(!intro())toEnd()};
@@ -1068,6 +1309,8 @@ const launchParams = new URLSearchParams(location.search);
 const sceneCommands = {...bot.entries,backstage:"Tell me about the show",scene1:C.scenes[0].title,scene2:C.scenes[1].title,scene3:C.scenes[2].title,sound:C.tune,quote:"Chekhov quote"};
 
 function openScene(start) {
+ if(start==='text'){showTexts();return}
+ if(start==='voice'&&!C.dog){selectActor();return}
  if(start==='touch'){soundsPanel();return}
  if(start === 'archive'){
   showArchive(close);
