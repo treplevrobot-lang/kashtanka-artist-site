@@ -1976,7 +1976,7 @@ function menu(){
  row('Публикации','edit',()=>location.assign('./press/'));
  row('Архив спектаклей','edit',()=>showArchive(menu),'36 источников');
  row('Избранное','bookmark',favs,String(store.favs.length));row('Память','person',memory,store.state.name);
- row('Данные и условия','info',()=>location.assign('https://robot-kashtanka-teatr.devotedsnipe8.chatgpt.site/privacy/telegram'));row('О персонаже','info',()=>about(menu));row('Новый разговор','plus',()=>reset(false));row('Удалить все данные','bin',()=>reset(true),'','danger')
+ row('Данные и условия','info',()=>location.assign('/privacy/telegram/'));row('О персонаже','info',()=>about(menu));row('Новый разговор','plus',()=>reset(false));row('Удалить все данные','bin',()=>reset(true),'','danger')
 }
 id('veil').onclick=e=>{if(e.target===id('veil'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')backFromAndroid()});
 id('menu').onclick=menu;id('menu').innerHTML=svg('more');id('head').onclick=()=>about();
