@@ -14,7 +14,18 @@
 
 <link href="landing.css?v=20261220-credit" rel="stylesheet"/>
 <link href="edition.css" rel="stylesheet"/>
-<link href="https://kashtanka-artist.ru/en/" rel="canonical"/><link href="https://kashtanka-artist.ru/en/" hreflang="en" rel="alternate"/><link href="https://kashtanka-artist.ru/" hreflang="ru" rel="alternate"/><meta content="noindex" name="robots"/><meta content="yes" name="mobile-web-app-capable"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="Каштанка" name="apple-mobile-web-app-title"/><link href="icon-180.png" rel="apple-touch-icon"/><link href="manifest.webmanifest" rel="manifest"/><link href="mobile.css" rel="stylesheet"/><script defer="" src="mobile.js"></script></head>
+<link href="https://kashtanka-artist.ru/en/" rel="canonical"/><link href="https://kashtanka-artist.ru/en/" hreflang="en" rel="alternate"/><link href="https://kashtanka-artist.ru/" hreflang="ru" rel="alternate"/><meta content="noindex" name="robots"/><meta content="yes" name="mobile-web-app-capable"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="Каштанка" name="apple-mobile-web-app-title"/><link href="icon-180.png" rel="apple-touch-icon"/><link href="manifest.webmanifest" rel="manifest"/><link href="mobile.css" rel="stylesheet"/><script defer="" src="mobile.js"></script><style>
+#chekhov{scroll-margin-top:88px;margin:0 0 clamp(20px,3.4vw,40px);border-top:1px solid var(--line);padding:clamp(20px,3vw,34px) 0 0;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:18px 38px;align-items:center}
+#chekhov blockquote{margin:0 0 10px;color:var(--text);font:normal clamp(24px,2.55vw,35px)/1.19 Georgia,"Times New Roman",serif;letter-spacing:-.023em;text-wrap:balance}
+#chekhov .signature{font:400 13px/1.45 Manrope,Arial,sans-serif;color:var(--muted)}
+#chekhov .remark{font-size:16px;line-height:1.5;max-width:36em;margin:0;color:var(--text)}
+#chekhov .reader-links{display:flex;gap:3px 19px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#chekhov a{color:var(--accent);display:inline-flex;align-items:center;min-height:38px;font:700 14px/1.35 Manrope,Arial,sans-serif;text-decoration-line:underline;text-underline-offset:5px;text-decoration-color:var(--line)}
+#chekhov a:hover,#chekhov a:focus-visible{text-decoration-color:currentColor}
+#chekhov a:first-child{padding:10px 15px;background:var(--accent);color:var(--dark-ink);border-radius:60px;text-decoration:none}
+#chekhov a:first-child:hover{background:var(--text)}
+@media(max-width:780px){#chekhov{grid-template-columns:1fr;gap:14px}#chekhov .reader-links{gap:4px 15px}#chekhov a{font-size:14px}#chekhov .remark{font-size:15px}}
+</style></head>
 <body class="kashtanka">
 <header class="frame appbar"><a class="logo" href="en.html"><img alt="" src="icon-180.png"/>Robot Kashtanka</a><a class="agenda" href="en.html#afisha">Dates</a><a href="index.html" hreflang="ru">RU</a><button aria-label="Add to Home Screen" hidden="" id="setup"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M7 10H4v11h16V10h-3"></path></svg></button></header>
 <dialog id="install"><h2>Add to Home Screen</h2><p>In Safari, tap Share, choose Add to Home Screen and tap Add. Open the new icon while online the first time.</p><form method="dialog"><button>Close</button></form></dialog>
@@ -34,7 +45,11 @@
 <h2 id="scenes-title">Where shall we go?</h2>
 <p>Choose a route or a game. Along the way, Kashtanka will ask you to decide what happens next.</p>
 </div>
-<div class="scenes">
+<section id="chekhov" aria-label="Chekhov on stage">
+        <div><blockquote>“Ivan Ivanych, if you please!”</blockquote><p class="signature">A. P. Chekhov · Kashtanka · Chapter IV</p></div>
+        <div><p class="remark">The goose hasn’t appeared. Should Georges call across the ring, or so softly that only Kashtanka can hear him?</p><div class="reader-links"><a href="simulator-en.html?scene=chekhov">Perform Chekhov</a><a href="simulator-en.html?scene=text">Read Chekhov</a><a href="simulator-en.html?scene=goose">Call the Goose</a></div></div>
+      </section>
+      <div class="scenes">
 <a class="scene" href="simulator-en.html?scene=scene1">
 <h3>The way home</h3>
 <p>Follow a familiar whistle or pick up the trail of sawdust?</p>
