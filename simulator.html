@@ -172,6 +172,18 @@ textarea::placeholder{color:#807e75}
 @media(min-width:840px){.reading#sheet{max-width:950px}.dossier-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:365px){.dossier-nav{gap:4px}.dossier-chip{padding:4px 8px}.reading#sheet{padding-left:12px;padding-right:12px}}
 
+
+#initial .roles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#initial .roles button,#opts.study button{border:1px solid var(--line);border-radius:15px;min-height:43px;padding:8px 9px;font:700 14px/1.25 Manrope,Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;min-width:0;text-align:center}
+#initial .roles button:first-child{background:var(--accent);border-color:transparent}
+#initial .roles button:nth-child(2){background:var(--warm);border-color:transparent}
+#initial .roles button:nth-child(n+3){min-height:36px;border-color:transparent;padding:4px}
+#opts.study{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:33vh;overflow:auto}
+#opts.study button:last-child:nth-child(odd){grid-column:1/-1}
+#opts.study button:nth-child(n+3){background:transparent;min-height:36px}
+.speaking{display:block;font-weight:700;font-size:14px;letter-spacing:.01em;margin-bottom:5px}
+#sheet .source-study{display:block;color:var(--ink);margin:12px 0 14px;text-underline-offset:3px;font-size:15px}
+@media(max-height:590px){#opts.study button{min-height:34px;padding:6px}#initial .roles{gap:4px}}
 </style><meta name="referrer" content="no-referrer"><script id="tg-sdk" async src="https://telegram.org/js/telegram-web-app.js?65"></script><link rel="canonical" href="https://kashtanka-artist.ru/simulator.html">
 <link rel="alternate" hreflang="ru" href="https://kashtanka-artist.ru/simulator.html">
 <link rel="alternate" hreflang="en" href="https://kashtanka-artist.ru/simulator-en.html">
@@ -1313,6 +1325,24 @@ function playSound(what){
   for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,5)*v;
   const n=ctx.createBufferSource(),l=ctx.createBiquadFilter();n.buffer=b;l.frequency.value=740;n.connect(l);l.connect(mix);n.start(t+when)
  }
+
+ // Small acoustic signatures for the invented scenes, synthesised locally.
+ if(what==='horn'||what==='hornTap'){
+   for(const [i,f] of [293.66,220].entries()){
+     const w=.41*i;
+     [1,.55,.31,.22,.07].forEach((level,j)=>note((j+1)*f*.96,w,.34,.19*level,(j+1)*f));
+   }
+   if(what==='hornTap'){tap(.85,.12,.74);note(150,.85,.2,.32,70)}return
+ }
+ if(['stepPair','halting','knock'].includes(what)){
+   const knock=what==='knock';
+   [0,knock?.65:what==='halting'?.44:.24].forEach((w,i)=>{tap(w,.13,.6);note(knock?390:i?178:151,w,.24,.35,knock?322:84)});return
+ }
+ if(what==='roll'||what==='purr'){
+   const roll=what==='roll';
+   for(let i=0;i<22;i++){const w=i*(roll?.028:.046)+i*i*(roll?.0018:0);note(roll?175+i:92+4*Math.sin(i/3),w,.11,.12);if(roll)tap(w,.05,.16)}
+   return
+ }
  if(what==='bell'){[0,.62].forEach(w=>{note(850,w,1.9);note(1555,w,1.2,.22);note(2320,w,.46,.12)});return}
  if(what==='steps'){[0,.19,.56,.75,1.13,1.32,1.7,1.89].forEach((w,i)=>{tap(w,.24,.89);note(i%2?175:132,w,.17,.48,72);note(630,w+.03,.084,.06)});return}
  if(what==='ball'){[0,.55,.95,1.24,1.46,1.61,1.71,1.79].forEach((w,i)=>{tap(w,.045,.58);note(240+w*11,w,.27,.68-i*.06,98);note(455,w,.09,.16)});return}
@@ -1363,7 +1393,93 @@ function miniScope(){
     return Number.isSafeInteger(uid)&&uid>0?'.'+uid:'.guest';
   }catch{return '.guest'}
 }
-const bot=Voice(C,Theatre,Q),key='mini.'+C.id+'.1'+miniScope(),clock=d=>new Date(d).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+// Original, interactive études. Editorial sources are shown separately from the lines.
+function Company(base,C,roles,en){
+ const t=(ru,eng)=>en?eng:ru,d=C.dog, lead=roles[0],pick=t('Персонажи','Characters'),kids=t('Для малышей','Little ones'),story=t('Как создавали спектакль','Making the show'),meaning=t('В чём замысел?','The idea'),exit=t('Закончить','Finish'),again=t('Сыграть иначе','Play it differently');
+ const norm=x=>String(x).toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+ const is=(x,label)=>norm(label)===x;
+ const entries={characters:pick,kids,idea:meaning,history:story,mystery:lead.title,...Object.fromEntries(roles.map((r,i)=>[r.key,i?r.name:r.title]))};
+ const origins=d?['Фонтанка · Иван Заславец','https://www.fontanka.ru/2024/02/24/73264343/']:['Александринский театр · «Робот Костя 2.0»','https://alexandrinsky.ru/afisha-i-bilety/robot-kostya-2-0/'];
+ const idea=d?lead.source:['Театръ · Иван Заславец','https://oteatre.info/v-chajke-chehova-sygraet-robot/'];
+ function opening(){
+  return {text:d?t('А вот и я! Каштанка. Слышу два шага Жоржа. А третий куда-то пропал.\n\nПоищем вместе?','Here I am! Kashtanka. I hear two of Georges’s footsteps. The third has gone missing.\n\nShall we find it?'):t('Я Костя. Это ты? Я поднял руку, и Нина вернулась. А ведь я просто потянулся к клавишам…\n\nПопробуем ещё раз?','I’m Kostya. Is that you? I raised my arm and Nina came back. I was just reaching for the keys…\n\nShall we try it again?'),opts:base.opening().opts,study:true}
+ }
+ function reply(s,raw){
+  const x=norm(raw),eq=label=>is(x,label),a=s.study,r=roles.find(v=>v.key===a?.role)||lead,stage=a?.stage;
+  const pass=()=>{delete s.study;return base.reply(s,raw)};
+  if(/не хочу жить|хочу умереть|хочу покончить с собой|убить себя|причинить себе вред|suicid|hurt myself|kill myself|меня зовут|запомни|забудь|цитат|quote|my name is|remember|forget/.test(x))return pass();
+  const send=(role,step,text,opts,cue='',source=null,more={})=>{
+   s.flow='';s.cue='';s.mime=false;s.turn=(s.turn||0)+1;
+   s.study={role:role.key,stage:step,...more};
+   const motion=!d&&['wait','open','bow','near','rise'].includes(cue);
+   return {study:true,text,opts,speaker:step==='facts'||step==='cast'||step==='kids'?null:role.voice,studyKey:role.key,sourceName:source?.[0],sourceURL:source?.[1],fact:step==='facts',...(motion?{pose:cue}:cue?{sound:cue}:{})};
+  };
+  const begin=v=>send(v,'first',v.first,[v.left[0],v.right[0],kids,exit],v.cue,v.source);
+  const small=v=>send(v,'play',v.practice,[v.yes,kids,exit],v.cue,v.source);
+  const cast=()=>send(lead,'cast',d?t('Кому передать слово? У гуся вместо микрофона труба.','Who should speak next? The goose has a horn for a microphone.'):t('Я уступлю сцену. Чью версию послушаем?','I’ll give up the stage. Whose version shall we hear?'),roles.map((v,i)=>i?v.name:v.title).concat(d?[]:[kids]));
+  const baby=()=>send(lead,'kids',t('Выбери, с кем поиграть. Можно просто повторять за нами.','Pick a playmate. You can just copy us.'),roles.map(v=>v.name).concat(d?[]:[exit]));
+  const close=()=>send(lead,'done',d?t('Я снова рядом. Погуляем?','I’m back beside you. Go for a walk?'):t('Занавес. У меня как раз освободился рояль.','Curtain. The piano is free now.'),[C.tune,C.story,pick,kids]);
+  if(eq(exit)||a&&/^(стоп|закончить игру|не хочу|нет|хватит|выход|выйти|выйти из сцены|отмена|назад|другая тема|stop|no|cancel|quit|back|exit|leave scene)$/.test(x))return close();
+  if(eq(kids)||/для малыше|для маленьких|для детей|детск(ая|ие) (игр|практик)|^малыш|практики|little ones|for kids|for toddlers/.test(x))return baby();
+  if(!d&&/^(роза для нины|роза для меня|a rose for nina|a rose for me)$/.test(x)){
+   const nina=/нины|nina/.test(x);
+   return send(lead,'rose',nina?t('Я протянул розу Нине. Она взяла её за самый кончик стебля. Теперь мы оба держим цветок. Если я разожму пальцы, что останется между нами?','I offered Nina the rose. She took the very tip of the stem. Now we’re both holding it. If I let go, what will be left between us?'):t('Я подвинул к зеркалу пустой стул. Вот и ты. Там, в зеркале, у тебя тоже роза. Кто из нас кому её подарил?','I moved the empty chair up to the mirror. There you are. In the mirror you have a rose too. Which one of us gave it to the other?'),[nina?t('Расстояние','Distance'):t('Ты мне','You gave it to me'),nina?t('Тепло','Warmth'):t('Я тебе','I gave it to you'),kids,exit],'near',null,{nina})
+  }
+  if(stage==='rose'&&/^(расстояние|расстоянье|тепло|ты мне|я тебе|distance|warmth|you gave it to me|i gave it to you)$/.test(x)){
+    const word=a.nina?(/тепло|warmth/.test(x)?t('Нина подышала на холодный металл. На один миг на моей ладони появилось крошечное облако.','Nina breathed on the cold metal. For a moment a tiny cloud appeared on my palm.'):t('Я измерил. Ровно один стебель. Нина сделала шаг, и вся моя арифметика кончилась.','I measured it. Exactly one stem. Then Nina took a step and that was the end of my arithmetic.')):(/^я |^i /.test(x)?t('Значит, это я должен был сказать «спасибо». Попробую поклоном.','Then I owe you a thank you. Let me try a bow.'):t('Тогда я отпускаю стебель. Странно, как медленно разжимаются пальцы, когда отдаёшь что-то важное.','Then I’ll let go. It’s strange how slowly your fingers open when you give away something precious.'));
+    return send(lead,'end',word,[lead.title,pick,meaning,kids],a.nina?'wait':'bow')
+  }
+  if(eq(pick)||/^(другие персонажи|герои|позови героев|позови друзей|кто еще есть|другой герой|characters|friends|meet the cast)$/.test(x))return cast();
+  if(eq(story)||/как (вы |его |вас |тебя )?(созда(ли|вал|н)|ставили|поставили|придумали)|как (проходили|шли) репетиции|как вы репетировали|откуда взялась идея|как появил(ся|ась) (спектакль|постановка)|история создания|making of|how (did you rehearse|was .*made|did it start|did you make)/.test(x)){
+   return send(lead,'facts',d?t('Спектакль «В учёном обществе» вырос из выпускной работы Вани Заславца в ИТМО. Мы с Ирой Криворуковой и Ваней показываем тебе мир с высоты моих лап. Куда я поворачиваю голову, туда смотрит весь зал.','In a Learned Society grew out of Vanya Zaslavets’s graduation project at ITMO. With Ira Krivorukova and Vanya, I show you the world from paw height. When I turn my head, the whole audience looks that way.'):t('В Лаборатории новых медиа Иван Заславец придумал отдать «Чайку» роботам. На репетициях нас просили сыграть короткие этюды. Изучали, как гнётся моя рука, и искали движение, по которому ты узнаешь волнение Треплева.','At the New Media Lab, Ivan Zaslavets imagined robots staging The Seagull. We rehearsed short études. The team studied the way my arm bends, looking for a movement that would let you see Treplev’s nerves.'),[meaning,lead.title,pick,kids],'',origins)
+  }
+  if(eq(meaning)||/замысел|что (.* )?закладывал|что .*хотел.*сказать|о чем (ваш |этот |твой |же )?спектакль|смысл (спектакля|постановки)|главная идея|что значит этот спектакль|what.s the idea|what is .*about|meaning of the show|what does it mean|^зачем роботы$/.test(x)){
+   return send(lead,'facts',d?t('Моя камера выводит на стены то, что я вижу. Можно разглядеть каждую пуговицу Жоржа и всё-таки не понять, как ему одиноко. В спектакле есть надежда на взаимную заботу. Как бы ты показал её без слов?','My camera puts what I see on the walls. You can count every button on Georges’s coat and still miss how lonely he is. The show asks if we can care for each other. What would that look like without words?'):t('Треплев ищет новые формы для театра. Иван Заславец перевернул задачу. Что, если мы, машины, сами прочтём «Чайку» и поставим её по-своему? У меня есть мотор, тяжёлая рука и крошечная пауза. С чего начинается роль?','Treplev wants new forms of theatre. Ivan Zaslavets turned the question around. What if we machines read The Seagull and staged it our way? I have a motor, a heavy arm and a tiny pause. Where does my part begin?'),[lead.title,story,pick,kids],'',idea)
+  }
+  const name=x.replace(/^(?:позови|позвать|давай с|хочу (?:поговорить )?с|можно|пригласи|привет|зови|давай|call|talk to|meet|bring in|hello) /,'');
+  const chosen=roles.find(o=>eq(o.name)||eq(o.voice)||o.alias.includes(name)||is(name,o.name)||(o.key==='goose'&&/^(?:гусем|гусь иван.*|гуся ивана.*)$/.test(name))||(o.key==='cat'&&name==='котом')||(o.key==='pig'&&name==='хавроньей')||(o.key==='nina'&&name==='ниной')||(o.key==='writer'&&name==='тригориным'));
+  const title=roles.find(o=>eq(o.title));
+  if(title)return begin(title);
+  if(stage==='kids'&&chosen)return small(chosen);
+  if(stage==='play'&&(eq(r.yes)||/^(да|готов[оа]?|получилось|еще|yes|done|ready|again)$/.test(x)))return send(r,'played',r.echo,[t('Ещё разок','Once more'),kids,C.tune,exit],r.key==='goose'?'hornTap':d?'stepPair':'open',r.source);
+  if(stage==='played'&&/^(еще разок|еще|повторить|once more|again)$/.test(x))return small(r);
+  if(eq(again)&&a)return begin(r);
+  if(!s.turn&&/^(да|давай|поищем|попробуем|конечно|yes|ok|let s try|sure)$/.test(x)||/^(тайна|загадка|расскажи секрет|удиви меня|загадай загадку|секрет|mystery|surprise me|riddle)$/.test(x))return begin(lead);
+  const synonyms={
+   goose:[/эхо|echo/,/тишин|молч|silent|silence/],cat:[/прощ|пока|goodbye/,/замр|замер|still/],pig:[/ждать|подожд|wait/,/звать|позов|call/],steps:[/останов|замр|жди|stop|wait/,/рядом|сяд|сесть|sit|beside/],
+   pause:[/нина|она|nina|she did/,/задерж|подожд|позже|hold|later|wait/],nina:[/двер|щель|door/,/свет|light/],writer:[/вдруг|внезапно|sudden/,/перевер|оборот|turn/]
+  };
+  const firstWords={goose:[/это я|^я$|^да$|it was me|^yes$/, /каштанк|kashtanka/],cat:[/здоров|привет|hello/,/машу|помах|wave/],pig:[/откр|open/,/стуч|стук|knock/],steps:[/беги|беж|подбег|run/,/посмотр|взгляд|look/],pause:[/^ты|костя|you|kostya/,/сразу|быстро|сейчас|now|once/],nina:[/берег|shore/,/голос|voice/],writer:[/робк|тихо|shy/,/остав|leave/]};
+  if(stage==='first'||stage==='second'){
+   const i=stage==='first'?0:1, one=i?r.a:r.left[0],two=i?r.b:r.right[0];
+   let n=eq(one)?0:eq(two)?1:-1;
+   if(n<0&&!/^(позови|пригласи|позвать|call|meet) /.test(x)&&x.length<72&&!/^(кто |как |расскажи|что |who |how |what )/.test(x)&&(!chosen||chosen===lead&&r.key==='goose'&&i||chosen.key==='nina'&&r.key==='pause'&&!i)){
+    if(/^(2|второ[йе]|second)$/.test(x)||synonyms[r.key][i].test(x))n=1;
+    else if(/^(1|первы[йе]|first)$/.test(x)||firstWords[r.key][i].test(x))n=0;
+   }
+   if(n>=0){
+    if(!i)return send(r,'second',(n?r.right:r.left)[1]+'\n\n'+r.again,[r.a,r.b,kids,exit],r.key==='pause'?'near':r.key==='goose'?'horn':'',r.source,{path:n});
+    const cue=r.key==='pause'?(n?'wait':'bow'):r.key==='goose'?(n?'horn':'hornTap'):r.key==='steps'?(n?'':'stepPair'):r.key==='pig'&&!n?'knock':'';
+    const callback=r.key==='goose'?(a.path?t('Эхо вернулось. ','The echo came back. '):t('Раз, два, вступаем! ','One, two, together! ')):r.key==='pause'?(a.path?t('Я посмотрел на Нину. ','I looked at Nina. '):t('Я повторил жест. ','I made the gesture again. ')):'';
+    return send(r,'end',callback+(n?r.eb:r.ea),[again,pick,meaning,kids],cue,r.source)
+   }
+   if(/^(не знаю|подскажи|а ты|почему|помоги|не понимаю|hint|why|i don t know|help)$/.test(x))return send(r,stage,t('Попробуем оба варианта по очереди? Выбери, с какого начнём.','Let’s try both. Which one shall we try first?'),[one,two,kids,exit],'',r.source,{path:a.path});
+  }
+  if(chosen&&!(s.flow==='line'||s.flow==='name'||s.flow==='branch'||s.mime)&&(!a||chosen!==lead||stage==='kids'||stage==='cast'||stage==='done'||stage==='end'))return begin(chosen);
+  if(d&&/^(кто так(ой|ая) |расскажи (о |про )|who is |tell me about )/.test(x)&&!/(играл|управля|оператор)/.test(x)){
+   const j=/гус|иван иваныч|goose/.test(x)?1:/кот[аеу ]|кот$|федор|cat$/.test(x)?2:/хаврон|свин|pig$/.test(x)?3:0;
+   if(j)return send(lead,'facts',[
+    '',t('У Ивана Ивановича вместо длинной гусиной шеи манипулятор, а на конце труба. В показе, о котором пишет ПТЖ, гусем управляла Ольга Виноградова.','Ivan Ivanovich has a robotic arm for a neck and a horn at the end. Olga Vinogradova operated the goose in the performance reviewed by the St Petersburg Theatre Journal.'),
+    t('Кота Фёдора Тимофеевича играет «Глазастик». На хвосте у него перчатка. Она умеет махать зрителям.','The cat is played by Glazastik. He has a glove on his tail. It can wave to the audience.'),
+    t('Хавронья Ивановна ездит на больших колёсах. Ей доверили закрывать дверь перед Жоржем.','Khavronya Ivanovna rolls on big wheels. She gets to close the door in front of Georges.')
+   ][j],[roles[j].name,pick,kids,exit],'',roles[j].source)
+  }
+  return pass()
+ }
+ return {...base,reply,opening,entries,roles,pick,kids,story,meaning}
+}
+
+const bot=Company(Voice(C,Theatre,Q),C,[{"key":"steps","name":"Каштанка","title":"Чей это шаг?","voice":"Каштанка","cue":"halting","first":"Узнаю Жоржа по шагам. Сегодня одного шага не хватает. Ботинок уже поднялся, а пол всё ждёт. Мне подбежать или тоже остановиться?","left":["Подбеги","Я подбежала. На стене выросло его лицо. Жорж смотрит мимо моей камеры, совсем чуть-чуть в сторону."],"right":["Остановись","Остановилась. Исчез стук моих лап. И я услышала, как Жорж тихо позвал меня."],"again":"Посмотрим, куда он смотрит, или сядем рядом?","a":"Посмотрим","ea":"Там, на стене, я. Вернее, моя тень. Пока я разглядывала Жоржа, он разглядывал меня. Кто же из нас был зрителем?","b":"Сядем рядом","eb":"Теперь в кадре только два ботинка и две лапы. Жорж чуть подвинулся, чтобы мне хватило места. А я думала, это я пришла его утешать.","practice":"Двумя пальчиками сделай по ладошке два шага. Топ-топ.","yes":"Топ-топ","echo":"Узнала твои шаги! Положи ладошку на коленку. Я рядышком положу лапу.","source":["Александринский театр · «В учёном обществе»","https://alexandrinsky.ru/afisha-i-bilety/m-150-11-v-uchyenom-obshchestve-nauchno-tekhnologicheskiy-performans-/"],"alias":["чей это шаг","чей шаг","про жоржа","след жоржа","whose step","georges"]},{"key":"goose","name":"Гусь","title":"Третий гудок","voice":"Гусь Иван Иванович","cue":"horn","first":"Прошу тишины. Я сыграл две ноты. Третья прозвучала, когда я уже опустил трубу. Это ты?","left":["Это я","Тогда мы дуэт. Странно… я ещё не вдохнул, а ты уже знаешь, когда вступать."],"right":["Это эхо","Проверим. Я сыграю тихо. Если эхо вернётся громче, у нас в зале кто-то прячется."],"again":"Кому оставим последнюю ноту?","a":"Каштанке","ea":"Ту-ту… Топ! Каштанка сыграла свою ноту лапой. Пожалуй, на поклоне я тоже топну.","b":"Тишине","eb":"Ту-ту… Слышишь, как весь зал ждёт? Вот она. Самая длинная нота, какую я играл.","practice":"Я скажу «га-га». А ты тихонько хлопни один раз.","yes":"Хлоп!","echo":"Га-га, хлоп! Вот и вся песенка. Теперь я хлопну крылом, а ты скажи «га-га».","source":["Петербургский театральный журнал · «Спросить у другого»","https://ptj.spb.ru/blog/sprosit-u-drugogo/"],"alias":["гусь","гуся","иван иванович","иван иваныч","га га","goose","ivan ivanovich","goose ivan","the goose"]},{"key":"cat","name":"Кот","title":"Чья перчатка?","voice":"Кот Фёдор Тимофеевич","cue":"purr","first":"Мой хвост в перчатке кому-то машет. Я-то сплю. Как по-твоему, он здоровается или прощается?","left":["Здоровается","В таком случае я уже со всеми знаком. Осталось проснуться и узнать, с кем."],"right":["Прощается","Очень предусмотрительно. Я люблю уходить последним. Хвост начинает прощаться заранее."],"again":"Махнёшь в ответ или замрёшь?","a":"Помашу","ea":"Перчатка остановилась. Теперь она зритель. А выступаешь ты.","b":"Замру","eb":"Мы оба замерли. Зато тень моей перчатки всё ещё машет. Кажется, свет тоже хочет играть.","practice":"Спрячь большой пальчик в кулачок. Теперь пусть он выглянет.","yes":"Выглянул","echo":"Ага, поймал взглядом! Теперь я закрою один глаз. Спрячь пальчик ещё раз.","source":["Петербургский театральный журнал · «Спросить у другого»","https://ptj.spb.ru/blog/sprosit-u-drugogo/"],"alias":["кот","кота","федор","федор тимофеевич","кот федор","котик","cat","the cat","fyodor"]},{"key":"pig","name":"Хавронья","title":"Дверь на колёсах","voice":"Хавронья Ивановна","cue":"roll","first":"Весь вечер я закрываю дверь перед Жоржем. Сегодня он остановился за шаг до неё. Мне впервые нечего делать. Открыть?","left":["Открой","Открыла. Он всё стоит. А я думала, ему мешала дверь."],"right":["Подожди","Жду. Колёса молчат. С той стороны тихонько постучали."],"again":"Как дать ему знать, что здесь кто-то есть?","a":"Постучать","ea":"Тук. Оттуда тоже тук. Теперь у двери две стороны и один разговор.","b":"Позвать","eb":"«Жорж!» Он обернулся. Давненько я не видела его лица. Всё смотрела на ручку двери.","practice":"Прокати пальчик по ладошке, как колесо. У края остановись.","yes":"Остановились","echo":"Мои колёса тоже встали. Открой ладошку, как дверь. Каштанка, проходи!","source":["Петербургский театральный журнал · «Спросить у другого»","https://ptj.spb.ru/blog/sprosit-u-drugogo/"],"alias":["свинья","свинку","свинка","хавронья","хавронья ивановна","хавронью","хавроня","pig","the pig","khavronya"]}],false),key='mini.'+C.id+'.1'+miniScope(),clock=d=>new Date(d).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
 const paths={
  chat:'M20 11a8 8 0 0 1-8 8H8l-5 2 1.5-5A8.4 8.4 0 1 1 20 11ZM8 10h8m-8 4h5',
  piano:'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm4 16v-7m6 0v7M8 4v9h2V4m4 0v9h2V4',
@@ -1421,9 +1537,10 @@ function stamp(at){
 function bubble(m,prev){
  if(!prev||new Date(prev.at).toDateString()!==new Date(m.at).toDateString())stamp(m.at);
  const item=node('div','item'+(m.me?' me':'')),box=node('div','bubble'),meta=node('div','meta');
+ if(!m.me&&m.speaker)box.append(node('span','speaking',m.speaker));
  const tx=node('span','text',m.text);box.append(tx);
  if(!m.me){
-  box.tabIndex=0;box.setAttribute('aria-label','О реплике. '+m.text);box.title='О реплике';
+  box.tabIndex=0;box.setAttribute('aria-label','О реплике. '+(m.speaker?m.speaker+'. ':'')+m.text);box.title='О реплике';
   box.onclick=()=>{if(!window.getSelection()?.toString())detail(m)};
   box.onkeydown=e=>{if(e.target===box&&(e.key==='Enter'||e.key===' ')){detail(m);e.preventDefault()}};
   if(m.sound){let b=btn('Повторить звук','wave',()=>{playSound(m.sound);b.classList.add('playing');setTimeout(()=>b.classList.remove('playing'),2000)},'',true);meta.append(b)}
@@ -1438,11 +1555,23 @@ function render(){
  store.log.forEach((m,i)=>bubble(m,store.log[i-1]));
  showOptions();repaintVoice();fit();if(!intro())toEnd()
 }
+function roleButtons(target){
+ const group=node('div','roles');
+ for(const label of [bot.roles[0].title,bot.kids,bot.pick,bot.roles[1].name]){
+   group.append(btn(label,'',()=>send(label)));
+ }
+ target.append(group)
+}
 function showOptions(){
  opts.className='';opts.replaceChildren();id('initial')?.remove();
  if(busy)return;
  const m=store.log[store.log.length-1],initial=intro(),target=initial?node('div'):opts;
- if(initial){target.id='initial';tape.append(target)}
+ if(initial){target.id='initial';tape.append(target);roleButtons(target)}
+ if(!initial&&m.study){
+  opts.classList.add('study');
+  m.opts.forEach((label,i)=>opts.append(btn(label,'',()=>send(label),i?'':'first')));
+  opts.scrollTop=0;return
+ }
  const isList=store.state.flow==='list';
  if(isList)opts.classList.add('full');
  (m.opts||[]).forEach((label,i)=>{
@@ -1491,6 +1620,14 @@ function row(txt,icon,fn,hint='',extra=''){
 }
 function detail(m,back){
  panel(m.q?'Слова Чехова':'Реплика',back);
+ if(m.study){
+  if(!m.pose)sheet.append(node('p','',m.text));
+  sheet.append(node('small','',m.fact?'Пересказ материалов спектакля от лица героя.':'Авторский этюд для диалога. Звуковые эффекты созданы для игры.'));
+  if(["https://alexandrinsky.ru/afisha-i-bilety/m-150-11-v-uchyenom-obshchestve-nauchno-tekhnologicheskiy-performans-/", "https://alexandrinsky.ru/afisha-i-bilety/robot-kostya-2-0/", "https://oteatre.info/v-chajke-chehova-sygraet-robot/", "https://ptj.spb.ru/blog/sprosit-u-drugogo/", "https://www.fontanka.ru/2024/02/24/73264343/"].includes(m.sourceURL)){
+   const link=node('a','source-study',m.sourceName);
+   link.href=m.sourceURL;link.target='_blank';link.rel='noopener noreferrer';sheet.append(link)
+  }
+ }
  if(m.q){
   let [text,work,role]=Q[m.q];const q=node('div','quote',text);
   q.append(node('small','',[role,work].filter(Boolean).join(' · ')));sheet.append(q);
@@ -1535,6 +1672,9 @@ function reset(all){
 function menu(){
  panel(C.title);
  if(!busy){
+  for(const [label,icon] of [[bot.pick,'person'],[bot.kids,'play'],[bot.meaning,'chat'],[bot.story,'stage']]){
+   row(label,icon,()=>{close();store.state.flow='';send(label)});
+  }
   row('О спектакле','info',()=>{close();store.state.flow='';send('Расскажи о спектакле')});
   row(C.play,C.icons[2],()=>{close();store.state.flow='';send(C.story)},'3');
   row(C.tune,C.icons[1],()=>{close();store.state.flow='';send(C.tune)});
@@ -2408,7 +2548,7 @@ const showArchive=(()=>{
  }
 })();
 const launchParams = new URLSearchParams(location.search);
-const sceneCommands = {backstage:'Расскажи о спектакле',scene1:C.scenes[0].title,scene2:C.scenes[1].title,scene3:C.scenes[2].title,sound:C.tune,quote:'Цитата Чехова'};
+const sceneCommands = {...bot.entries,backstage:'Расскажи о спектакле',scene1:C.scenes[0].title,scene2:C.scenes[1].title,scene3:C.scenes[2].title,sound:C.tune,quote:'Цитата Чехова'};
 
 function openScene(start) {
  if(start === 'archive'){
