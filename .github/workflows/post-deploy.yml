@@ -35,8 +35,8 @@ jobs:
                 "domain": "kashtanka-artist.ru",
                 "pages_branch": "main",
                 "headings": {
-                  "/": "Робот Каштанка",
-                  "/en/": "Robot Kashtanka",
+                  "/": "В учёном обществе",
+                  "/en/": "In a Learned Society",
                   "/press/": "Публикации",
                   "/en/press/": "Press",
                   "/creators/": "Создатели",
@@ -83,6 +83,7 @@ jobs:
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urljoin, urlsplit, urldefrag
+          from xml.etree import ElementTree
 
           REDIRECTS = {301, 302, 303, 307, 308}
           LIMIT = 64
@@ -215,6 +216,11 @@ jobs:
                   self.active = None
                   self.links = []
                   self.assets = []
+                  self.meta = {}
+                  self.canonical = []
+                  self.alternates = {}
+                  self.h1_count = 0
+                  self.json_ld = []
                   self.feed(raw.decode("utf-8-sig"))
                   self.close()
 
@@ -224,6 +230,16 @@ jobs:
                       self.lang = a.get("lang", "").lower().split("-")[0]
                   if tag in self.parts:
                       self.active = tag
+                  if tag == "h1":
+                      self.h1_count += 1
+                  if tag == "meta":
+                      self.meta[a.get("name") or a.get("property")] = a.get("content", "")
+                  if tag == "link" and a.get("rel") == "canonical":
+                      self.canonical.append(a.get("href"))
+                  if tag == "link" and a.get("hreflang"):
+                      self.alternates[a["hreflang"]] = a.get("href")
+                  if tag == "script" and a.get("type") == "application/ld+json":
+                      self.active = "json_ld"
                   if tag == "a" and a.get("href"):
                       self.links.append((a["href"], (a.get("hreflang") or a.get("lang", "")).lower()))
                   if tag in {"img", "script"} and a.get("src"):
@@ -232,10 +248,15 @@ jobs:
                       self.assets.append(a["href"])
 
               def handle_endtag(self, tag):
+                  if tag == "script" and self.active == "json_ld":
+                      self.active = None
                   if self.active == tag:
                       self.active = None
 
               def handle_data(self, data):
+                  if self.active == "json_ld":
+                      self.json_ld.append(data)
+                      return
                   if self.active:
                       self.parts[self.active].append(data)
 
@@ -285,6 +306,7 @@ jobs:
                   self.base = "https://" + self.host
                   self.rows = []
                   self.pages = dict(site["headings"])
+                  self.documents = {}
                   self.assets = set()
                   self.cache = {}
                   self.unreachable = 0
@@ -332,6 +354,7 @@ jobs:
                           self.unreachable += 1
                       raise
                   page = validate_page(reply, path, self.pages[path])
+                  self.documents[self.base + path] = page
                   if path in ("/", "/en/"):
                       self.home(path, page)
                   return f"HTTP/{reply.protocol} 200 · {page.lang.upper()} · {self.pages[path] or 'HTML'}"
@@ -350,6 +373,42 @@ jobs:
                           if item and ext(item) != "css":
                               self.assets.add(item)
                   return f"200 · {reply.mime} · {len(reply.body):,} Б"
+
+              def seo(self):
+                  # Only inspect URLs already fetched from the homepages. Never follow XML links.
+                  reply = self.get(self.base + "/sitemap.xml")
+                  require(reply.code == 200 and len(reply.body) < 512000, "недоступна карта сайта")
+                  try:
+                      xml = ElementTree.fromstring(reply.body)
+                  except ElementTree.ParseError as exc:
+                      raise Problem("ошибка XML в карте сайта") from exc
+                  urls = [node.text for node in xml.findall("{*}url/{*}loc")]
+                  require(urls and len(urls) == len(set(urls)), "пустая карта или дубли URL")
+                  public = {url for url, page in self.documents.items()
+                            if not re.search(r"\b(noindex|none)\b", page.meta.get("robots", ""), re.I)}
+                  require(set(urls) == public, "сверьте карту, robots и ссылки на страницах " +
+                          ", ".join(sorted(public.symmetric_difference(urls)))[:240])
+                  titles, descriptions = set(), set()
+                  for url in urls:
+                      page = self.documents[url]
+                      title, desc = page.content("title"), page.meta.get("description", "").strip()
+                      require(title not in titles and desc and desc not in descriptions, f"{url} · title/description")
+                      titles.add(title)
+                      descriptions.add(desc)
+                      require(page.h1_count == 1 and page.content("h1"), f"{url} · H1")
+                      require(page.canonical == [url] and page.meta.get("og:url") == url, f"{url} · canonical/og:url")
+                      require(page.alternates.get(page.lang) == url, f"{url} · hreflang")
+                      for lang in ("ru", "en"):
+                          other = page.alternates.get(lang)
+                          require(other in public and self.documents[other].lang == lang and
+                                  self.documents[other].alternates.get(page.lang) == url, f"{url} · hreflang {lang}")
+                      require(page.json_ld and all(json.loads(data) for data in page.json_ld), f"{url} · JSON-LD")
+                      image = page.meta.get("og:image", "")
+                      require(image.startswith(self.base + "/"), f"{url} · og:image")
+                      self.assets.add(local_path(url, image))
+                      for href, _ in page.links:
+                          require("/en/en/" not in href, f"{url} · повтор префикса en")
+                  return f"{len(urls)} URL · метаданные, языки и JSON-LD"
 
               def negative(self):
                   path = "/pages-missing-" + uuid.uuid4().hex + ".html"
@@ -372,6 +431,7 @@ jobs:
                   # Exactly one level of links from each homepage, plus required pages even if unlinked.
                   for path in sorted(set(self.pages) - {"/", "/en/"})[:LIMIT]:
                       self.record(path, self.page, path)
+                  self.record("SEO · sitemap.xml", self.seo)
                   self.record("Контроль 404", self.negative)
                   css = {p for p in self.assets if ext(p) == "css"}
                   for path in sorted(css)[:LIMIT]:
