@@ -346,7 +346,13 @@ html:has(#photo-viewer[open]) { overflow: hidden; }
   .hero .hero-cta { margin-top: 18px; }
   .content { line-height: 1.5; }
   .content h2 { font-size: clamp(2rem,9.3vw,2.55rem); }
-  #afisha .upcoming article { padding-top: 18px; }
+  .hero-image { aspect-ratio: 1.2; margin-top: -7%; }
+  #afisha { padding-block: 22px; }
+  #afisha .section-head { margin-bottom: 12px; }
+  #afisha .upcoming article { padding-top: 12px; }
+  #afisha + #scenes { padding-top: 22px; }
+  #scenes .section-head { gap: 8px; margin-bottom: 16px; }
+  .thumbnails { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #afisha .dateline { font-size: .9rem; }
   .section-head { margin-bottom: 20px; }
   .section-cta { margin-top: 18px; }
