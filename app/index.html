@@ -70,7 +70,9 @@
         "name": "Каштанка",
         "author": {
           "@type": "Person",
-          "name": "Антон Чехов"
+          "name": "Антон Чехов",
+          "@id": "https://kashtanka-artist.ru/creators/chekhov/#person",
+          "url": "https://kashtanka-artist.ru/creators/chekhov/"
         }
       },
       "url": "https://kashtanka-artist.ru/"
@@ -95,11 +97,11 @@
 #chekhov .signature{font:400 13px/1.45 Manrope,Arial,sans-serif;color:var(--muted)}
 #chekhov .remark{font-size:16px;line-height:1.5;max-width:36em;margin:0;color:var(--text)}
 #chekhov .reader-links{display:flex;gap:3px 19px;align-items:center;flex-wrap:wrap;margin-top:10px}
-#chekhov a{color:var(--accent);display:inline-flex;align-items:center;min-height:38px;font:700 14px/1.35 Manrope,Arial,sans-serif;text-decoration-line:underline;text-underline-offset:5px;text-decoration-color:var(--line)}
-#chekhov a:hover,#chekhov a:focus-visible{text-decoration-color:currentColor}
-#chekhov a:first-child{padding:10px 15px;background:var(--accent);color:var(--dark-ink);border-radius:60px;text-decoration:none}
-#chekhov a:first-child:hover{background:var(--text)}
-@media(max-width:780px){#chekhov{grid-template-columns:1fr;gap:14px}#chekhov .reader-links{gap:4px 15px}#chekhov a{font-size:14px}#chekhov .remark{font-size:15px}}
+#chekhov .reader-links a{color:var(--accent);display:inline-flex;align-items:center;min-height:38px;font:700 14px/1.35 Manrope,Arial,sans-serif;text-decoration-line:underline;text-underline-offset:5px;text-decoration-color:var(--line)}
+#chekhov .reader-links a:hover,#chekhov .reader-links a:focus-visible{text-decoration-color:currentColor}
+#chekhov .reader-links a:first-child{padding:10px 15px;background:var(--accent);color:var(--dark-ink);border-radius:60px;text-decoration:none}
+#chekhov .reader-links a:first-child:hover{background:var(--text)}
+@media(max-width:780px){#chekhov{grid-template-columns:1fr;gap:14px}#chekhov .reader-links{gap:4px 15px}#chekhov .reader-links a{font-size:14px}#chekhov .remark{font-size:15px}}
 </style><style>.people-links>div>a{display:block;width:fit-content;margin-bottom:10px}.credits dd a{text-decoration:underline;text-underline-offset:3px}.credits dd{min-width:0;overflow-wrap:anywhere}.history.people-links a{max-width:100%}</style><style>
 
 .theatre{border-radius:26px;overflow:hidden;isolation:isolate;background:#160f0e;--pad:clamp(24px,4.2vw,60px)}
@@ -279,7 +281,8 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
 
 
 <link rel="stylesheet" href="design.css"><script defer src="site.js"></script>
-<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="mobile.css"><script defer src="mobile.js"></script></head>
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="mobile.css"><script defer src="mobile.js"></script><script defer src="people.js"></script>
+</head>
 <body id="top" class="kashtanka">
   <header class="frame appbar"><a class="logo" href="index.html"><img alt="" src="icon-180.png"/>Робот Каштанка</a><a class="agenda" href="index.html#afisha">29 января</a><a href="en.html" hreflang="en">EN</a><button aria-label="На экран «Домой»" hidden="" id="setup"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M7 10H4v11h16V10h-3"></path></svg></button></header>
 <dialog id="install"><h2>На экран «Домой»</h2><p>В Safari нажмите «Поделиться», выберите «На экран Домой» и нажмите «Добавить». В первый раз откройте приложение с экрана «Домой» при подключении к интернету.</p><form method="dialog"><button>Понятно</button></form></dialog>
@@ -288,9 +291,9 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
  <div class="cover">
   <img width="4096" height="2731" fetchpriority="high" class="coverPhoto" src="performance.jpg" alt="Месье Жорж и Каштанка на сцене">
   <div class="coverText">
-   <p class="pretitle">Спектакль по «Каштанке» А. П. Чехова</p>
+   <p class="pretitle">Спектакль по «Каштанке» <a class="k-person" href="creators-chekhov.html">А. П. Чехова</a></p>
    <h1>В учёном <span>обществе</span></h1>
-   <p class="directors">Режиссёры <strong>Ирина Криворукова и Иван Заславец</strong></p>
+   <p class="directors">Режиссёры <strong><a class="k-person" href="creators-ira.html">Ирина Криворукова</a> и <a class="k-person" href="creators-ivan.html">Иван Заславец</a></strong></p>
    <nav class="coverLinks" aria-label="О постановке">
     <a href="#team">Команда спектакля <span aria-hidden="true"></span></a>
     <a href="#history">О спектакле <span aria-hidden="true"></span></a>
@@ -315,20 +318,21 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
  <div class="portrait">
  <div class="teamLead">
   <h2 id="team-title">Команда спектакля</h2>
-  <p>Когда Каштанка поворачивает голову, весь зал видит сцену её глазами. Иван Заславец ведёт робособаку, Камила Юсупова отвечает за видео и компьютерное зрение, а Евгений Рыжик играет месье Жоржа.</p>
+  <p>Когда Каштанка поворачивает голову, весь зал видит сцену её глазами. <a class="k-person" href="creators-ivan.html">Иван Заславец</a> ведёт робособаку, <a class="k-person" href="creators-kamila.html">Камила Юсупова</a> отвечает за видео и компьютерное зрение, а <a class="k-person" href="index.html#credit-ryzhik">Евгений Рыжик</a> играет месье Жоржа.</p>
   <a class="text-link" href="creators.html">Истории создателей <span aria-hidden="true"></span></a>
  </div>
  <figure><img src="company.jpg" width="900" height="600" loading="lazy" alt="Участники команды собрались вокруг Каштанки в ММОМА"><figcaption>Команда с Каштанкой в ММОМА · © AZ</figcaption></figure></div>
  <div class="members" id="cast"><div><h3>На сцене</h3><dl class="roster">
 <dt>Каштанка</dt><dd>Робособака Unitree A1. Оператор — <a href="creators-ivan.html">Иван Заславец</a></dd>
-<dt>Кот Фёдор Тимофеевич</dt><dd>Робот «Глазастик». Робототехник — Элина Родионова</dd>
+<dt>Кот Фёдор Тимофеевич</dt><dd id="credit-rodionova">Робот «Глазастик». Робототехник — Элина Родионова</dd>
 <dt>Гусь Иван Иванович</dt><dd>Манипулятор Doosan A0509s. Оператор — <a href="creators-olga.html">Ольга Виноградова</a></dd>
-<dt>Свинья Хавронья Ивановна</dt><dd>Самодельный робот. Оператор — Виктория Самохина</dd>
-<dt>Месье Жорж</dt><dd>Евгений Рыжик</dd>
+<dt>Свинья Хавронья Ивановна</dt><dd id="credit-samokhina">Самодельный робот. Оператор — Виктория Самохина</dd>
+<dt>Месье Жорж</dt><dd id="credit-ryzhik">Евгений Рыжик</dd>
 </dl></div><div><h3>Постановочная команда</h3><dl class="roster">
+<dt>Автор рассказа «Каштанка»</dt><dd><a href="creators-chekhov.html">Антон Чехов</a></dd>
 <dt>Режиссура</dt><dd><a href="creators-ira.html">Ирина Криворукова</a> и <a href="creators-ivan.html">Иван Заславец</a></dd>
 <dt>Компьютерное зрение и видео</dt><dd><a href="creators-kamila.html">Камила Юсупова</a></dd>
-<dt>Свет</dt><dd>Оля Ефремова</dd>
+<dt>Свет</dt><dd id="credit-efremova">Оля Ефремова</dd>
 <dt>Помощник режиссёра (Ангел сцены)</dt><dd><a href="creators-konstantin.html">Константин Мошников</a></dd>
 <dt>Звук на «Нейро-ночи»</dt><dd><a href="creators-daniil.html">Даниил Колотов</a></dd>
 <dt>Продюсер в Москве</dt><dd><a href="creators-anastasia.html">Анастасия Демакина</a>, «Территория.Kids»</dd>
@@ -366,7 +370,7 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
 <section class="content" id="scenes" aria-labelledby="scenes-title">
 <h2 id="scenes-title">Игры с Каштанкой</h2>
 <section id="chekhov" aria-label="Чехов на сцене">
-        <div><blockquote>«Иван Иваныч, пожалуйте!»</blockquote><p class="signature">А. П. Чехов · «Каштанка» · Глава IV</p></div>
+        <div><blockquote>«Иван Иваныч, пожалуйте!»</blockquote><p class="signature"><a class="k-person" href="creators-chekhov.html">А. П. Чехов</a> · «Каштанка» · Глава IV</p></div>
         <div><p class="remark">Гусь не выходит. Как Жоржу позвать его ещё раз? На всю арену или так тихо, чтобы услышала только Каштанка?</p><div class="reader-links"><a href="simulator.html?scene=chekhov">Сыграть Чехова</a><a href="simulator.html?scene=text">Читать Чехова</a><a href="simulator.html?scene=goose">Позвать гуся</a></div></div>
       </section>
       <div class="scenes">
@@ -390,7 +394,7 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
 <section class="content playbill" id="playbill" aria-labelledby="playbill-title">
       <div class="route">
         <h2 id="playbill-title">Архив показов</h2>
-        <article><p class="date dateline">2 и 3 июня 2023 года · Санкт-Петербург</p><h3>STAGE, галерея AIR ИТМО</h3><p>Петербургские зрители увидели «В учёном обществе» в галерее Университета ИТМО. В магистерской работе Иван Заславец описал репетиции с роботами и отклики первых зрителей.</p></article><article><p class="date dateline">16 и 17 сентября 2023 года · Москва · 16+</p><h3>«Формы диалога»</h3><p>Московскую премьеру сыграли в Образовательном центре ММОМА. В проекте Политехнического музея и ММОМА Каштанка была и героиней спектакля, и экспонатом выставки.</p></article><article><p class="date dateline">2 и 3 ноября 2023 года · Москва · 12+</p><h3>«Территория.Kids» и «Чехонте_фест»</h3><p>Три показа в Ермолаевском переулке, 17. В программе фестиваля — 2 ноября в 20:00 и 3 ноября в 18:00 и 20:00.</p></article><article><p class="date dateline">18 и 19 мая 2024 года · Санкт-Петербург · 6+</p><h3>Новая сцена Александринского театра</h3><p>На фестивале «М.150.11» Каштанка играла в Медиацентре Новой сцены имени Вс. Мейерхольда. В каждый из двух вечеров было по два показа — в 18:30 и 20:00.</p></article><article><p class="date dateline">Март 2026 года · Москва</p><h3>«Ночь театров» в «Новом Манеже»</h3><p>Каштанка вышла в Театральный зал на открытии городской акции «Ночь театров». Вечер объединил «В учёном обществе», фрагменты «Без Есенина» и концертную версию «Вальса Бостон».</p></article>
+        <article><p class="date dateline">2 и 3 июня 2023 года · Санкт-Петербург</p><h3>STAGE, галерея AIR ИТМО</h3><p>Петербургские зрители увидели «В учёном обществе» в галерее Университета ИТМО. В магистерской работе <a class="k-person" href="creators-ivan.html">Иван Заславец</a> описал репетиции с роботами и отклики первых зрителей.</p></article><article><p class="date dateline">16 и 17 сентября 2023 года · Москва · 16+</p><h3>«Формы диалога»</h3><p>Московскую премьеру сыграли в Образовательном центре ММОМА. В проекте Политехнического музея и ММОМА Каштанка была и героиней спектакля, и экспонатом выставки.</p></article><article><p class="date dateline">2 и 3 ноября 2023 года · Москва · 12+</p><h3>«Территория.Kids» и «Чехонте_фест»</h3><p>Три показа в Ермолаевском переулке, 17. В программе фестиваля — 2 ноября в 20:00 и 3 ноября в 18:00 и 20:00.</p></article><article><p class="date dateline">18 и 19 мая 2024 года · Санкт-Петербург · 6+</p><h3>Новая сцена Александринского театра</h3><p>На фестивале «М.150.11» Каштанка играла в Медиацентре Новой сцены имени Вс. Мейерхольда. В каждый из двух вечеров было по два показа — в 18:30 и 20:00.</p></article><article><p class="date dateline">Март 2026 года · Москва</p><h3>«Ночь театров» в «Новом Манеже»</h3><p>Каштанка вышла в Театральный зал на открытии городской акции «Ночь театров». Вечер объединил «В учёном обществе», фрагменты «Без Есенина» и концертную версию «Вальса Бостон».</p></article>
       </div>
       <figure class="poster"><figcaption class="k-stamp">Архив · Петербург · май 2024</figcaption>
         <a href="https://kashtanka-artist.ru/stage/afisha.pdf" target="_blank" rel="noopener" aria-label="Открыть афишу Новой сцены в PDF">

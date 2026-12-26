@@ -77,3 +77,8 @@ body .k-footer a:hover,body .k-footer button[data-metrika-settings]:hover{color:
 }
 @media(prefers-reduced-motion:reduce){.k-footer *{transition:none!important}}
 @media print{.k-tools,.k-footer,.dock{display:none!important}}
+
+body a.k-person{display:inline;font:inherit;color:inherit;text-underline-offset:.17em;text-decoration:underline;text-decoration-color:var(--k-peach);text-decoration-thickness:1px;text-decoration-skip-ink:auto}
+body a.k-person:hover,body a.k-person:focus-visible{color:var(--k-peach);text-decoration-color:currentColor}
+.roster dd[id]{scroll-margin-top:32vh}
+.roster dd:target{color:var(--k-peach);text-decoration:underline;text-underline-offset:.2em}
