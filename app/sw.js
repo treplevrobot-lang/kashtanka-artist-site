@@ -1,4 +1,4 @@
-const prefix='mobile-stage-',cacheName=prefix+'kashtanka-20261226-stage1',files=["creators-olga.html", "en-creators-olga.html", "olga-vinogradova.webp", "character-icon.webp", "character.webp", "company.jpg", "creators-ira.html", "creators-ivan.html", "creators.html", "edition.css", "en-creators-ira.html", "en-creators-ivan.html", "en-creators.html", "en-press.html", "en.html", "gallery.js", "georges.png", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "kashtanka-unitree.png", "landing.css", "manifest.webmanifest", "manrope-bold.woff", "manrope-regular.woff", "mobile.css", "mobile.js", "performance.jpg", "portraits.js", "poster.jpg", "press-en.js", "press.html", "press.js", "simulator-en.html", "simulator.html"];
+const prefix='mobile-stage-',cacheName=prefix+'kashtanka-20261226-stage2',files=["creators-olga.html", "en-creators-olga.html", "olga-vinogradova.webp", "character-icon.webp", "character.webp", "company.jpg", "creators-ira.html", "creators-ivan.html", "creators.html", "edition.css", "en-creators-ira.html", "en-creators-ivan.html", "en-creators.html", "en-press.html", "en.html", "gallery.js", "georges.png", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "kashtanka-unitree.png", "landing.css", "manifest.webmanifest", "manrope-bold.woff", "manrope-regular.woff", "mobile.css", "mobile.js", "performance.jpg", "portraits.js", "poster.jpg", "press-en.js", "press.html", "press.js", "simulator-en.html", "simulator.html"];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
  await cache.addAll(files.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()
@@ -6,7 +6,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const fresh=await caches.open(cacheName);
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName){
-  if(k===prefix+'kashtanka-20261226-library2'){
+  if(k===prefix+'kashtanka-20261226-library2'||k===prefix+'kashtanka-20261226-stage1'){
    const old=await caches.open(k);
    for(const req of await old.keys()){
     if(!/\/chekhov-(?:index|drawings3|drawings18|[0-9]{1,2})[.]json$/.test(req.url))continue;
