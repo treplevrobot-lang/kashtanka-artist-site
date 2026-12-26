@@ -1,0 +1,36 @@
+body{margin:0}
+.venue .k-bar{gap:12px}
+.venue .k-bar>[hreflang]{display:grid;place-items:center;min-width:44px;height:44px;border:1px solid var(--k-rule);border-radius:50%;font-size:.9rem;text-decoration:none}
+.venue section:first-child{border-top:0}
+.venue section{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,78px);align-items:center}
+.venue section>div,.venue figure{min-width:0}
+.k-shell.venue h1{font-size:min(4.95vw,64px);letter-spacing:-.058em;margin:18px 0 26px;overflow-wrap:anywhere}
+.venue h2{font-size:clamp(1.8rem,3.7vw,3.6rem)}
+.venue address{font-style:normal;line-height:1.36;font-size:clamp(1.16rem,1.8vw,1.55rem);letter-spacing:-.025em}
+.venue figure{margin:0}
+.venue figure img{width:100%;height:auto;display:block;border-radius:var(--k-radius)}
+.venue figcaption{font-size:.88rem;color:var(--k-soft);margin-top:12px}
+.venue .k-eyebrow{margin:0 0 16px;color:var(--k-peach)}
+.venue .visit-links{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;margin-top:20px}
+.venue .visit-links a{display:inline-flex;min-height:44px;align-items:center;font-weight:700}
+.venue .visit-links .k-button{padding:12px 20px}
+.venue .starts a{min-height:64px;padding:12px 0;display:flex;align-items:center;gap:14px;color:var(--k-text);border-bottom:1px solid var(--k-rule);text-decoration:none}
+.venue .starts a:first-child{border-top:1px solid var(--k-rule)}
+.venue .starts time{font-size:clamp(1.75rem,3.3vw,2.8rem);font-weight:700;letter-spacing:-.04em;color:var(--k-peach)}
+.venue .starts a span{margin-left:auto;text-align:right}
+.venue .starts a:hover span,.venue .starts a:focus-visible span{text-decoration:underline}
+.venue .starts a:after{content:'→';font-size:1.45rem;color:var(--k-peach)}
+.venue .hint{border-left:2px solid var(--k-peach);padding-left:17px}
+.venue .intro figure img{border:1px solid var(--k-rule)}
+.venue .story figure{order:-1}
+.venue .k-footer a{text-decoration:none}
+@media(max-width:800px){
+ .venue section{grid-template-columns:100%;gap:24px}
+ .venue .story figure{order:initial}
+ .k-shell.venue h1{font-size:clamp(1.8rem,10vw,4rem)}
+ .venue .k-bar{padding-block:15px}
+ .venue .k-logo{font-size:1rem;gap:8px}
+ .venue .k-eyebrow{font-size:.79rem}
+ .venue figure img{border-radius:16px}
+}
+@media(min-width:801px) and (max-width:1110px){.k-shell.venue h1{font-size:4.78vw}}
