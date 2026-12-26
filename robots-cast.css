@@ -1,0 +1,28 @@
+/* Use the same dimensions as the other cast portraits, with a full frame on click. */
+.robot-profile .hero h1{font-size:min(6.35vw,99px);letter-spacing:-.06em;overflow-wrap:anywhere}
+.robot-profile .hero .portrait>a{position:absolute;inset:7% 4% 6% 9%;border-radius:50%;display:block;cursor:zoom-in}
+.robot-profile .hero .portrait img{inset:0;width:100%;height:100%}
+.robot-profile .portrait .wave{pointer-events:none}
+.robot-profile .credit-line{font-size:.88rem}
+.robot-profile .credit-line a{display:inline-block;padding:10px 0}
+.robot-profile .story>div,.robot-profile .story li span{min-width:0;overflow-wrap:anywhere}
+.robot-profile #works li a{gap:10px}
+.robot-profile #works li a span:last-child{flex:none}
+.bios #people{padding-top:clamp(24px,4vw,56px);border-top:1px solid var(--k-rule)}
+.bios .profile-card{min-width:0}
+.bios .profile-card h2{overflow-wrap:anywhere}
+.bios .robot-card .portrait>a{aspect-ratio:1.92}
+.bios .robot-card .portrait img{object-fit:cover}
+.bios #kashtanka .portrait img{object-position:50% 66%!important}
+.bios .robot-card figcaption a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--k-rule)}
+.bios .robot-card .more-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px}
+.bios #chekhov{scroll-margin-top:24px}
+@media(max-width:700px){
+ .robot-profile .hero h1{font-size:13.55vw}
+ .robot-profile .hero .portrait>a{inset:6.5%}
+ .robot-profile .credit-line{padding-bottom:12px}
+ .robot-profile .hero .portrait{max-width:385px}
+ .robot-profile nav{flex-wrap:wrap}
+ .robot-profile .story .goose{line-height:1.6}
+ .bios #robots{margin-bottom:34px}
+}

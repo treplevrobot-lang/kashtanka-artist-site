@@ -23,12 +23,14 @@ for root in [ROOT, ROOT / "app"]:
     update(root / "people.js", browser_script(team))
     for i, language in enumerate(["ru", "en"]):
         prefix = "en-" if i else ""
-        people = {key: value[i] for key, value in team["people"].items()}
-        links = {}
+        profiles = {**team["robots"], **team["people"]}
+        people = {key: value[i] for key, value in profiles.items()}
+        links, hrefs = {}, {}
         for key, name in people.items():
             filename = prefix + "creators-" + key + ".html"
             assert (root / filename).is_file(), filename
             href = filename if app else ("/en/" if i else "/") + "creators/" + key + "/"
+            hrefs[key] = href
             links[key] = f'<a href="{href}">{escape(name)}</a>'
         home = root / ("en.html" if i else "index.html")
         data = home.read_text(encoding="utf-8")
@@ -37,10 +39,17 @@ for root in [ROOT, ROOT / "app"]:
         anchors = {**team["credits"], **{k: team["people"][k] for k in team["creditAnchors"]}}
         def roster(match):
             rows = []
-            for label, value in team[next(groups)]:
+            section = next(groups)
+            for label, value in team[section]:
+                title = escape(label[i])
+                if section == "cast":
+                    for key, pair in team["robots"].items():
+                        if pair[i] in label[i]:
+                            title = f'<a href="{hrefs[key]}">{title}</a>'
+                            break
                 anchor = next((f' id="credit-{key}"' for key, names in anchors.items()
                                if names[i] in value[i] or "{"+key+"}" in value[i]), "")
-                rows.append(f'<dt>{escape(label[i])}</dt><dd{anchor}>{escape(value[i]).format(**links)}</dd>')
+                rows.append(f'<dt>{title}</dt><dd{anchor}>{escape(value[i]).format(**links)}</dd>')
             return '<dl class="roster">\n' + "\n".join(rows) + "\n</dl>"
         data, count = re.subn(r'<dl class="roster">.*?</dl>', roster, data, flags=re.S)
         assert count == 2

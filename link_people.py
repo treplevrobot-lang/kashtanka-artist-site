@@ -6,7 +6,10 @@ import re
 
 
 def names(team):
-    for key, pair in {**team["credits"], **team["people"]}.items():
+    for key, pair in {**team["credits"], **team["robots"], **team["people"]}.items():
+        # The story, brand and character share a name. Link the robot explicitly.
+        if key == "kashtanka":
+            pair = []
         for text in pair + team["mentions"].get(key, []):
             yield text, key
 
@@ -20,7 +23,7 @@ def add_mentions(source, team, language, app, current=None):
     index = dict(names(team))
     pattern = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(index, key=len, reverse=True))) + r")(?!\w)")
     paths = {}
-    for key in team["people"]:
+    for key in {**team["robots"], **team["people"]}:
         paths[key] = (("en-" if language else "") + f"creators-{key}.html" if app
                       else ("/en/" if language else "/") + f"creators/{key}/")
     for key in team["credits"]:
