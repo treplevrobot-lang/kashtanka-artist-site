@@ -7,7 +7,7 @@
   const locale = en ? '/en/' : '/';
   const lang = document.querySelector('a[hreflang="'+(en?'ru':'en')+'"]');
   const original = lang && lang.href;
-  const sections = 'top team cast afisha history photos scenes backstage playbill more together works about media stage press announcements'.split(' ');
+  const sections = 'top team cast afisha history photos scenes backstage playbill more together works about media stage letter press announcements'.split(' ');
   function preserve() {
     if (!lang) return;
     const target = new URL(original);
@@ -91,6 +91,7 @@
       body.append(make('p',row.outlet,'outlet'),title,make('p',row.summary));
       card.dataset.translation=translations.get(headline.href||'')||'';
       card.dataset.year=year;card.dataset.kind=row.kind;
+      window.linkPeople?.(body.lastElementChild);
       card.append(meta,body);
       years.add(year);
       return card;
@@ -121,6 +122,7 @@
     function show(r) {
       const el=make('article');
       el.append(make('p',r.date,'date dateline'),make('h3',r.title),make('p',r.summary));
+      window.linkPeople?.(el.lastElementChild);
       if(r.url)el.append(link(r,r.label||(en?'Details':'Подробнее')));
       return el;
     }

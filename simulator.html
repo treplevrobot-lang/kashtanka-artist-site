@@ -649,7 +649,8 @@ header .top{padding-left:calc(var(--pad) + 52px)}
 </style>
 <link rel="stylesheet" href="/kashtanka-metrika.css">
 <script defer src="/kashtanka-metrika.js"></script>
-</head>
+<style>a.k-person{display:inline;color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.18em}.dossier-card a.k-person{display:inline;padding:0;background:none;font:inherit;color:inherit;min-height:0}</style>
+<script src="/people.js"></script></head>
 <body class="dog"><main id="app" class="welcome">
 <header>
 <div class="photo" aria-hidden="true"></div><a class="return" href="./" aria-label="На главную"><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><span>На главную</span></a>
@@ -2153,6 +2154,9 @@ function bubble(m,prev){
  const item=node('div','item'+(m.me?' me':'')),box=node('div','bubble'),meta=node('div','meta');
  if(!m.me&&m.speaker)box.append(node('span','speaking',m.speaker));
  stageWords(box,m);dialogue.attach(box,m);
+ if(!m.me && !m.excerpt && !m.lit && m.topic!=='olga'){
+  window.linkPeople?.(box.querySelector('.text'));
+ }
  if(!m.me&&!prev&&intro()){
   const lead=box.querySelector('.text'),parts=m.text.split('\n\n');
   if(lead&&parts.length===2){lead.textContent=parts[0];lead.append(node('span','question',parts[1]))}
@@ -2305,6 +2309,7 @@ function life(back){
  const body=litPanel(ui('Жизнь Чехова','Chekhov’s life'),back),again=()=>life(back);
  const top=node('div','featureStory');
  top.append(node('small','','1860 — 1904'),node('strong','',ui('Антон Павлович Чехов','Anton Chekhov')),node('p','',ui('Мог ли врач дать таксам имена лекарств? У Антона Павловича жили Бром и Хина.','Would a doctor name his dogs after medicines? Chekhov’s dachshunds were called Brom and Khina.')),btn(ui('Письмо о таксах','A letter about the dogs'),'feather',()=>reader('pi5-220-',again,'Таксы Бром'),'tinyLit'));
+ window.linkPeople?.(top.querySelector('strong'));
  body.append(top);
  for(const i of [13,2,3,4,0,5,6,1,7,8,9,11,10,12]){
   const f=lifeLines[i],b=entry(ui(f[1],f[2]),f[0],()=>lifeCard(i,again));
@@ -2314,6 +2319,7 @@ function life(back){
 function lifeCard(i,back){
  const f=lifeLines[i],box=litPanel(ui('Жизнь Чехова','Chekhov’s life'),back),src=bioSources[f[3]],again=()=>lifeCard(i,back);
  box.append(node('small','folio',f[0]),node('h3','bookTitle',ui(f[1],f[2])),node('p','lifeText',ui(f[6],f[7])),litAnchor(src[0],src[1]));
+ window.linkPeople?.(box.querySelector('.lifeText'));
  const link=entry(ui('Открыть текст','Read text'),ui('На русском','In Russian'),()=>reader(f[4],again,i===1?'Таксы Бром':''),'book');
  box.append(link);
  readVolume('index').then(list=>{link.querySelector('strong').textContent=list.find(a=>a[0]===f[4])[2]}).catch(()=>{});
@@ -4016,6 +4022,7 @@ const showArchive=(()=>{
     const card=node('article','dossier-card');
     const subtitle=source?rec.meta:rec.kind+'  ·  '+rec.meta;
     card.append(node('small','',subtitle),node('h3','',rec.title),node('p','',rec.summary));
+    window.linkPeople?.(card.querySelector('p'));
     const links=node('div','dossier-links');
     if(source)links.append(external(rec,rec.kind==='Записи'?'Открыть запись':'Открыть источник'));
     else rec.refs.forEach(n=>links.append(external(db.links[n],db.links[n].short)));

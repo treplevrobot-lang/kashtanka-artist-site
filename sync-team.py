@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from html import escape
+from link_people import add_mentions, browser_script
 
 ROOT = Path(__file__).resolve().parent
 team = json.loads((ROOT / "team.json").read_text(encoding="utf-8"))
@@ -11,7 +12,7 @@ changed = []
 check = "--check" in sys.argv
 
 def update(file, data):
-    if file.read_text(encoding="utf-8") == data:
+    if file.is_file() and file.read_text(encoding="utf-8") == data:
         return
     changed.append(file.relative_to(ROOT))
     if not check:
@@ -19,6 +20,7 @@ def update(file, data):
 
 for root in [ROOT, ROOT / "app"]:
     app = root != ROOT
+    update(root / "people.js", browser_script(team))
     for i, language in enumerate(["ru", "en"]):
         prefix = "en-" if i else ""
         people = {key: value[i] for key, value in team["people"].items()}
@@ -32,12 +34,15 @@ for root in [ROOT, ROOT / "app"]:
         data = home.read_text(encoding="utf-8")
         groups = iter(["cast", "crew"])
         def roster(match):
-            rows = [f'<dt>{escape(label[i])}</dt><dd>{escape(value[i]).format(**links)}</dd>'
-                    for label, value in team[next(groups)]]
+            rows = []
+            for label, value in team[next(groups)]:
+                anchor = next((f' id="credit-{key}"' for key, names in team["credits"].items()
+                               if names[i] in value[i]), "")
+                rows.append(f'<dt>{escape(label[i])}</dt><dd{anchor}>{escape(value[i]).format(**links)}</dd>')
             return '<dl class="roster">\n' + "\n".join(rows) + "\n</dl>"
         data, count = re.subn(r'<dl class="roster">.*?</dl>', roster, data, flags=re.S)
         assert count == 2
-        update(home, data)
+        update(home, add_mentions(data, team, i, app))
         for key in people:
             page = root / (prefix + "creators-" + key + ".html")
             data = page.read_text(encoding="utf-8")
@@ -45,9 +50,21 @@ for root in [ROOT, ROOT / "app"]:
             data, count = re.subn(r'(<div class="group">\s*<a [^>]*>.*?</a>).*?</div>',
                                   lambda m: m[1]+others+"</div>", data, flags=re.S)
             assert count == 1, page
-            update(page, data)
+            update(page, add_mentions(data, team, i, app, current=key))
+        for section in ("creators", "press", "terms", "privacy", "privacy-metrika",
+                        "privacy-telegram", "consent", "show-*"):
+            for page in root.glob(prefix + section + ".html"):
+                data = page.read_text(encoding="utf-8")
+                update(page, add_mentions(data, team, i, app))
         chat = root / ("simulator-en.html" if i else "simulator.html")
         data = chat.read_text(encoding="utf-8")
+        if app:
+            # The offline chat only permits inline scripts. Keep its CSP unchanged.
+            data, count = re.subn(r'<script data-app id="people-links">.*?</script>',
+                                  lambda _: '<script data-app id="people-links">\n' +
+                                  browser_script(team).replace("</", r"<\/") + '</script>',
+                                  data, flags=re.S)
+            assert count == 1, chat
         for key, texts in team["replies"].items():
             answer = json.dumps(texts[i].format(**people), ensure_ascii=False)
             data, count = re.subn(r"(/\*credit:"+key+r"\*/ )[^;\n]+;",
