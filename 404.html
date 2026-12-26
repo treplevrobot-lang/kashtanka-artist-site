@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Страница не найдена · Каштанка</title>
+<link rel="icon" href="/character-icon.webp"><link rel="stylesheet" href="/design.css">
+<style>
+main{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;min-height:76svh;padding-block:32px}
+main img{width:100%;border-radius:var(--k-radius)}
+main a+a{margin:0 16px;white-space:nowrap;display:inline-block;padding-block:14px}
+@media(max-width:760px){main{grid-template-columns:1fr;gap:20px;min-height:0}main img{max-width:460px}}
+</style></head>
+<body class="k-shell"><header class="k-bar k-col">
+<a class="k-logo" href="/"><img src="/character-icon.webp" alt=""> <span>Робот Каштанка</span></a>
+<a href="#en" lang="en" id="language">EN</a></header>
+<main class="k-col">
+<div lang="ru" id="ru"><div class="k-eyebrow">404 · Каштанка</div><h1>Я потеряла след</h1><p>По этому адресу страницы нет. Давай вернёмся к спектаклю или поищем нужный показ в афише.</p>
+<a class="k-button" href="/">К спектаклю</a><a href="/#afisha">Афиша</a></div>
+<div lang="en" id="en" hidden><div class="k-eyebrow">404 · Kashtanka</div><h1>I’ve lost the scent</h1><p>I can’t find this page. Shall we head back to the show or look up the next performance?</p>
+<a class="k-button" href="/en/">About the show</a><a href="/en/#afisha">Showtimes</a></div>
+<img src="/character.webp" alt="">
+</main>
+<script>
+function localise(){
+ const english=location.hash==='#en'||(location.hash!=='#ru'&&/^\/en(?:\/|$)/.test(location.pathname));
+ const link=document.querySelector('#language'), home=document.querySelector('.k-logo');
+ document.documentElement.lang=english?'en':'ru';
+ document.title=english?'Page not found · Kashtanka':'Страница не найдена · Каштанка';
+ document.querySelector('#ru').hidden=english;
+ document.querySelector('#en').hidden=!english;
+ home.href=english?'/en/':'/';
+ home.querySelector('span').textContent=english?'Robot Kashtanka':'Робот Каштанка';
+ link.href=english?'#ru':'#en';link.lang=english?'ru':'en';link.textContent=link.lang.toUpperCase();
+}
+addEventListener('hashchange',localise);localise();
+</script></body></html>

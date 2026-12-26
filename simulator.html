@@ -674,7 +674,7 @@ const C = {
  start:['Давай знакомиться','Угадай звук','Пойдём гулять'],
  icons:['chat','wave','paw'], story:'Пойдём гулять',tune:'Угадай звук',
  play:'Прогулки', label:'Прогулка',original:'«Каштанка»',
- about:'В спектакле «В учёном обществе» Иры Криворуковой и Ивана Заславца по рассказу Антона Чехова Каштанку играет четырёхногий робот Unitree A1. Зрители видят мир её глазами. Среди её новых знакомых — кот, гусь и свинья.',
+ about:'В спектакле «В учёном обществе» Ирины Криворуковой и Ивана Заславца по рассказу Антона Чехова Каштанку играет четырёхногий робот Unitree A1. Зрители видят мир её глазами. Среди её новых знакомых — кот, гусь и свинья.',
  note:'Для приложения мы придумали Каштанке новый облик, голос в переписке, прогулки и игру со звуками. Все прогулки воображаемые.',
  questions:[
  'Какая вещь у тебя лежит под кроватью? У меня там целый склад потерянных мячей.',
@@ -690,7 +690,7 @@ const C = {
  ['По опилкам','Лапы шуршат по стружке. Впереди маленькая мастерская. Под дверью тёплая полоска света.','Дверь открывается, и пахнет досками, клеем и ужином.'],
  ['На свист','Я обегаю угол. Мальчик свистит точно так, как свистел Федюшка. Он машет нам из переулка.','Я узнаю его по сбитым носкам ботинок. Он открывает калитку.']],
  ask:'Давай придумаем наш особый сигнал, чтобы больше не теряться. Как он звучит?',tips:['Два хлопка','Тихий свист'],end:'Я повторяю сигнал у порога и слышу ответ из дома. Всё. Теперь эту дорогу я узнаю даже в темноте.'},
- {title:'Первый выход',sub:'За кулисами цирка',cue:'bell',intro:'Под занавесом видно полосу арены. Фёдор Тимофеич делает вид, будто спит. Мне пора выходить. Как будем выступать?',
+ {title:'Первый выход',sub:'За кулисами цирка',cue:'bell',intro:'Под занавесом видно полосу арены. Фёдор Тимофеевич делает вид, будто спит. Мне пора выходить. Как будем выступать?',
  tracks:[
  ['Покажем трюк','Я встаю на задние лапы. Мяч выскальзывает и катится под первый ряд. Кто-то там ловит его носком ботинка.','Зритель возвращает мяч. Мы катаем его друг другу через всю арену.'],
  ['Позовём кота','Тихо подталкиваю Фёдора носом. Он открывает один глаз и выходит на арену с таким видом, будто это его цирк.','Кот кланяется. Я тоже. Теперь кланяется весь первый ряд.']],
@@ -703,7 +703,7 @@ const C = {
  ],
  moods:['Мяч','Колокольчик','Шаги'], soundtext:['Мяч отскакивает от пола всё чаще и тише.','Ошейник звенит и ещё немного дрожит.','Слышишь, как лапы по очереди стучат по доскам?'],
  entries:[
- ['федор|фёдор|кот[ауе]?($| )|кошк','Кот Фёдор Тимофеич умеет спать ровно там, где мне надо пройти. Подскажи, как вежливо сдвинуть кота?',['Позовём кота','Первый выход']],
+ ['федор|фёдор|кот[ауе]?($| )|кошк','Кот Фёдор Тимофеевич умеет спать ровно там, где мне надо пройти. Подскажи, как вежливо сдвинуть кота?',['Позовём кота','Первый выход']],
  ['гусь|гуся|иван иван|гус[ею]','Гусь Иван Иваныч так важно ходил, что я поначалу думала, будто он директор цирка. Иногда я скучаю по его шагам.'],
  ['свин|хаврон','Хавронья Ивановна умеет выходить на арену с видом королевы. А я однажды споткнулась о собственный мяч. Порепетируем?',['Первый выход','Красный мяч']],
  ['каштанк.*(имя|зовут)|тетк|тетя|кличк','В цирке меня называли Тёткой. Но когда кто-то произносит «Каштанка», мои лапы сами поворачивают к дому. А у тебя есть домашнее имя?'],
@@ -877,7 +877,7 @@ function Voice(C, Theatre, Q){
       return memory('k198', 'В нашем спектакле Хавронья ездит на колёсах. Ею управляет Виктория Самохина.', ['Кто играл кота?', 'Кто играл гуся?', 'Первый выход']);
     }
     if (match(/кто (играл|играет|сыграл|такой).*(гуся|гусь|иван иван)|как устроен гусь|робот гусь/)) {
-      return memory('k167', 'Шею нашему гусю заменил манипулятор Doosan A0509s. Его движениями управляет Оля Виноградова.', ['Кто играл кота?', 'Кто играл Хавронью?', 'Кто был на сцене?']);
+      return memory('k167', 'Шею нашему гусю заменил манипулятор Doosan A0509s. Его движениями управляет Ольга Виноградова.', ['Кто играл кота?', 'Кто играл Хавронью?', 'Кто был на сцене?']);
     }
     if (match(/кто (играл|играет|сыграл|такой).*(кота|кот |федор)|глазастик/)) {
       return memory('k207', 'В роли кота у нас самодельный робот «Глазастик». С ним работает Элина Родионова. Как думаешь, его можно научить мурлыкать?', ['Кто играл гуся?', 'Кто играл Хавронью?', 'Угадай звук']);
@@ -981,7 +981,7 @@ function Voice(C, Theatre, Q){
   if(match(/скучно|скуки|развлеки/))return mix(d?'k224 k223':'c579 t1634');
   if(match(/кто ты|что ты такое|ты робот|расскажи о себе|расскажи про себя/))return mix(d?'k487 k436':'c100 c101');
   if(match(/цирк|арен|трюк|фокус|выступ|театр|спектакл|чехов|чайка|пьеса/))return mix(d?'k444 k382 k383':'c95 c94 c54 c15');
-  if(d&&match(/кот|федор/))return mix('k155 k228 k207',out.text.replace(/Кот Фёдор Тимофеич .*?пройти\. /,''));
+  if(d&&match(/кот|федор/))return mix('k155 k228 k207',out.text.replace(/Кот Фёдор Тимофеевич .*?пройти\. /,''));
   if(d&&match(/гусь|гуся|иван иван/))return mix('k174 k167 k168');
   if(d&&match(/хаврон|свин/))return mix('k198 k199');
   if(d&&match(/мяч|апорт|лови/))return mix('k491 k451 k139');
@@ -1972,7 +1972,7 @@ function Company(base,C,roles,en){
  const origins=d?['Фонтанка · Иван Заславец','https://www.fontanka.ru/2024/02/24/73264343/']:['Александринский театр · «Робот Костя 2.0»','https://alexandrinsky.ru/afisha-i-bilety/robot-kostya-2-0/'];
  const idea=d?lead.source:['Театръ · Иван Заславец','https://oteatre.info/v-chajke-chehova-sygraet-robot/'];
  function opening(){
-  return {text:d?t('Я узнаю Жоржа по шагам. Даже сквозь музыку. Сегодня я услышала два шага. А третий куда-то пропал.\n\nПоищем вместе?','I know Georges by his footsteps. Even through music. Today I heard two steps. The third has gone missing.\n\nShall we find it?'):t('Я потянулся к клавишам, и Нина вернулась. Говорит, я её позвал. А я ещё не сыграл ни ноты.\n\nПопробуем ещё раз?','I reached for the keys and Nina came back. She says I called her. I hadn’t played a note.\n\nShall we try it again?'),opts:base.opening().opts,study:true}
+  return {text:d?t('Я узнаю Жоржа по шагам. Даже сквозь музыку. Сегодня я услышала два шага. А третий куда-то пропал.\n\nПоищем вместе?','I can tell it’s Georges by his footsteps, even over the music. Today I heard two steps. The third one’s gone missing.\n\nCan you help me find it?'):t('Я потянулся к клавишам, и Нина вернулась. Говорит, я её позвал. А я ещё не сыграл ни ноты.\n\nПопробуем ещё раз?','I reached for the keys and Nina came back. She says I called her. I hadn’t played a note.\n\nShall we try it again?'),opts:base.opening().opts,study:true}
  }
  function reply(s,raw){
   const x=norm(raw),eq=label=>is(x,label),a=s.study,r=roles.find(v=>v.key===a?.role)||lead,stage=a?.stage;
@@ -2040,7 +2040,7 @@ function Company(base,C,roles,en){
   }
   if(eq(pick)||/^(другие персонажи|герои|позови героев|позови друзей|кто еще есть|другой герой|characters|friends|meet the cast)$/.test(x))return cast();
   if(eq(story)||/как (вы |его |вас |тебя )?(созда(ли|вал|н)|ставили|поставили|придумали)|как (проходили|шли) репетиции|как вы репетировали|откуда взялась идея|как появил(ся|ась) (спектакль|постановка)|история создания|making of|how (did you rehearse|was .*made|did it start|did you make)/.test(x)){
-   return send(lead,'facts',d?t('Спектакль «В учёном обществе» вырос из выпускной работы Вани Заславца в ИТМО. Мы с Ирой Криворуковой и Ваней показываем тебе мир с высоты моих лап. Куда я поворачиваю голову, туда смотрит весь зал.','In a Learned Society grew out of Vanya Zaslavets’s graduation project at ITMO. With Ira Krivorukova and Vanya, I show you the world from paw height. When I turn my head, the whole audience looks that way.'):t('В Лаборатории новых медиа Иван Заславец придумал отдать «Чайку» роботам. На репетициях нас просили сыграть короткие этюды. Изучали, как гнётся моя рука, и искали движение, по которому ты узнаешь волнение Треплева.','At the New Media Lab, Ivan Zaslavets imagined robots staging The Seagull. We rehearsed short études. The team studied the way my arm bends, looking for a movement that would let you see Treplev’s nerves.'),[meaning,lead.title,pick,exit],'',origins)
+   return send(lead,'facts',d?t('Спектакль «В учёном обществе» вырос из выпускной работы Ивана Заславца в ИТМО. Мы с Ириной Криворуковой и Ваней показываем тебе мир с высоты моих лап. Куда я поворачиваю голову, туда смотрит весь зал.','In a Learned Society grew out of Vanya Zaslavets’s graduation project at ITMO. With Irina Krivorukova and Vanya, I show you the world from paw height. When I turn my head, the whole audience looks that way.'):t('В Лаборатории новых медиа Иван Заславец придумал отдать «Чайку» роботам. На репетициях нас просили сыграть короткие этюды. Изучали, как гнётся моя рука, и искали движение, по которому ты узнаешь волнение Треплева.','At the New Media Lab, Ivan Zaslavets imagined robots staging The Seagull. We rehearsed short études. The team studied the way my arm bends, looking for a movement that would let you see Treplev’s nerves.'),[meaning,lead.title,pick,exit],'',origins)
   }
   if(eq(meaning)||/замысел|что (.* )?закладывал|что .*хотел.*сказать|о чем (ваш |этот |твой |же )?спектакль|смысл (спектакля|постановки)|главная идея|что значит этот спектакль|what.s the idea|what is .*about|meaning of the show|what does it mean|^зачем роботы$/.test(x)){
    return send(lead,'facts',d?t('Моя камера выводит на стены то, что я вижу. Можно разглядеть каждую пуговицу Жоржа и всё-таки не понять, как ему одиноко. В спектакле есть надежда на взаимную заботу. Как бы ты показал её без слов?','My camera puts what I see on the walls. You can count every button on Georges’s coat and still miss how lonely he is. The show asks if we can care for each other. What would that look like without words?'):t('Треплев ищет новые формы для театра. Иван Заславец перевернул задачу. Что, если мы, машины, сами прочтём «Чайку» и поставим её по-своему? У меня есть мотор, тяжёлая рука и крошечная пауза. С чего начинается роль?','Treplev wants new forms of theatre. Ivan Zaslavets turned the question around. What if we machines read The Seagull and staged it our way? I have a motor, a heavy arm and a tiny pause. Where does my part begin?'),[lead.title,story,pick,exit],'',idea)
@@ -2896,7 +2896,7 @@ const dialogue=(()=>{
  function preferences(back){
   panel(tr('Разговор с ИИ','Talk with AI'),back);
   id('dialogtitle').insertAdjacentHTML('afterbegin',svg('spark'));
-  sheet.append(node('p','aiPitch',tr('Придумай начало истории. Я подхвачу её и запомню последние три обмена репликами.','Start a story. I’ll pick it up and remember our last three exchanges.')));
+  sheet.append(node('p','aiPitch',tr('Придумай начало истории. Я подхвачу её и запомню последние три обмена репликами.','Start a story and I’ll take it from there. I’ll remember our last three exchanges.')));
   sheet.append(node('p','aiNote',tr('Cloudflare Workers AI получит твой вопрос или выбранное продолжение и до трёх последних пар реплик с ИИ. При обсуждении книги добавляется короткий отрывок. Обработка возможна за пределами России. Не пиши личные данные.','Once enabled, Cloudflare Workers AI receives new questions, follow-up prompts and up to three recent exchanges with AI. For book discussions, a short passage is included. Processing may take place outside Russia. Please leave out personal details.')));
   sheet.append(node('small','',tr('ИИ может ошибаться. Сцены и цитаты работают без него. Выключи ИИ или обнови страницу, чтобы очистить его память. История чата останется на устройстве.','AI can make mistakes. Scenes and quotes work offline. Turn AI off or reload to clear its context. Chat history stays on this device.')));
   const enable=btn(enabled?off:on,'',()=>{set(!enabled);close();if(enabled)input.focus();toast(enabled?active:tr('ИИ выключен','AI off'))},'primary');
@@ -2919,17 +2919,17 @@ const dialogue=(()=>{
  const commands=/^(привет( каштанка)?|здравствуй(те)?|спасибо|пока|стоп|хватит|назад|выйти из сцены|закончить|отмена|меню|начать сначала|другая сцена|сменим тему|давай знакомиться|поговорим|давай сыграем|кто ты|как тебя зовут|расскажи о спектакле|еще цитату|просто послушай|hi|hey|hello( kashtanka)?|thanks|thank you|bye|stop|back|exit|leave the scene|who are you|tell me about the show|another quote)$/;
  function info(x,previous){
   if(/кто (.* )?(отвечает за звук|занимается звуком|делает звук|звукорежиссер)|кто на звуке|даниил колотов|кто (.* )?за звук|who .*sound|daniil kolotov/.test(x))
-   return ['team',tr('На «Нейро-ночи» за звук отвечает Даниил Колотов. Послушай на спектакле, как стучат мои лапы.','Daniil Kolotov handles sound at Neuro Night. Listen for the tap of my paws during the show.')];
+   /*credit:sound*/ return ['team',"На «Нейро-ночи» за звук отвечает Даниил Колотов. Послушай на спектакле, как стучат мои лапы."];
   if(/мошников|помощник режиссера|ангел сцены|stage angel|assistant director|moshnikov/.test(x))
-   return ['team',tr('Наш Ангел сцены — Константин Мошников. Он ещё и помощник режиссёра, а между показами ведёт социальные сети спектакля.','Konstantin Moshnikov is our Stage Angel and assistant director. He also looks after our social media.')];
+   /*credit:assistant*/ return ['team',"Константин Мошников — наш помощник режиссёра (Ангел сцены). Он помогает мне вовремя выйти на сцену."];
   if(/кто (.* )?(за видео|за проекци|за компьютерное зрение|делает видео)|камила юсупова|who .*?(video|projections|computer vision)|kamila yusupova/.test(x))
    return ['team',tr('За видео и компьютерное зрение отвечает Камила Юсупова. Я поворачиваю голову, и весь зал видит сцену моими глазами.','Kamila Yusupova handles video and computer vision. When I turn my head, everyone in the audience sees the stage through my eyes.')];
-  if(/кто (.* )?(за свет|за костюм|делал костюм|ставил свет|художник по свету)|кто на свету|who .*?(lighting|costumes)/.test(x))
-   return ['team',tr('За свет у нас отвечает Оля Ефремова, за костюмы — Амалия Алмаева.','Olya Efremova is in charge of lighting and Amalia Almaeva designed the costumes.')];
+  if(/кто (.* )?(за свет|ставил свет|художник по свету)|кто на свету|who .*?lighting/.test(x))
+   /*credit:lighting*/ return ['team',"За свет у нас отвечает Оля Ефремова."];
   if(/кто (.* )?продюсер|анастасия демакина|who .*produc|anastasia demakina/.test(x))
-   return ['team',tr('В Москве наш продюсер — Анастасия Демакина, а в Петербурге — Алина Петруханова.','Anastasia Demakina produces our show in Moscow, and Alina Petrukhanova in St Petersburg.')];
+   /*credit:production*/ return ['team',"В Москве наш продюсер — Анастасия Демакина."];
   if(previous?.topic==='team'&&/^(да|давай|хочу|конечно|кто еще|а кто еще|yes|sure|who else|yes please)$/.test(x))
-   return ['team',tr('Камила Юсупова помогает зрителям увидеть сцену моими глазами. За свет отвечает Оля Ефремова, а за звук на «Нейро-ночи» — Даниил Колотов. И у нас есть свой Ангел сцены — Константин Мошников.','Kamila Yusupova helps the audience see the stage through my eyes. Olya Efremova handles lighting and Daniil Kolotov is in charge of sound at Neuro Night. We even have a Stage Angel, Konstantin Moshnikov.')];
+   /*credit:more*/ return ['team',"Камила Юсупова помогает зрителям увидеть сцену моими глазами. За свет отвечает Оля Ефремова, а за звук на «Нейро-ночи» — Даниил Колотов. Наш помощник режиссёра (Ангел сцены) — Константин Мошников."];
 
   if(/виноградов[а-я]*|^кто (такая )?ольга$|^ольга$|кто (.* )?(управля|игра|водит)([^ ]* )(.* )?гус|vinogradova|who .*?(operates|controls|plays).*goose|^who is olga$/.test(x)||previous?.topic==='olga'&&/^(а )?(кто она|чем она занимается|расскажи о ней|who is she)$/.test(x))
    return ['olga',tr('Ольга Виноградова — пресс-атташе, маркетолог и перформер. На сцене она управляет гусем Иваном Ивановичем. Его длинная шея — манипулятор Doosan A0509s.','Olga Vinogradova is a press attaché, marketer and performer. She operates Ivan Ivanovich the goose on stage. His long neck is a Doosan A0509s robotic arm.')];
@@ -2940,7 +2940,7 @@ const dialogue=(()=>{
   const date=/афиш|нейро ?ноч|когда (.* )?(выступ|показ|спектакл|игра|тебя|вас)|где (.* )?(показ|спектакл|выступ|увидеть|посмотреть|играете)|когда и где|где и когда|во сколько|ближайш.*(показ|спектакл)|расписание показов|дата показа|29 января|next (performance|show)|where (.* )?(see you|show|perform)|when (.* )?(show|perform|see you)|neuro night|showtime|playbill/.test(x);
   if(ticket||more||date){
    const times=Date.now()<Date.parse('2027-01-29T23:00:00+03:00')?tr('29 января 2027 года, в день рождения Чехова, мы дважды сыграем «В учёном обществе» в Москве на «Нейро-ночи». Начинаем в 21:30 и 22:50 на Малой сцене Нового пространства Театра Наций.','We’re performing In a Learned Society twice at Neuro Night in Moscow on 29 January 2027, Chekhov’s birthday. Join us at 21:30 or 22:50 on the small stage of the New Space of the Theatre of Nations.'):'';
-   const note=tr('Загляни в афишу за свежими датами и условиями входа.','Check the playbill for current dates and admission details.');
+   const note=tr('Загляни в афишу за свежими датами и условиями входа.','Check the showtimes and ticket information on our website.');
    return ['show',times&&ticket?times+' '+note:times||note]
   }
  }
@@ -3197,8 +3197,8 @@ const showArchive=(()=>{
     {
       "kind": "Команда",
       "meta": "2023",
-      "title": "Ангел сцены",
-      "summary": "В спектакле «В учёном обществе» Костя Мошников — Ангел сцены. Так его представили и в московском анонсе, и на Новой сцене. Петербургская программа дополнительно отмечает работу над соцсетями проекта. Роботом Каштанкой управлял Ваня Заславец.",
+      "title": "Помощник режиссёра (Ангел сцены)",
+      "summary": "Константин Мошников — помощник режиссёра (Ангел сцены) в спектакле «В учёном обществе». А мной управляет Иван Заславец.",
       "refs": [
         2,
         5
@@ -3279,7 +3279,7 @@ const showArchive=(()=>{
       "kind": "Эпизоды",
       "meta": "От «Чайки» к «Каштанке»",
       "title": "Как манипулятор сменил роль",
-      "summary": "В спектакле «Робот Костя» промышленный манипулятор играл Треплева. В следующей работе режиссёров Иры Криворуковой и Вани Заславца другой манипулятор, Doosan A0509s, стал гусем Иваном Ивановичем. Им управляет Оля Виноградова.",
+      "summary": "В спектакле «Робот Костя» промышленный манипулятор играл Треплева. В следующей работе режиссёров Ирины Криворуковой и Ивана Заславца другой манипулятор, Doosan A0509s, стал гусем Иваном Ивановичем. Им управляет Ольга Виноградова.",
       "refs": [
         1,
         25,
@@ -3308,7 +3308,7 @@ const showArchive=(()=>{
       "kind": "Команда",
       "meta": "04",
       "title": "Команда Каштанки",
-      "summary": "Режиссёры — Ира Криворукова и Ваня Заславец. Камила Юсупова отвечала за компьютерное зрение и видео, Оля Ефремова — за свет. В программе «Территории.Kids» продюсером указана Анастасия Демакина, в программе Новой сцены — Алина Петруханова. Месье Жоржа сыграл Евгений Рыжик, Ангела сцены — Костя Мошников.",
+      "summary": "Спектакль поставили Ирина Криворукова и Иван Заславец. За видео и компьютерное зрение отвечает Камила Юсупова, за свет — Оля Ефремова. Месье Жоржа играет Евгений Рыжик. Продюсер в Москве — Анастасия Демакина.",
       "refs": [
         27,
         2,
@@ -3447,7 +3447,7 @@ const showArchive=(()=>{
       "kind": "Команда",
       "meta": "01",
       "title": "Кто работал с Костей",
-      "summary": "Иван Заславец — автор идеи и режиссёр. Ира Криворукова — художник-постановщик и режиссёр. Ира Уманская — драматург. Анастасия Демакина — продюсер. Анастасия Задорожная — координатор версии 2.0. В помощниках режиссёра указаны Элина Левина и Константин Мошников.",
+      "summary": "Иван Заславец — автор идеи и режиссёр. Ирина Криворукова — художник-постановщик и режиссёр. Ира Уманская — драматург. Анастасия Демакина — продюсер. Анастасия Задорожная — координатор версии 2.0. В помощниках режиссёра указаны Элина Левина и Константин Мошников.",
       "refs": [
         0,
         1
@@ -3596,7 +3596,7 @@ const showArchive=(()=>{
     },
     {
       "title": "«В учёном обществе»",
-      "summary": "Костя Мошников указан дважды. В постановочной команде он отвечает за SMM, в исполнительской — Ангел сцены. Здесь же можно сверить моделей роботов и их операторов.",
+      "summary": "Программа Новой сцены. Исполнители, роботы и постановочная команда спектакля «В учёном обществе».",
       "url": "https://alexandrinsky.ru/afisha-i-bilety/m-150-11-v-uchyenom-obshchestve-nauchno-tekhnologicheskiy-performans-/",
       "kind": "Команда",
       "meta": "Александринский театр · программа",
@@ -3608,7 +3608,7 @@ const showArchive=(()=>{
     },
     {
       "title": "«Три сестры. Грибная версия»",
-      "summary": "Константин Мошников, Ольга Виноградова и Мария Разуваева в одном списке перформеров с растениями. Ира Криворукова и Ваня Заславец продолжают работать с чеховским материалом.",
+      "summary": "Константин Мошников, Ольга Виноградова и Мария Разуваева в одном списке перформеров с растениями. Ирина Криворукова и Иван Заславец продолжают работать с чеховским материалом.",
       "url": "https://alexandrinsky.ru/afisha-i-bilety/novaya-khiii-tri-sestry-gribnaya-versiya/",
       "kind": "Команда",
       "meta": "Александринский театр · программа",
@@ -3631,7 +3631,7 @@ const showArchive=(()=>{
     },
     {
       "title": "От «Робота Кости» к «Каштанке»",
-      "summary": "Показы 16 и 17 сентября в Москве. Названы механические артисты и люди, в том числе Костя Мошников в роли Ангела сцены.",
+      "summary": "В программе московских показов 16 и 17 сентября перечислены артисты и роботы.",
       "url": "https://oteatre.info/roboty-po-kashtanke/",
       "kind": "Каштанка",
       "meta": "Театръ · 16.09.2023",
@@ -3878,7 +3878,7 @@ const showArchive=(()=>{
     },
     {
       "title": "Программа «Территории.Kids»",
-      "summary": "Московская программа содержит состав команды, перечень роботов и расписание на 2 и 3 ноября. Продюсером указана Анастасия Демакина, художником по костюму — Амалия Алмаева.",
+      "summary": "Московская программа на 2 и 3 ноября. В ней указаны участники спектакля, роботы и продюсер Анастасия Демакина.",
       "url": "https://territoryfest.com/roboty",
       "kind": "Команда",
       "meta": "Территория.Kids · 2023",
@@ -3945,7 +3945,7 @@ const showArchive=(()=>{
       ]
     },
     {
-      "title": "Иван Заславец и Ира Криворукова",
+      "title": "Иван Заславец и Ирина Криворукова",
       "summary": "Создатели спектакля рассуждают о чувствах роботов и о том, каким может стать мир чеховских героев без людей.",
       "url": "https://maskbook.ru/ivan-zaslavets-i-ira-krivorukova/",
       "kind": "Костя",

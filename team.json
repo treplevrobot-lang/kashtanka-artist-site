@@ -1,0 +1,33 @@
+{
+  "people": {
+    "ira": ["Ирина Криворукова", "Irina Krivorukova"],
+    "ivan": ["Иван Заславец", "Ivan Zaslavets"],
+    "kamila": ["Камила Юсупова", "Kamila Yusupova"],
+    "konstantin": ["Константин Мошников", "Konstantin Moshnikov"],
+    "daniil": ["Даниил Колотов", "Daniil Kolotov"],
+    "anastasia": ["Анастасия Демакина", "Anastasia Demakina"],
+    "olga": ["Ольга Виноградова", "Olga Vinogradova"]
+  },
+  "cast": [
+    [["Каштанка","Kashtanka"], ["Робособака Unitree A1. Оператор — {ivan}", "Unitree A1 robot dog, operated by {ivan}"]],
+    [["Кот Фёдор Тимофеевич","Fyodor Timofeyevich the cat"], ["Робот «Глазастик». Робототехник — Элина Родионова","Glazastik robot, with robotics by Elina Rodionova"]],
+    [["Гусь Иван Иванович","Ivan Ivanovich the goose"], ["Манипулятор Doosan A0509s. Оператор — {olga}", "Doosan A0509s robotic arm, operated by {olga}"]],
+    [["Свинья Хавронья Ивановна","Khavronya Ivanovna the pig"], ["Самодельный робот. Оператор — Виктория Самохина", "Custom-built robot, operated by Viktoria Samokhina"]],
+    [["Месье Жорж","Monsieur Georges"], ["Евгений Рыжик","Evgeny Ryzhik"]]
+  ],
+  "crew": [
+    [["Режиссура","Direction"], ["{ira} и {ivan}", "{ira} and {ivan}"]],
+    [["Компьютерное зрение и видео","Computer vision and video"], ["{kamila}","{kamila}"]],
+    [["Свет","Lighting"], ["Оля Ефремова","Olya Efremova"]],
+    [["Помощник режиссёра (Ангел сцены)","Assistant director (Stage Angel)"], ["{konstantin}","{konstantin}"]],
+    [["Звук на «Нейро-ночи»","Sound at Neuro Night"], ["{daniil}","{daniil}"]],
+    [["Продюсер в Москве","Moscow producer"], ["{anastasia}, «Территория.Kids»","{anastasia}, Territory.Kids"]]
+  ],
+  "replies": {
+    "assistant": ["{konstantin} — наш помощник режиссёра (Ангел сцены). Он помогает мне вовремя выйти на сцену.", "{konstantin} is our assistant director (Stage Angel). He helps me make my entrance on cue."],
+    "sound": ["На «Нейро-ночи» за звук отвечает {daniil}. Послушай на спектакле, как стучат мои лапы.", "{daniil} is in charge of sound at Neuro Night. Listen for the tap of my paws during the show."],
+    "lighting": ["За свет у нас отвечает Оля Ефремова.", "Olya Efremova is our lighting designer."],
+    "production": ["В Москве наш продюсер — {anastasia}.", "{anastasia} produces our show in Moscow."],
+    "more": ["{kamila} помогает зрителям увидеть сцену моими глазами. За свет отвечает Оля Ефремова, а за звук на «Нейро-ночи» — {daniil}. Наш помощник режиссёра (Ангел сцены) — {konstantin}.", "{kamila} helps you see the stage through my eyes. Olya Efremova is in charge of lighting and {daniil} handles sound at Neuro Night. Our assistant director (Stage Angel) is {konstantin}."]
+  }
+}

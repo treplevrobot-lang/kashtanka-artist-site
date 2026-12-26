@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Каштанка · Стиль сайта / Style guide</title>
+<link rel="icon" href="/character-icon.webp"><link rel="stylesheet" href="/design.css">
+<style>
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;list-style:none;padding:0}
+.swatches li{border:1px solid var(--k-rule);border-radius:16px;overflow:hidden;padding:0 16px 14px;font-size:.9375rem}
+.swatches li:before{content:"";display:block;background:var(--sample);height:80px;margin:0 -16px 12px}
+.example img{width:100%;display:block;aspect-ratio:2.4;object-fit:cover;border-radius:var(--k-radius)}
+.example{margin:0 0 32px}.example figcaption{font-size:.875rem;margin-top:8px;color:var(--k-soft)}
+</style></head>
+<body class="k-shell" id="top">
+<header class="k-bar k-col"><a class="k-logo" href="/"><img src="/character-icon.webp" alt="">Робот Каштанка</a><a href="#english" lang="en">EN</a></header>
+<main class="k-col">
+<section><div class="k-eyebrow">Стиль сайта · Manrope</div><h1>Каштанка на сцене</h1>
+<p>У каждой страницы один главный заголовок. Сначала рассказываем, что здесь можно увидеть, затем предлагаем действие.</p>
+<a href="/#afisha" class="k-button">Посмотреть афишу</a></section>
+<section><h2>Палитра <span lang="en">/ Colours</span></h2>
+<ul class="swatches">
+<li style="--sample:var(--k-night)">Фон / Night<br>#211817</li>
+<li style="--sample:var(--k-raised)">Подвал / Footer<br>#2B201E</li>
+<li style="--sample:var(--k-text)">Текст / Text<br>#FFF3ED</li>
+<li style="--sample:var(--k-soft)">Подпись / Caption<br>#DFC8C0</li>
+<li style="--sample:var(--k-peach)">Акцент / Accent<br>#FFB59E</li></ul></section>
+<section id="english" lang="en"><div class="k-eyebrow">In a Learned Society</div><h2>Through Kashtanka’s eyes</h2>
+<p>As Kashtanka turns to look at Monsieur Georges, the audience sees his face projected on the wall.</p>
+<figure class="example"><img src="/stage/performance.jpg" alt="Kashtanka facing Monsieur Georges on stage"><figcaption>Kashtanka and Monsieur Georges · © AZ</figcaption></figure>
+<a class="k-button" href="/en/#afisha">Find a performance</a></section>
+</main>
+<footer class="k-footer"><div class="k-col"><div class="k-sign"><strong>Робот Каштанка</strong><a href="#top">Наверх ↑</a></div>
+<div class="k-sections"><div><a href="/">К спектаклю</a><a href="/creators/">Команда</a></div><div><a href="/press-kit-ru.pdf">Пресс-кит · RU</a><a href="/press-kit.pdf">Пресс-кит · EN</a></div><div><a href="/privacy/">Данные и условия</a></div></div>
+<div class="k-credit"><span>Разработка</span><a href="https://orgculture.ru/">Организованная Культурность</a></div></div></footer></body></html>
