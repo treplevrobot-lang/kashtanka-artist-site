@@ -7,7 +7,11 @@
     "konstantin": ["Константин Мошников", "Konstantin Moshnikov"],
     "daniil": ["Даниил Колотов", "Daniil Kolotov"],
     "anastasia": ["Анастасия Демакина", "Anastasia Demakina"],
-    "olga": ["Ольга Виноградова", "Olga Vinogradova"]
+    "olga": ["Ольга Виноградова", "Olga Vinogradova"],
+    "ryzhik": ["Евгений Рыжик", "Evgeny Ryzhik"],
+    "rodionova": ["Элина Родионова", "Elina Rodionova"],
+    "samokhina": ["Виктория Самохина", "Viktoria Samokhina"],
+    "efremova": ["Оля Ефремова", "Olya Efremova"]
   },
   "mentions": {
     "chekhov": ["Антон Павлович Чехов", "Антона Павловича Чехова", "Антона Чехова", "Антоном Чеховым", "А. П. Чехова", "А. П. Чехов", "А.П. Чехова", "Чехов", "Чехова", "Чехову", "Чеховым", "Чехове", "Anton Pavlovich Chekhov", "A. P. Chekhov", "Chekhov"],
@@ -17,35 +21,38 @@
     "konstantin": ["Константина Мошникова", "Константином Мошниковым", "Костя Мошников", "Кости Мошникова", "Мошников", "Мошникова", "Moshnikov"],
     "daniil": ["Даниила Колотова", "Даниилом Колотовым", "Колотов", "Колотова", "Kolotov"],
     "anastasia": ["Анастасии Демакиной", "Анастасией Демакиной", "Демакина", "Демакиной", "Demakina"],
-    "olga": ["Ольги Виноградовой", "Ольгой Виноградовой", "Оля Виноградова", "Оли Виноградовой", "Виноградова", "Виноградовой", "Vinogradova"]
+    "olga": ["Ольги Виноградовой", "Ольгой Виноградовой", "Оля Виноградова", "Оли Виноградовой", "Виноградова", "Виноградовой", "Vinogradova"],
+    "ryzhik": ["Евгения Рыжика", "Евгением Рыжиком", "Евгению Рыжику", "Евгении Рыжике", "Evgeniy Ryzhik", "Yevgeny Ryzhik", "Yevgeniy Ryzhik", "Ryzhik"],
+    "rodionova": ["Элины Родионовой", "Элине Родионовой", "Элину Родионову", "Элиной Родионовой", "Родионова", "Родионовой", "Rodionova"],
+    "efremova": ["Ольга Ефремова", "Олей Ефремовой", "Оле Ефремовой", "Оли Ефремовой", "Олю Ефремову", "Olya Yefremova", "Olga Efremova", "Ольги Ефремовой", "Ефремова", "Ефремовой", "Efremova"],
+    "samokhina": ["Виктории Самохиной", "Викторию Самохину", "Викторией Самохиной", "Самохина", "Самохиной", "Victoria Samokhina", "Viktoriya Samokhina", "Samokhina"]
   },
-  "credits": {
-    "ryzhik": ["Евгений Рыжик", "Evgeny Ryzhik"],
-    "efremova": ["Оля Ефремова", "Olya Efremova"],
-    "rodionova": ["Элина Родионова", "Elina Rodionova"],
-    "samokhina": ["Виктория Самохина", "Viktoria Samokhina"]
-  },
+  "credits": {},
   "cast": [
     [["Каштанка","Kashtanka"], ["Робособака Unitree A1. Оператор — {ivan}", "Unitree A1 robot dog, operated by {ivan}"]],
-    [["Кот Фёдор Тимофеевич","Fyodor Timofeyevich the cat"], ["Робот «Глазастик». Робототехник — Элина Родионова","Glazastik robot, with robotics by Elina Rodionova"]],
+    [["Кот Фёдор Тимофеевич","Fyodor Timofeyevich the cat"], ["Робот «Глазастик». Робототехник — {rodionova}", "Glazastik robot, with robotics by {rodionova}"]],
     [["Гусь Иван Иванович","Ivan Ivanovich the goose"], ["Манипулятор Doosan A0509s. Оператор — {olga}", "Doosan A0509s robotic arm, operated by {olga}"]],
-    [["Свинья Хавронья Ивановна","Khavronya Ivanovna the pig"], ["Самодельный робот. Оператор — Виктория Самохина", "Custom-built robot, operated by Viktoria Samokhina"]],
-    [["Месье Жорж","Monsieur Georges"], ["Евгений Рыжик","Evgeny Ryzhik"]]
+    [["Свинья Хавронья Ивановна","Khavronya Ivanovna the pig"], ["Самодельный робот. Оператор — {samokhina}", "Custom-built robot, operated by {samokhina}"]],
+    [["Месье Жорж","Monsieur Georges"], ["{ryzhik}", "{ryzhik}"]]
   ],
   "crew": [
-    [["Автор рассказа «Каштанка»","Author of Kashtanka"], ["{chekhov}","{chekhov}"]],
+    [["Автор рассказа «Каштанка»","Author of Kashtanka"], ["{chekhov}", "{chekhov}"]],
     [["Режиссура","Direction"], ["{ira} и {ivan}", "{ira} and {ivan}"]],
-    [["Компьютерное зрение и видео","Computer vision and video"], ["{kamila}","{kamila}"]],
-    [["Свет","Lighting"], ["Оля Ефремова","Olya Efremova"]],
-    [["Помощник режиссёра (Ангел сцены)","Assistant director (Stage Angel)"], ["{konstantin}","{konstantin}"]],
-    [["Звук на «Нейро-ночи»","Sound at Neuro Night"], ["{daniil}","{daniil}"]],
-    [["Продюсер в Москве","Moscow producer"], ["{anastasia}, «Территория.Kids»","{anastasia}, Territory.Kids"]]
+    [["Компьютерное зрение и видео","Computer vision and video"], ["{kamila}", "{kamila}"]],
+    [["Свет","Lighting"], ["{efremova}", "{efremova}"]],
+    [["Помощник режиссёра (Ангел сцены)","Assistant director (Stage Angel)"], ["{konstantin}", "{konstantin}"]],
+    [["Звук на «Нейро-ночи»","Sound at Neuro Night"], ["{daniil}", "{daniil}"]],
+    [["Продюсер в Москве","Moscow producer"], ["{anastasia}, «Территория.Kids»", "{anastasia}, Territory.Kids"]]
   ],
   "replies": {
     "assistant": ["{konstantin} — наш помощник режиссёра (Ангел сцены). Он помогает мне вовремя выйти на сцену.", "{konstantin} is our assistant director (Stage Angel). He helps me make my entrance on cue."],
     "sound": ["На «Нейро-ночи» за звук отвечает {daniil}. Послушай на спектакле, как стучат мои лапы.", "{daniil} is in charge of sound at Neuro Night. Listen for the tap of my paws during the show."],
-    "lighting": ["За свет у нас отвечает Оля Ефремова.", "Olya Efremova is our lighting designer."],
+    "lighting": ["Свет для нашего спектакля придумала {efremova}. Сначала в темноте слышны только мои шаги.", "{efremova} designed the lighting for our show. At first, all you hear in the dark is the sound of my paws."],
     "production": ["В Москве наш продюсер — {anastasia}.", "{anastasia} produces our show in Moscow."],
-    "more": ["{kamila} помогает зрителям увидеть сцену моими глазами. За свет отвечает Оля Ефремова, а за звук на «Нейро-ночи» — {daniil}. Наш помощник режиссёра (Ангел сцены) — {konstantin}.", "{kamila} helps you see the stage through my eyes. Olya Efremova is in charge of lighting and {daniil} handles sound at Neuro Night. Our assistant director (Stage Angel) is {konstantin}."]
-  }
+    "more": ["{kamila} помогает зрителям увидеть сцену моими глазами. За свет отвечает {efremova}, а за звук на «Нейро-ночи» — {daniil}. Наш помощник режиссёра (Ангел сцены) — {konstantin}.", "{kamila} helps you see the stage through my eyes. {efremova} is in charge of lighting and {daniil} handles sound at Neuro Night. Our assistant director (Stage Angel) is {konstantin}."],
+    "georges": ["Месье Жоржа играет {ryzhik}. Он прячется за колонной, а я нахожу его и показываю всему залу!", "{ryzhik} plays Monsieur Georges. He hides behind a pillar, but I find him and show his face to the whole audience!"],
+    "glazastik": ["{rodionova} управляет «Глазастиком». Он играет кота Фёдора Тимофеевича. Представляешь, у него на хвосте перчатка!", "{rodionova} operates Glazastik, the robot who plays Fyodor the cat. He’s got a glove on the tip of his tail!"],
+    "khavronya": ["Хавроньей Ивановной управляет {samokhina}. У меня четыре лапы, а у Хавроньи два больших колеса.", "{samokhina} operates Khavronya Ivanovna. I’ve got four paws, and Khavronya’s got two big wheels."]
+  },
+  "creditAnchors": ["ryzhik", "efremova", "rodionova", "samokhina"]
 }

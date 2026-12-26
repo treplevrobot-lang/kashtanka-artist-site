@@ -2178,14 +2178,20 @@ const dialogue=(()=>{
  const localOnly=/не хочу жить|хочу умереть|покончить с собой|убить себя|причинить себе вред|суицид|suicid|hurt myself|kill myself|меня зовут|мое имя|зови меня|запомни|забудь|как меня звать|что (ты )?помнишь обо мне|цитат|quote|my name is|what s my name|remember me|^remember |forget|^call me |^я люблю |^мне нравится |^i (really )?(love|like) |^запиши /;
  const commands=/^(привет( каштанка)?|здравствуй(те)?|спасибо|пока|стоп|хватит|назад|выйти из сцены|закончить|отмена|меню|начать сначала|другая сцена|сменим тему|давай знакомиться|поговорим|давай сыграем|кто ты|как тебя зовут|расскажи о спектакле|еще цитату|просто послушай|hi|hey|hello( kashtanka)?|thanks|thank you|bye|stop|back|exit|leave the scene|who are you|tell me about the show|another quote)$/;
  function info(x,previous){
+  if(/рыжик[ауе]?|рыжиком|ryzhik|кто (?:играет|сыграл|играл) (?:месье )?жоржа|who (?:plays|played) (?:monsieur )?georges/.test(x))
+   /*credit:georges*/ return ['team',"Evgeny Ryzhik plays Monsieur Georges. He hides behind a pillar, but I find him and show his face to the whole audience!"];
+  if(/родионов[а-я]*|rodionova|кто (?:управляет|руководит) (?:котом|глазастиком)|who (?:operates|controls|plays) (?:the )?(?:cat|glazastik|fyodor)/.test(x))
+   /*credit:glazastik*/ return ['team',"Elina Rodionova operates Glazastik, the robot who plays Fyodor the cat. He’s got a glove on the tip of his tail!"];
+  if(/самохин[а-я]*|samokhina|кто управляет (?:хавроньей|свиньей)|who (?:operates|controls|plays) (?:the )?(?:pig|khavronya)/.test(x))
+   /*credit:khavronya*/ return ['team',"Viktoria Samokhina operates Khavronya Ivanovna. I’ve got four paws, and Khavronya’s got two big wheels."];
   if(/кто (.* )?(отвечает за звук|занимается звуком|делает звук|звукорежиссер)|кто на звуке|даниил колотов|кто (.* )?за звук|who .*sound|daniil kolotov/.test(x))
    /*credit:sound*/ return ['team',"Daniil Kolotov is in charge of sound at Neuro Night. Listen for the tap of my paws during the show."];
   if(/мошников|помощник режиссера|ангел сцены|stage angel|assistant director|moshnikov/.test(x))
    /*credit:assistant*/ return ['team',"Konstantin Moshnikov is our assistant director (Stage Angel). He helps me make my entrance on cue."];
   if(/кто (.* )?(за видео|за проекци|за компьютерное зрение|делает видео)|камила юсупова|who .*?(video|projections|computer vision)|kamila yusupova/.test(x))
    return ['team',tr('За видео и компьютерное зрение отвечает Камила Юсупова. Я поворачиваю голову, и весь зал видит сцену моими глазами.','Kamila Yusupova handles video and computer vision. When I turn my head, everyone in the audience sees the stage through my eyes.')];
-  if(/кто (.* )?(за свет|ставил свет|художник по свету)|кто на свету|who .*?lighting/.test(x))
-   /*credit:lighting*/ return ['team',"Olya Efremova is our lighting designer."];
+  if(/кто (.* )?(за свет|ставил свет|художник по свету)|кто на свету|ефремов[а-я]*|y?efremova|who .*?lighting/.test(x))
+   /*credit:lighting*/ return ['team',"Olya Efremova designed the lighting for our show. At first, all you hear in the dark is the sound of my paws."];
   if(/кто (.* )?продюсер|анастасия демакина|who .*produc|anastasia demakina/.test(x))
    /*credit:production*/ return ['team',"Anastasia Demakina produces our show in Moscow."];
   if(previous?.topic==='team'&&/^(да|давай|хочу|конечно|кто еще|а кто еще|yes|sure|who else|yes please)$/.test(x))

@@ -33,11 +33,13 @@ for root in [ROOT, ROOT / "app"]:
         home = root / ("en.html" if i else "index.html")
         data = home.read_text(encoding="utf-8")
         groups = iter(["cast", "crew"])
+        # Keep links saved before these credits had a profile.
+        anchors = {**team["credits"], **{k: team["people"][k] for k in team["creditAnchors"]}}
         def roster(match):
             rows = []
             for label, value in team[next(groups)]:
-                anchor = next((f' id="credit-{key}"' for key, names in team["credits"].items()
-                               if names[i] in value[i]), "")
+                anchor = next((f' id="credit-{key}"' for key, names in anchors.items()
+                               if names[i] in value[i] or "{"+key+"}" in value[i]), "")
                 rows.append(f'<dt>{escape(label[i])}</dt><dd{anchor}>{escape(value[i]).format(**links)}</dd>')
             return '<dl class="roster">\n' + "\n".join(rows) + "\n</dl>"
         data, count = re.subn(r'<dl class="roster">.*?</dl>', roster, data, flags=re.S)
