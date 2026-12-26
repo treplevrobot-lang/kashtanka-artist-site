@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content, viewport-fit=cover">
 <meta name="theme-color" content="#231b19">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://kashtanka-dialogue.kostyamoshnikov.workers.dev; script-src 'unsafe-inline' https://telegram.org/js/; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://kashtanka-dialogue.kostyamoshnikov.workers.dev; script-src 'unsafe-inline' 'self' https://telegram.org/js/; style-src 'unsafe-inline' 'self'; frame-src 'self'; img-src data:; font-src data:; media-src data:; base-uri 'none'; form-action 'none';">
 <title>Поговорить с Каштанкой · «В учёном обществе»</title>
 <meta property="og:title" content="Поговорить с Каштанкой · «В учёном обществе»">
 <meta property="og:description" content="Поговорите с Каштанкой из спектакля «В учёном обществе», поиграйте и почитайте Чехова вместе. Познакомьтесь с командой и приходите на показы 29 января в Москве.">
@@ -646,7 +646,10 @@ header .top{padding-left:calc(var(--pad) + 52px)}
 }
 @media(max-height:560px) and (max-width:465px){.showRibbon div{display:block}.showRibbon div a{min-height:24px}}
 @media(max-height:440px){.chat:focus-within .showRibbon{display:none}}
-</style></head>
+</style>
+<link rel="stylesheet" href="/kashtanka-metrika.css">
+<script defer src="/kashtanka-metrika.js"></script>
+</head>
 <body class="dog"><main id="app" class="welcome">
 <header>
 <div class="photo" aria-hidden="true"></div><a class="return" href="./" aria-label="На главную"><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><span>На главную</span></a>
@@ -3034,6 +3037,7 @@ async function send(t,typed=false,choice=null){
  if(t===bot.book||/^(тексты? чехова|читать чехова|почитай чехова|read chekhov|chekhov texts)[.?!]*$/i.test(t.trim())){
    input.value='';fit();if(typed)library();else showTexts();return
  }
+ window.dispatchEvent(new Event('kashtanka:chat-start'));
  const text=t.trim().slice(0,600),id0=Date.now(),run=resetNum;busy=true;hush();ready();silence();
  if(input.value.trim()===text)input.value='';
  fit();app.classList.remove('welcome');app.classList.add('small','busy');
@@ -3155,6 +3159,9 @@ function menu(){
  row('Архив спектаклей','edit',()=>showArchive(menu),'36 источников');
 
  group("Настройки","Settings");
+ if(window.kashtankaAnalyticsSettings&&!document.body.classList.contains('in-client')){
+  row(ui('Настройки cookie','Cookie settings'),'info',()=>{close();window.kashtankaAnalyticsSettings()});
+ }
  row('Данные и условия','info',()=>location.assign('/privacy/telegram/'));row('О персонаже','info',()=>about(menu));row('Удалить все данные','bin',()=>reset(true),'','danger')
 }
 id('veil').onclick=e=>{if(e.target===id('veil'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')backFromAndroid()});
@@ -4066,6 +4073,7 @@ else if(launchParams.has('scene'))openScene(launchParams.get('scene'));
   const bar=tg.BackButton;
   const wrap=id('app');
   document.body.classList.add('in-client');
+  window.dispatchEvent(new Event('kashtanka:embedded'));
   const paint=()=>{
    const inset=tg.safeAreaInset||{},content=tg.contentSafeAreaInset||{};
    for(let side of ['top','bottom','left','right']){
