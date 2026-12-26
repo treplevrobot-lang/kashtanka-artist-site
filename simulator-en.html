@@ -1601,10 +1601,10 @@ function showPlates(slug,book,parent,back){
  }).catch(()=>bookError(frames,()=>reader(slug,back),slug))
 }
 
-function fragment(s,at=0){
+function fragment(s,at=0,advance=false){
  const pos=Math.max(0,at),e=s.indexOf('\n',pos);
  let start=s.lastIndexOf('\n',pos-1)+1,end=e<0?s.length:e;
- if(pos>start+250&&pos<s.length&&s[pos-1]===' '&&pos-start>=365)start=pos;
+ if(advance)start=pos;
  if(end-start>410){
   if(pos>start+280)start=Math.max(start,s.lastIndexOf(' ',pos-120)+1);
   end=Math.min(end,start+390);
@@ -1708,8 +1708,8 @@ function factReply(i){
  const f=lifeLines[i];
  return {speaker:ui('Каштанка · ','Kashtanka · ')+f[0],text:ui(f[6],f[7]),lit:{bio:i},opts:[]}
 }
-function bookReply(a,s,pos){
- const excerpt=fragment(s,pos);
+function bookReply(a,s,pos,advance=false){
+ const excerpt=fragment(s,pos,advance);
  return {speaker:a[3]||ui('А. П. Чехов','A. P. Chekhov'),text:excerpt.text,lit:{slug:a[0],pos:excerpt.pos,next:excerpt.next,title:a[2],volume:a[1]},opts:[]}
 }
 function literaryLink(box,m){
@@ -1718,16 +1718,72 @@ function literaryLink(box,m){
   const f=lifeLines[x.bio],src=bioSources[f[3]];
   action.append(litAnchor(src[0],src[1]),btn(ui('К тексту','Read'),'book',()=>reader(f[4],null,x.bio===1?'Таксы Бром':''),'tinyLit'),btn(ui('Ещё факт','Another fact'),'',()=>send(ui('Ещё факт','Another fact'),true,{bio:(x.bio+1)%lifeLines.length}),'tinyLit'))
  }else if(x.slug){
-  const open=()=>reader(x.slug,null,'',x.pos);
+  const open=()=>reader(x.slug,null,x.match||'',x.pos);
   action.append(btn(x.title,'book',open,'tinyLit readThis'));
-  if(!m.ai&&x.next>=0)action.append(btn(ui('Дальше','Next'),'',()=>send(ui('Читай дальше','Keep reading'),true,{slug:x.slug,pos:x.next,more:true}),'tinyLit'));
-  if(m.ai)action.append(btn(ui('К отрывку','See passage'),'',()=>send(ui('Прочти отрывок','Read a passage'),true,{slug:x.slug,pos:x.pos}),'tinyLit'))
+  if(!m.ai&&!x.comment&&x.next>=0)action.append(btn(ui('Дальше','Next'),'',()=>send(ui('Читай дальше','Keep reading'),true,{slug:x.slug,pos:x.next,more:true}),'tinyLit'));
+  if(m.ai||x.comment)action.append(btn(ui('К отрывку','See passage'),'',()=>send(ui('Прочти отрывок','Read a passage'),true,{slug:x.slug,pos:x.pos}),'tinyLit'))
  }else action.append(btn(ui('Открыть каталог','Browse'),'book',()=>library(null,{q:x.q||'',g:x.g||0}),'tinyLit'));
  box.append(action)
 }
 function literaryDetail(m){
  const box=node('div','bookArea');if(!m.ai)box.append(node('p','',m.text));
  literaryLink(box,m);sheet.append(box)
+}
+
+// A few authored readings keep the distinction between the original lines and commentary.
+const readingsB=[
+ ['spd-003-',/нов.{0,5} форм|форм.{0,5} нов|треплев.{0,24}театр|new forms/,'Нужны новые формы',
+ 'Мне кажется, Треплев устал заранее знать, что увидит на сцене. Перед этой фразой он жалуется Сорину, что театр повторяет одни и те же сцены и всякий раз предлагает готовую мораль. Его «новые формы» — попытка вернуть зрителю удивление.',
+ 'I think Treplev is tired of knowing what he’ll see before the curtain rises. He tells Sorin that theatre repeats the same scenes and offers ready-made morals. His “new forms” are a way to bring surprise back.'],
+ ['spd-003-',/нин[аыуе]|заречн|nina/,'Я — чайка. Нет',
+ 'Послушай, как Нина поправляет себя. Сперва она называет себя чайкой, вспоминает подстреленную птицу и сюжет Тригорина. Потом говорит, что она актриса. Мне слышится, как она пробует сама рассказать свою историю.',
+ 'Listen to Nina correcting herself. She remembers the bird that was shot and Trigorin’s plot, then calls herself an actress. I hear her trying to tell her story in her own words.'],
+ ['spd-195-',/струн|звук|лопну|sound|string/,'лопнувшей струны',
+ 'Сначала все слышат далёкий звук. Лопахин думает о шахте, другие вспоминают птиц. В финале звук возвращается, когда дом уже пустеет. Мне он напоминает о том, что связь с этим домом оборвалась.',
+ 'Everyone hears a distant sound. Lopakhin thinks of a mine, others of birds. The sound comes back at the end as the house empties. To me it sounds like a bond with the house breaking.'],
+ ['spd-117-',/москв|moscow/,'Уехать в Москву.',
+ 'Для Ольги и Ирины Москва — город их детства. Когда Ирина предлагает продать дом и уехать, я слышу, как ей хочется начать жизнь заново. А ты замечаешь, кто смеётся сразу после этих слов?',
+ 'Moscow is the city of Olga and Irina’s childhood. When Irina proposes selling the house and leaving, I hear how badly she wants a fresh start. Did you notice who laughs just then?'],
+ ['spd-061-',/отдохн|сон[яиею]|sonya|rest/,'Мы отдохнем!',
+ 'Это слова Сони в финале. Она говорит их дяде Ване после тяжёлого дня, а вокруг всё возвращается к привычным делам. Мне кажется, повторяя обещание покоя, она утешает и его, и себя.',
+ 'Sonya says this to Uncle Vanya in the last scene. Around them people have returned to their routines. I think she keeps repeating the promise of rest to comfort both him and herself.'],
+ ['sp6-430-',/верну|побежал|домой|выбрала|позвал|узнал|финал|заканч|home|return|ending/,'Два лица: одно волосатое',
+ 'Я услышала с галёрки два знакомых голоса. Меня звали Каштанкой! Там были Федюшка и Лука Александрыч. Думаю, я рванулась к ним прежде, чем успела что-нибудь решить. Посмотри, как Чехов описал эту секунду.',
+ 'Two familiar voices called me Kashtanka from the gallery. It was Fedyushka and Luka Alexandrych! I think I ran before I even had time to decide. Look at how Chekhov wrote that moment.'],
+ ['sp6-430-',/гус[ьяю]|иван иваныч|goose/,'на тебя наступила лошадь',
+ 'В рассказе хозяин вспоминает, что на гуся Ивана Иваныча наступила лошадь. Я тогда ещё не понимала его слов, но видела, как он смотрит на гуся. Это в главе «Беспокойная ночь».',
+ 'The trainer remembers that a horse stepped on Ivan Ivanych, the goose. I couldn’t understand his words, but I could see how he looked at him. It’s in the chapter about the restless night.'],
+ ['sp6-430-',/тетк|кличк|переимен|нов.{0,6}имя|renamed/,'будешь — Тетка',
+ 'Человек, который подобрал меня на улице, назвал меня Тёткой. Он не знал, как меня звали дома. А когда в цирке выкрикнули моё старое имя, я сразу обернулась.',
+ 'The man who took me in called me Tyotka. He didn’t know my name back home. When I heard my old name at the circus, I turned at once.']
+];
+function sceneReply(a,s,query){
+ const r=readingsB.find(([k,re])=>k===a[0]&&re.test(query));
+ if(!r)return null;
+ const pos=bookFold(s).lastIndexOf(bookFold(r[2]));
+ if(pos<0)return null;
+ const answer=bookReply(a,s,pos);answer.text=ui(r[3],r[4]);
+ answer.speaker=ui('Каштанка · о тексте','Kashtanka · a reading');answer.lit.comment=true;
+ answer.lit.pos=pos;answer.lit.match=r[2];
+ return answer
+}
+function contextForBook(s,q,a,offset,follow){
+ const keys=simpleBook(q).split(' ').filter(w=>w.length>=5&&!/^(почему|зачем|расскажи|объясни|говорит|произведени|значит|чехов|chekhov|please|about|explain|своей|читае|котор)/.test(w)&&!a.query.includes(w)).map(w=>w.slice(0,w.length>6?-2:w.length));
+ let point=offset;
+ if(!follow&&keys.length){
+  let best=0,start=0;
+  for(const sline of s.split('\n')){
+   const line=bookFold(sline),score=keys.reduce((v,k)=>v+(line.includes(k)?1:0),0);
+   if(score>best){
+    const startWord=Math.min(...keys.map(k=>line.indexOf(k)).filter(i=>i>=0));
+    best=score;point=start+startWord
+   }
+   if(best===keys.length)break;
+   start+=sline.length+1
+  }
+ }
+ const start=Math.max(0,point-155),part=s.slice(start,point+160).replace(/\n/g,' ');
+ return {point,part}
 }
 
 const namedBooks=[
@@ -1755,7 +1811,7 @@ const bookNeedles=[
  [/тетк|переимен|назвал|назвали|кличк|renamed/,'sp6-430-','будешь — Тетка'],
  [/вернул|вернулас|узнал|домой|финал|хозяин|home|return/,'sp6-430-','А ведь это Каштанка'],
  [/жорж|цирк|circus/,'sp6-430-','Жорж'],
- [/смерт|умер|гус[ьяю]|goose/,'sp6-430-','Иван Иваныч умер'],
+ [/смерт|умер|гус[ьяю]|goose/,'sp6-430-','на тебя наступила лошадь'],
  [/любв|love/,'spa-066-','когда любишь'],
  [/вся россия|россия наш|all russia/,'spd-195-','Вся Россия наш сад']
 ];
@@ -1789,7 +1845,7 @@ async function literaryAnswer(text,prev,choice){
   if(/^(пьесы|рассказы|письма)( чехова)?$/.test(x))return litMissing('',letter?19:x.startsWith('пьесы')?11:1);
   if(!name&&quickTitles.has(x)&&x.length>=4)name=quickTitles.get(x);
   if(!letter&&!follow&&!name&&!chekh&&!read&&!/[«“"]/.test(text)&&x.length>48)return null;
-  if(name==='sp6-430-'&&!read&&!chekh&&!/в рассказе|в книге|почему.{0,32}вернул|о чем каштанк|рассказа|произведен|финал|тетк[аи]|лука алекс|сюжет|in the story/.test(x)&&!follow)return null;
+  if(name==='sp6-430-'&&!read&&!chekh&&!/в рассказе|в книге|вернул|домой|нашла дом|в финале|заканч|о чем каштанк|рассказа|произведен|финал|тетк[аи]|лука алекс|сюжет|in the story/.test(x)&&!follow)return null;
   if(!chekh&&!name&&!letter&&!read&&!follow&&!/[«“"]/.test(text)){
    return null;
   }
@@ -1828,6 +1884,10 @@ async function literaryAnswer(text,prev,choice){
   }
   const [a,s]=await bookData(slug);
   const folded=bookFold(s);
+  if(!choice&&!more&&!read){
+   const written=sceneReply(a,s,x);
+   if(written&&(talk||follow||/значение|об этом|кому|где|когда|как |расскажи|чем |отчего|что |why |how |what |who /.test(x)))return written
+  }
   let offset=choice?.pos??(more?prior.next:follow&&prior.slug===slug?prior.pos:undefined);
   if(offset>=s.length)return {speaker:ui('Каштанка','Kashtanka'),text:ui('Здесь текст заканчивается. Что почитаем теперь?','That’s the end. What shall we read next?'),lit:{},opts:[]};
   if(!choice&&!more){
@@ -1843,9 +1903,11 @@ async function literaryAnswer(text,prev,choice){
   if(!Number.isInteger(offset)||offset<0)offset=passageOffset(s,a[1]);
   if(slug==='sp2-1401'||s.length<30&&plates.includes(slug))return {text:ui('Откроем эту страницу вместе?','Shall we open this page?'),lit:{slug,title:a[2],pos:0,next:-1},opts:[]};
   if(choice?.more||more){while(s[offset]==='\n'||s[offset]===' ')offset++}
-  const result=bookReply(a,s,offset);
+  let result=bookReply(a,s,offset,choice?.more||more);
   if(!choice&&!more&&(talk||follow)&&!read&&a[3]!=='Dubia'&&text.length<225){
-   result.ground=ui('Обсуди этот фрагмент, отвечай своими словами. ','Discuss this passage in your own words. ')+a[2].slice(0,65)+' · '+result.text.slice(0,225)
+   const ctx=contextForBook(s,text,a,offset,follow&&prior.slug===slug);
+   result=bookReply(a,s,ctx.point);
+   result.ground=ui('Опирайся на текст. Если ответа здесь нет, скажи об этом. Без вымышленных цитат. ','Use the passage. Admit uncertainty if it lacks evidence. No invented quotes. ')+a[2].slice(0,45)+' · '+ctx.part
   }
   return result
  }catch{return slug||name||chekh||choice||read?litMissing('',0,true):null}
@@ -2270,7 +2332,17 @@ input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDe
 id('composer').onsubmit=e=>{e.preventDefault();send(input.value,true)};
 window.addEventListener('resize',()=>{if(intro()&&!busy&&innerWidth<840)app.classList.toggle('small',innerHeight<600&&document.activeElement===input);if(!intro()||busy)toEnd()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();silence()}});
-render();document.fonts.ready.then(()=>{if(!intro())toEnd()});
+render();
+function openChekhovLink(){
+ const hash=location.hash;
+ if(hash==='#chekhov')library();
+ else if(hash==='#biography')life();
+ else if(hash==='#dogs')reader('pi5-220-',()=>life(),'Таксы Бром');
+ else if(hash==='#kashtanka')reader('sp6-430-',()=>library())
+}
+addEventListener('hashchange',openChekhovLink);
+openChekhovLink();
+document.fonts.ready.then(()=>{if(!intro())toEnd()});
 if(storageFail)toast("History may not be saved in this mode");
 
 
