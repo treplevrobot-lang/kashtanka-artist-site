@@ -1100,6 +1100,7 @@ function showOptions(){
  opts.className='';opts.replaceChildren();id('initial')?.remove();
  if(busy)return;
  const m=store.log[store.log.length-1],initial=intro(),target=initial?node('div'):opts;
+ if(!initial)dialogue.suggest(m);
  if(initial){target.id='initial';tape.append(target);roleButtons(target)}
  if(!initial&&m.study){
   opts.classList.add('study');
@@ -1122,10 +1123,10 @@ const dialogue=(()=>{
  const en=performanceEN, tr=(ru,english)=>en?english:ru, toggle=id('aiMode');
  const idle=tr('На связи','Online'), active=tr('ИИ включён','AI on');
  const on=tr('Включить ИИ','Enable AI'), off=tr('Выключить ИИ','Turn off AI');
- let enabled=false, pairs=[], request=null, waitUntil=0;
+ let enabled=false, pairs=[], request=null, waitUntil=0, retry='';
  const original=innerWidth<=360&&!en?'Написать…':input.placeholder;
  function clear(){
-  pairs=[];if(request)request.abort();request=null
+  pairs=[];retry='';opts.querySelectorAll(".aiFollow").forEach(b=>b.remove());if(request)request.abort();request=null
  }
  function set(value){
   clear();enabled=value;
@@ -1139,7 +1140,7 @@ const dialogue=(()=>{
  function preferences(back){
   panel(tr('Разговор с ИИ','Talk with AI'),back);
   sheet.append(node('p','',tr('Придумай начало истории. Я подхвачу её и запомню последние три обмена репликами.','Start a story. I’ll pick it up and remember our last three exchanges.')));
-  sheet.append(node('p','',tr('После включения Cloudflare Workers AI получает твои новые вопросы и до трёх последних пар реплик с ИИ. Обработка возможна за пределами России. Не пиши личные данные.','Once enabled, Cloudflare Workers AI receives new questions and up to three recent exchanges with AI. Processing may take place outside Russia. Please leave out personal details.')));
+  sheet.append(node('p','',tr('После включения Cloudflare Workers AI получает твои новые вопросы и выбранные продолжения и до трёх последних пар реплик с ИИ. Обработка возможна за пределами России. Не пиши личные данные.','Once enabled, Cloudflare Workers AI receives new questions, follow-up prompts and up to three recent exchanges with AI. Processing may take place outside Russia. Please leave out personal details.')));
   sheet.append(node('small','',tr('ИИ может ошибаться. Сцены и цитаты работают без него. Выключи ИИ или обнови страницу, чтобы очистить его память. История чата останется на устройстве.','AI can make mistakes. Scenes and quotes work offline. Turn AI off or reload to clear its context. Chat history stays on this device.')));
   const enable=btn(enabled?off:on,'',()=>{set(!enabled);close();if(enabled)input.focus();toast(enabled?active:tr('ИИ выключен','AI off'))},'primary');
   sheet.append(enable,btn(enabled?tr('Продолжить','Continue'):tr('Остаться без ИИ','Continue without AI'),'',close,'row'))
@@ -1176,7 +1177,24 @@ const dialogue=(()=>{
   const s=store.state;s.turn=(s.turn||0)+1;s.flow='';s.cue='';s.mime=false;delete s.study;
   return {opts:[bot.pick,bot.story],...fields}
  }
+ function suggest(m){
+  if(!enabled)return;
+  const follow=(title,question)=>opts.append(btn(title,'',()=>{
+    if(!enabled||busy)return;
+    if(navigator.onLine===false||Date.now()<waitUntil){
+     toast(!navigator.onLine?tr('Для ИИ нужен интернет','AI needs an internet connection'):tr('Попробуй через минуту','Try again in a minute'));return
+    }
+    send(question,true)
+   },'first aiFollow'));
+  if(retry&&m.retry)follow(tr('Повторить вопрос','Try again'),retry);
+  else if(m.ai&&pairs.length&&pairs.some(([q])=>/сказк|придум|истори|рассказ|приключени|сочин|story|imagine|adventure|tale|дальше|what happened next/i.test(q))){
+   const more=tr('А что было дальше?','What happened next?'),finish=tr('Как это закончилось?','How did it end?');
+   const last=pairs[pairs.length-1][0],prompt=last===more?finish:more;
+   if(last!==finish)follow(prompt,prompt)
+  }
+ }
  async function answer(text,typed,run){
+  retry='';
   const x=norm(text),state=store.state,prev=store.log[store.log.length-2];
   if(/забудь|forget|сотри память/.test(x))clear();
   if(!typed||localOnly.test(x)||['line','branch','guess','music','name','list'].includes(state.flow)||state.mime||
@@ -1189,28 +1207,44 @@ const dialogue=(()=>{
   const saved={name:state.name,mem:state.mem,like:state.like},next=JSON.parse(JSON.stringify(state)),script=bot.reply(next,text);
   const useScript=()=>{if(run===resetNum&&store.state===state){for(const k of ['name','mem','like'])if(!state[k]&&saved[k]===next[k])next[k]=state[k];store.state=next}return script};
   if(script.study||script.sound||script.backstage||script.take||script.excerpt||['line','branch','guess','music','name','list'].includes(next.flow)||['name','like','mem'].some(k=>next[k]!==state[k]))return useScript();
+  let switchToScene=false;
   const fallback=()=>{
+   if(run!==resetNum)return script;
+   if(switchToScene)return bot.reply(state,bot.play);
+   if(enabled){
+    retry=text;
+    if(pairs.length&&navigator.onLine&&waitUntil<=Date.now())return voiced({retry:true,speaker:tr('Связь с ИИ','AI connection'),text:tr('Я потеряла нить на секунду. Повторим вопрос или сыграем сцену?','I lost the thread for a moment. Shall we try again or act out a scene?'),opts:[bot.play,bot.pick]});
+    script.retry=true
+   }
    if(enabled&&run===resetNum)toast(waitUntil>Date.now()?tr('Пауза в ИИ. Играем по сценарию','AI paused. Using the script'):tr('ИИ не ответил. Играем по сценарию','AI unavailable. Using the script'));
    return useScript()
   };
   if(navigator.onLine===false||waitUntil>Date.now()||!window.AbortController)return fallback();
   const ctrl=new AbortController();request=ctrl;
-  const timer=setTimeout(()=>ctrl.abort(),14000);
+  const timer=setTimeout(()=>ctrl.abort(),23000);
+  const offer=setTimeout(()=>{
+   if(request!==ctrl||ctrl.signal.aborted||run!==resetNum)return;
+   opts.append(btn(tr('Не ждать · сыграть сцену','Skip wait · play a scene'),'stage',()=>{
+    if(request!==ctrl||ctrl.signal.aborted||run!==resetNum)return;
+    switchToScene=true;ctrl.abort()
+   },'first aiFollow'));toEnd()
+  },3000);
   try{
    const response=await fetch('https://kashtanka-dialogue.kostyamoshnikov.workers.dev/talk',{
     method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',
     headers:{'Content-Type':'application/json'},signal:ctrl.signal,
     body:JSON.stringify({consent:true,lang:en?'en':'ru',text,history:pairs})
    });
+   if(ctrl.signal.aborted||run!==resetNum)return fallback();
    if(response.status===429)waitUntil=Date.now()+60000;
    if(!response.ok)return fallback();
    const data=await response.json();
    if(run!==resetNum||ctrl.signal.aborted||!enabled||typeof data.answer!=='string'||!data.answer.trim()||data.answer.length>600)return fallback();
    pairs=[...pairs,[text.slice(0,210),data.answer.slice(0,300)]].slice(-3);
    return voiced({ai:true,speaker:tr('Каштанка · ИИ','Kashtanka · AI'),text:data.answer,model:String(data.model||'Workers AI').slice(0,48)})
-  }catch{return fallback()}finally{clearTimeout(timer);if(request===ctrl)request=null}
+  }catch{return fallback()}finally{clearTimeout(offer);clearTimeout(timer);if(request===ctrl)request=null}
  }
- return {answer,status,clear,attach,reset:()=>set(false),
+ return {answer,status,clear,attach,suggest,reset:()=>set(false),
   menu:()=>row(tr('Разговор с ИИ','Talk with AI'),'chat',()=>preferences(menu),enabled?tr('Вкл.','On'):tr('Выкл.','Off')),
   detail:m=>sheet.append(node('p','',m.text),node('small','',tr('Импровизация ИИ. Этой реплики нет в сценарии.','AI improvisation. This line was generated for you.')+' · '+m.model))};
 })();
