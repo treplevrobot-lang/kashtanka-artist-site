@@ -1,0 +1,21 @@
+/* Shared with the original profile template in creators-olga.css. */
+.credit-line{margin:-2.2vw 0 0 auto;width:42%;text-align:center;padding-bottom:32px;color:var(--k-soft);font-size:14px;text-wrap:balance}
+.credit-line a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--k-rule)}
+.hero .portrait img{background:#211817}
+.hero-copy,h2,.story>div{min-width:0}
+.hero p{max-width:20em}
+nav a,.langs a{display:inline-flex;align-items:center;min-height:44px}
+.story h2{overflow-wrap:anywhere}
+#works li{padding:0}
+#works li a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;font-weight:700;color:var(--k-text);line-height:1.25}
+#works li:first-child a{padding-top:0}
+#works li a:hover,#works li a:focus-visible,#works li a>span:last-child{color:var(--k-peach)}
+#works small,#works .language-note{display:block;font-size:clamp(15px,1.2vw,19px);font-weight:400;letter-spacing:normal;color:var(--k-soft);line-height:1.45;margin-top:6px}
+#works .language-note{margin:0 0 20px}
+@media(max-width:700px){
+ .credit-line{width:100%;margin:-1vw auto 0;padding-bottom:25px;font-size:13px}
+ .hero p{margin-top:.9em}
+ nav{gap:6px;font-size:clamp(12px,3.5vw,14px)}
+ header{gap:6px}
+}
+@media(max-width:359px){nav{font-size:12px}}

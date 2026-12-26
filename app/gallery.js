@@ -17,6 +17,7 @@ thumbnails.addEventListener('click', event => {
     mainPhoto.src = thumbnail.href;
     mainPhoto.alt = photo.alt;
     caption.textContent = thumbnail.dataset.caption;
+    window.linkPeople?.(caption);
 });
 
 mainLink.addEventListener('click', event => {
@@ -26,6 +27,7 @@ mainLink.addEventListener('click', event => {
   image.src = mainPhoto.src;
   image.alt = mainPhoto.alt;
   viewer.querySelector('p').textContent = caption.textContent;
+  window.linkPeople?.(viewer.querySelector('p'));
   viewer.showModal();
 });
 
