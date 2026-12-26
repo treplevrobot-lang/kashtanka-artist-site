@@ -1,0 +1,38 @@
+/* Profile covers use the colours of the original team portraits. */
+html[data-profile="ira"] { --tone:#ffb8ab; --glow:#693530; --mid:#392321; --wave:#ffb8ab54; }
+html[data-profile="ivan"] { --tone:#d2bbff; --glow:#76559b; --mid:#39263b; --wave:#d2bbff54; }
+html[data-profile="kamila"] { --tone:#a6e2da; --glow:#215450; --mid:#242e2c; --wave:#a6e2da54; }
+html[data-profile="konstantin"] { --tone:#ffd296; --glow:#6d4024; --mid:#3b2920; --wave:#ffd29654; }
+html[data-profile="daniil"] { --tone:#b6cfff; --glow:#304364; --mid:#262732; --wave:#b6cfff54; }
+html[data-profile="anastasia"] { --tone:#ffc0d7; --glow:#663048; --mid:#39232c; --wave:#ffc0d754; }
+
+html {
+  color-scheme: dark;
+  --paper: #211817;
+  --surface: #2d211f;
+  --black: #fff3ed;
+  --purple: var(--tone);
+  --line: #fff0e52b;
+  --muted: #e5cdc4;
+  --subtle: #cdb6ac;
+}
+body{color:var(--black);background:var(--paper)}
+.cover{background:radial-gradient(ellipse 54% 84% at 78% 64%,var(--glow) 0%,var(--mid) 52%,transparent 98%),var(--paper)}
+header,li,.meta small,.group,.item,.row,summary{border-color:var(--line)}
+.brand .kashtanka-icon,footer .kashtanka-icon{box-shadow:0 0 0 1px #ffdfcd55}
+nav,.langs,.group,.other,.row,.hero p{color:var(--muted)}
+.langs strong,.cta{background:var(--tone);color:#261815}
+.cta:hover{background:#fff2eb;color:#261815}
+.wave,.hero .wave{color:var(--wave)}
+html:not([data-profile="ivan"]) .hero .portrait img{box-shadow:0 12px 46px #16080630}
+.hero h1{letter-spacing:-.063em}
+.meta,.section-title small,.item small{color:var(--subtle)}
+.scene,.side img{background:var(--mid)}
+#about,footer{background:var(--surface);color:var(--black)}
+article p{color:#f0ded8}
+a:hover,summary:hover,.row small,.row a,.group a:first-child,.refs a,.item small,.more-sources a{color:var(--tone)}
+a:focus-visible,summary:focus-visible{outline-color:var(--tone)}
+.row a,i:not(.cta i){filter:grayscale(1) brightness(3)}
+@media(max-width:700px){
+.cover{background:radial-gradient(ellipse 78% 42% at 58% 78%,var(--glow),var(--mid) 65%,transparent),var(--paper)}
+}
