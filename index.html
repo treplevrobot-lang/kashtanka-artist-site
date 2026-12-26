@@ -8,7 +8,7 @@
   
   
   
-  <title>Робот Каштанка — спектакль «В учёном обществе»</title>
+  <title>«В учёном обществе» — спектакль по «Каштанке» Чехова</title>
   
   <link rel="icon" href="./character-icon.webp" type="image/webp">
   <script src="./entry.js"></script>
@@ -18,13 +18,13 @@
 <link rel="alternate" hreflang="ru" href="https://kashtanka-artist.ru/">
 <link rel="alternate" hreflang="en" href="https://kashtanka-artist.ru/en/">
 <link rel="alternate" hreflang="x-default" href="https://kashtanka-artist.ru/">
-<meta name="description" content="Робособака Каштанка в спектакле «В учёном обществе». Афиша, фотографии со сцены и интерактивная прогулка по мотивам рассказа Чехова.">
-<meta property="og:title" content="Робот Каштанка — спектакль «В учёном обществе»">
-<meta property="og:description" content="Робособака Каштанка в спектакле «В учёном обществе». Афиша, фотографии со сцены и интерактивная прогулка по мотивам рассказа Чехова.">
+<meta name="description" content="Спектакль Ирины Криворуковой и Ивана Заславца. 29 января 2027 года в Москве, на «Нейро-ночи» в Новом пространстве Театра Наций. Афиша и команда спектакля.">
+<meta property="og:title" content="«В учёном обществе» — спектакль по «Каштанке» Чехова">
+<meta property="og:description" content="Спектакль Ирины Криворуковой и Ивана Заславца. 29 января 2027 года в Москве, на «Нейро-ночи» в Новом пространстве Театра Наций. Афиша и команда спектакля.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kashtanka-artist.ru/">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://kashtanka-artist.ru/character.webp">
+<meta property="og:image" content="https://kashtanka-artist.ru/stage/performance.jpg">
 <style>
 #chekhov{scroll-margin-top:88px;margin:0 0 clamp(20px,3.4vw,40px);border-top:1px solid var(--line);padding:clamp(20px,3vw,34px) 0 0;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:18px 38px;align-items:center}
 #chekhov blockquote{margin:0 0 10px;color:var(--text);font:normal clamp(24px,2.55vw,35px)/1.19 Georgia,"Times New Roman",serif;letter-spacing:-.023em;text-wrap:balance}
@@ -36,33 +36,232 @@
 #chekhov a:first-child{padding:10px 15px;background:var(--accent);color:var(--dark-ink);border-radius:60px;text-decoration:none}
 #chekhov a:first-child:hover{background:var(--text)}
 @media(max-width:780px){#chekhov{grid-template-columns:1fr;gap:14px}#chekhov .reader-links{gap:4px 15px}#chekhov a{font-size:14px}#chekhov .remark{font-size:15px}}
-</style><style>.people-links>div>a{display:block;width:fit-content;margin-bottom:10px}.credits dd a{text-decoration:underline;text-underline-offset:3px}.credits dd{min-width:0;overflow-wrap:anywhere}.history.people-links a{max-width:100%}</style></head>
+</style><style>.people-links>div>a{display:block;width:fit-content;margin-bottom:10px}.credits dd a{text-decoration:underline;text-underline-offset:3px}.credits dd{min-width:0;overflow-wrap:anywhere}.history.people-links a{max-width:100%}</style><style>
+
+.theatre{border-radius:26px;overflow:hidden;isolation:isolate;background:#160f0e;--pad:clamp(24px,4.2vw,60px)}
+.cover{position:relative;display:flex;align-items:center;min-height:clamp(422px,40vw,565px)}
+.coverPhoto,.cover:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.coverPhoto{object-fit:cover;object-position:78% 50%;left:auto;width:74%}
+.cover:after{content:'';background:linear-gradient(90deg,#160f0e 0 26%,#160f0ef5 31%,#160f0e88 47%,transparent 66%),linear-gradient(0deg,#160f0e66,transparent 32%)}
+.photoBy{position:absolute;bottom:12px;right:20px;font-size:11px;color:white;text-shadow:0 1px 4px black}
+.coverText{padding:var(--pad);width:60%}
+.pretitle{color:var(--accent);font-weight:700;font-size:clamp(11px,1vw,14px);letter-spacing:.1em;line-height:1.45;text-transform:uppercase}
+body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1vw,34px) 0 25px;line-height:.98;letter-spacing:-.064em}
+[lang=en] body.kashtanka .theatre h1{font-size:clamp(49px,7.25vw,98px)}
+.directors{color:var(--muted);line-height:1.5;font-size:clamp(14px,1.32vw,20px)}
+.directors strong{display:block;color:var(--text);letter-spacing:-.02em}
+.coverLinks{display:flex;flex-wrap:wrap;column-gap:26px;margin-top:clamp(15px,2vw,34px);font-size:15px}
+.coverLinks a,.extras-links a{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--accent);min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffb49d50}
+.coverLinks a:hover,.extras-links a:hover,.roster a:hover{color:white;text-decoration-color:currentColor}
+.coverLinks a span{font:20px Arial,sans-serif;text-decoration:none;display:inline-flex}
+.theatre #afisha{display:grid;grid-template-columns:1fr 1.1fr auto;gap:clamp(18px,3vw,52px);align-items:center;background:var(--accent);color:#271814;padding:clamp(24px,2.6vw,38px) var(--pad);scroll-margin-top:40px}
+.theatre #afisha .pretitle{color:#523125;letter-spacing:.075em}
+#afisha time,.slot{font-variant-numeric:tabular-nums}
+.theatre #afisha h2{margin:6px 0 0;font-size:clamp(35px,3.7vw,52px);font-weight:700;white-space:nowrap;line-height:1.12}
+.dateBlock h2 span{font-size:.55em;font-weight:400;letter-spacing:-.04em}
+.place{border-left:1px solid #49231047;padding-left:clamp(16px,3vw,44px);font-size:clamp(14px,1.15vw,17px);font-weight:500;line-height:1.4}
+.slot{font-weight:700;font-size:clamp(23px,2.25vw,32px);line-height:1.2;letter-spacing:-.04em;margin-bottom:6px;white-space:nowrap}
+.slot span{padding:0 .14em;color:#7e4939;font-size:.86em}
+.alertLink{display:flex;flex-direction:column-reverse;align-items:center;gap:6px}
+.alertLink p{font-size:13px;line-height:1.4;color:#5c3125}
+.theatre #afisha .notify-cta{background:var(--dark-ink);color:var(--text);border:none;border-radius:60px;align-items:center;justify-content:center;text-align:center;margin:0;min-height:51px;padding:13px 25px;font-size:15px;font-weight:bold}
+.theatre #afisha .notify-cta:hover,.theatre #afisha .notify-cta:focus-visible{background:#51332b;color:white;outline-color:#251712}
+.portrait,.members{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,78px)}
+.portrait{align-items:center}
+.portrait img{display:block;width:100%;height:auto;border-radius:18px}
+.portrait figcaption{margin-top:8px;color:var(--muted);font-size:13px}
+.teamLead p{margin-top:22px;max-width:34em;line-height:1.55;color:var(--muted);font-size:clamp(16px,1.3vw,20px)}
+.ensemble .text-link{display:inline-flex;min-height:42px;gap:9px;align-items:center;font-weight:bold}
+.members{margin:clamp(26px,3vw,42px) 0 10px;scroll-margin-top:22px}
+.members h3{font-size:clamp(22px,2.1vw,31px);line-height:1.15;letter-spacing:-.04em}
+.roster{display:grid;grid-template-columns:40% 1fr;align-items:stretch;gap:0;margin:20px 0 0;font-size:clamp(14px,1.2vw,17px);line-height:1.5}
+.roster dt,.roster dd{margin:0;padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.roster dt{color:var(--muted);padding-right:14px}
+.roster a{color:var(--text);text-decoration:underline;text-decoration-color:#ffb49d80;text-underline-offset:4px}
+.extras{background:var(--surface);display:flex;align-items:center;gap:clamp(24px,4vw,66px);border-radius:22px;overflow:hidden;margin:20px 0 clamp(25px,4vw,50px)}
+.extras img{width:34%;max-width:370px;min-height:204px;object-fit:cover;object-position:right center;align-self:stretch;height:auto}
+.extras>div{padding:24px 16px 24px 0}
+.extras .hero-cta{background:var(--accent);color:var(--dark-ink);font-size:17px;display:inline-flex;margin:16px 0 10px;padding:12px 22px;justify-content:center;font-weight:bold}
+.extras .hero-cta:hover{background:var(--text)}
+.extras-links{display:flex;flex-wrap:wrap;gap:0 23px;font-size:14px}
+#scenes .section-head{grid-template-columns:1fr 1fr}
+#team,#history,#scenes{scroll-margin-top:10px}
+.dock .talk svg{background:none;color:inherit}
+@media(max-width:990px){
+ .theatre{--pad:28px}
+ .theatre #afisha{grid-template-columns:auto 1fr auto;gap:20px}
+ .coverText{width:63%}
+ .theatre #afisha .notify-cta{padding:11px 16px;font-size:14px;min-height:46px}
+ .theatre #afisha h2{font-size:32px}
+ .coverLinks{gap:0 16px;font-size:14px}
+}
+@media(max-width:820px){
+ .theatre #afisha{grid-template-columns:1fr 1.1fr;gap:16px 20px}
+ .alertLink{grid-column:1/-1;flex-direction:row-reverse;justify-content:flex-end;gap:14px}
+ .members,#scenes .section-head,.portrait{grid-template-columns:1fr}
+ .teamLead p{margin-top:15px}
+ .portrait{gap:15px}
+ .coverText{width:65%}
+ .coverPhoto{width:82%;object-position:65% center}
+ .cover:after{background:linear-gradient(90deg,#160f0e 0 18%,#160f0ed6 31%,transparent 70%)}
+ .members{gap:22px}
+ .roster{margin-top:15px}
+ .extras .hero-cta{font-size:15px}
+}
+@media(max-width:680px){
+ .theatre{--pad:clamp(17px,5vw,25px);border-radius:20px}
+ .cover{display:block;min-height:0;background:#170f0e}
+ .coverPhoto{position:relative;inset:auto;width:100%;height:clamp(168px,57vw,313px);display:block;object-position:54% center;z-index:0}
+ .cover:after{height:clamp(168px,57vw,313px);background:linear-gradient(0deg,#170f0e 0,transparent 23%);z-index:0}
+ .photoBy{bottom:auto;top:12px;right:14px;font-size:10px}
+ .coverText{position:relative;z-index:1;width:100%;padding:0 var(--pad) 13px;margin-top:-.42em}
+ .pretitle{font-size:clamp(10px,2.7vw,12px);letter-spacing:.065em}
+ body.kashtanka .theatre h1{font-size:clamp(44px,13.2vw,75px);line-height:.98;margin:12px 0 15px}
+ [lang=en] body.kashtanka .theatre h1{font-size:clamp(36px,11.8vw,67px)}
+ .directors{font-size:clamp(13px,3.52vw,16px);line-height:1.45}
+ .coverLinks{margin-top:6px;gap:0 17px;font-size:clamp(12px,3.45vw,15px)}
+ .coverLinks a{gap:5px}
+ .coverLinks a span{font-size:16px}
+ .theatre #afisha{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:18px var(--pad) 20px}
+ .theatre #afisha h2{font-size:clamp(29px,8vw,44px);margin-top:4px}
+ .place{padding:0;border:0;line-height:1.38}
+ .slot{font-size:20px;margin-bottom:5px}
+ .alertLink{gap:12px}
+ .alertLink p{font-size:12px}
+ .theatre #afisha .notify-cta{min-height:44px;padding:11px 17px;font-size:13px}
+ .members h3{font-size:22px}
+ .roster{grid-template-columns:39% 1fr}
+ .roster dt,.roster dd{padding-block:11px;font-size:14px}
+ .extras{display:block;padding:0}
+ .extras img{width:100%;max-width:none;max-height:260px;min-height:0;aspect-ratio:1.85;object-position:70% 43%}
+ .extras>div{padding:20px}
+ .extras-links{gap:0 16px}
+}
+@media(max-width:377px){
+ .coverLinks{column-gap:11px}
+ .theatre #afisha .notify-cta{padding:10px 13px}
+ .alertLink{gap:8px}
+ .alertLink p{font-size:11.5px}
+ .roster{display:block}
+ .roster dt{font-size:13px;padding-bottom:3px}
+ .roster dd{border:none;padding-top:0;font-size:15px}
+}
+.coverLinks a span,.ensemble .text-link span{display:inline-block;width:.68em;height:.68em;border-top:1.55px solid;border-right:1.55px solid;background:linear-gradient(-45deg,transparent 44%,currentColor 45% 55%,transparent 56%);font-size:1em}
+.coverLinks a span{transform:rotate(90deg)}
+.extras .hero-cta{border-radius:60px}
+.mobileDate{display:none}
+@media(max-width:830px){
+ header.masthead:has(.menu-toggle){grid-template-columns:minmax(0,1fr) auto auto}
+ .masthead:has(.menu-toggle) .mobileDate{display:flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px;font-weight:bold;gap:7px}
+ .mobileDate:after{content:'';border-bottom:1.6px solid;border-right:1.6px solid;width:6px;height:6px;transform:translateY(-1px) rotate(45deg)}
+}
+@media(max-width:680px){
+ .appbar .agenda{white-space:nowrap}
+ .appbar .logo{font-size:clamp(13px,3.8vw,17px)}
+ .appbar .agenda{padding-inline:9px}
+ .appbar~main .coverPhoto,.appbar~main .cover:after{height:clamp(166px,min(54vw,24dvh),313px)}
+ .appbar~main .theatre #afisha{gap:9px;padding-block:14px}
+ .appbar~main .coverText{padding-bottom:6px}
+ .appbar~main .theatre h1{margin-block:10px 12px}
+}
+@media(max-width:399px){.appbar .logo img{display:none}.appbar .agenda{padding-inline:7px}}
+@media(max-width:345px){.appbar .agenda{font-size:12px;padding-inline:5px}.appbar .logo{font-size:12px}.appbar{gap:4px}}
+
+</style></head>
 <body class="kashtanka">
   <header class="frame masthead">
     <a class="brand" href="./">Робот Каштанка</a>
-    <nav class="nav" aria-label="Разделы сайта">
-      <a href="#scenes">Сцены</a>
-      <a href="#history">О спектакле</a>
-      <a href="./press/">Пресса</a>
-    <a href="./creators/">Создатели</a><a class="locale" href="./en/" hreflang="en" lang="en">EN</a></nav>
+    <a class="mobileDate" href="#afisha">29 января</a><nav class="nav" aria-label="Разделы сайта"><a href="#afisha">Афиша</a>
+  <a href="#team">Команда</a>
+  <a href="#history">О спектакле</a>
+  <a href="#scenes">С Каштанкой</a>
+  <a href="/press/">Пресса</a><a class="locale" href="./en/" hreflang="en" lang="en">EN</a></nav>
   </header>
   <main class="frame">
-    <figure class="hero">
-      <div class="hero-art"><img class="hero-image" src="./character.webp" width="1260" height="840" alt="Робособака в красном платке рядом с мячом"></div>
-      <div class="hero-content">
-        <p class="kicker">По «Каштанке» А. П. Чехова</p>
-        <h1>Робот <span>Каштанка</span></h1>
-        <p class="hero-desc">Пойдите на прогулку с робособакой, помогите ей отыскать дорогу домой и попробуйте узнать знакомые звуки.</p>
-        <a class="hero-cta" href="./simulator.html">Поговорить с Каштанкой</a>
-      </div>
-    </figure>
-    <section class="content" id="afisha"><div class="section-head"><h2>Афиша</h2></div><div class="itinerary upcoming"><article><p class="date dateline">29 января 2027 года · Москва</p><h3>«В учёном обществе» на «Нейро-ночи»</h3><p>Два показа робособаки Каштанки — в 21:30 и 22:50. Новое пространство Театра Наций (малая сцена). Билеты скоро.</p><a class="section-cta notify-cta" href="https://robot-kashtanka-teatr.devotedsnipe8.chatgpt.site/notify">Узнать первым</a></article></div></section>
-    <section class="content" id="scenes" aria-labelledby="scenes-title">
+<div class="theatre">
+ <div class="cover">
+  <img width="4096" height="2731" fetchpriority="high" class="coverPhoto" src="./stage/performance.jpg" alt="Месье Жорж и Каштанка на сцене">
+  <div class="coverText">
+   <p class="pretitle">Спектакль по «Каштанке» А. П. Чехова</p>
+   <h1>В учёном <span>обществе</span></h1>
+   <p class="directors">Режиссёры <strong>Ирина Криворукова и Иван Заславец</strong></p>
+   <nav class="coverLinks" aria-label="О постановке">
+    <a href="#team">Команда спектакля <span aria-hidden="true"></span></a>
+    <a href="#history">О спектакле <span aria-hidden="true"></span></a>
+   </nav>
+  </div>
+  <small class="photoBy">© AZ</small>
+ </div>
+ <section id="afisha" aria-label="Афиша">
+  <div class="dateBlock">
+   <p class="pretitle">Москва · «Нейро-ночь»</p>
+   <h2><time datetime="2027-01-29">29 января <span>2027</span></time></h2>
+  </div>
+  <div class="place">
+   <p class="slot"><time datetime="2027-01-29T21:30:00+03:00">21:30</time><span aria-hidden="true"> / </span><time datetime="2027-01-29T22:50:00+03:00">22:50</time></p>
+   <p>Новое пространство Театра Наций<br>Малая сцена</p>
+  </div>
+  <div class="alertLink"><p>Билеты скоро</p><a class="section-cta notify-cta" href="https://robot-kashtanka-teatr.devotedsnipe8.chatgpt.site/notify" aria-label="Узнать о начале продажи билетов">Узнать о билетах</a></div>
+ </section></div>
+<section class="content ensemble" id="team" aria-labelledby="team-title">
+ <div class="portrait">
+ <div class="teamLead">
+  <h2 id="team-title">Команда спектакля</h2>
+  <p>Когда Каштанка поворачивает голову, весь зал видит сцену её глазами. Иван Заславец ведёт робособаку, Камила Юсупова отвечает за видео и компьютерное зрение, а Евгений Рыжик играет месье Жоржа.</p>
+  <a class="text-link" href="/creators/">Истории создателей <span aria-hidden="true"></span></a>
+ </div>
+ <figure><img src="./stage/company.jpg" width="900" height="600" loading="lazy" alt="Участники команды собрались вокруг Каштанки в ММОМА"><figcaption>Команда с Каштанкой в ММОМА · © AZ</figcaption></figure></div>
+ <div class="members" id="cast"><div><h3>На сцене</h3><dl class="roster">
+              <dt>Каштанка</dt><dd>Робособака Unitree A1. Оператор <a href="/creators/ivan/">Иван Заславец</a></dd>
+              <dt>Кот Фёдор Тимофеевич</dt><dd>Робот «Глазастик». Робототехник Элина Родионова</dd>
+              <dt>Гусь Иван Иванович</dt><dd>Манипулятор Doosan A0509s. Оператор <a href="/creators/olga/">Ольга Виноградова</a></dd>
+              <dt>Свинья Хавронья Ивановна</dt><dd>Самодельный робот. Оператор Виктория Самохина</dd>
+              <dt>Месье Жорж</dt><dd>Евгений Рыжик</dd>
+              <dt>Ангел сцены</dt><dd><a href="/creators/konstantin/">Константин Мошников</a></dd>
+            </dl></div><div><h3>Постановочная команда</h3><dl class="roster">
+              <dt>Режиссура</dt><dd><a href="/creators/ira/">Ирина Криворукова</a> и <a href="/creators/ivan/">Иван Заславец</a></dd>
+              <dt>Компьютерное зрение и видео</dt><dd><a href="/creators/kamila/">Камила Юсупова</a></dd>
+              <dt>Свет</dt><dd>Оля Ефремова</dd>
+              <dt>Костюмы</dt><dd>Амалия Алмаева, по программе «Территории.Kids»</dd>
+              <dt>Помощник режиссёра</dt><dd><a href="/creators/konstantin/">Константин Мошников</a></dd>
+              <dt>Звук на «Нейро-ночи»</dt><dd><a href="/creators/daniil/">Даниил Колотов</a></dd>
+              <dt>Социальные сети</dt><dd><a href="/creators/konstantin/">Константин Мошников</a></dd>
+              <dt>Продюсер в Москве</dt><dd><a href="/creators/anastasia/">Анастасия Демакина</a>, «Территория.Kids»</dd>
+              <dt>Продюсер в Петербурге</dt><dd>Алина Петруханова, Новая сцена</dd>
+            </dl></div></div>
+ <a class="text-link" href="/creators/#together">Совместные проекты <span aria-hidden="true"></span></a>
+ </section>
+<section class="content" id="history" aria-labelledby="history-title">
       <div class="section-head">
-        <h2 id="scenes-title">Куда пойдём?</h2>
-        <p>Выберите маршрут или игру. По дороге Каштанка попросит вас решить, что делать дальше.</p>
+        <h2 id="history-title">О спектакле</h2>
+        <p>Чеховскую Каштанку играет четырёхногий робот с камерой. 29 января, в день рождения писателя, спектакль дважды покажут в Москве.</p></div>
+      <div class="stage-layout">
+        <figure class="gallery " id="photos">
+ <a href="./stage/performance.jpg" aria-label="Увеличить фотографию" class="full-photo"><img src="./stage/performance.jpg" alt="Жорж сидит напротив Каштанки. За ними видны проекции с зелёными рамками" loading="lazy"></a>
+ <figcaption aria-live="polite">Каштанка и месье Жорж на сцене. © AZ</figcaption>
+ <div class="thumbnails" role="group" aria-label="Фотографии спектакля"><a href="./stage/performance.jpg" aria-current="true" data-caption="Каштанка и месье Жорж на сцене. © AZ"><img loading="lazy" src="./stage/performance.jpg" alt="Жорж сидит напротив Каштанки. За ними видны проекции с зелёными рамками"></a><a href="./stage/kashtanka-unitree.png" data-caption="Каштанка на выставке «Формы диалога». Фото пресс-службы Политеха для Metro."><img loading="lazy" src="./stage/kashtanka-unitree.png" alt="Чёрная робособака Unitree A1 на белом постаменте"></a><a href="./stage/georges.png" data-caption="Евгений Рыжик в роли месье Жоржа. Кадр из публикации журнала «Театръ». © AZ"><img loading="lazy" src="./stage/georges.png" alt="Месье Жорж протягивает ладони Каштанке"></a><a href="./stage/company.jpg" data-caption="Команда спектакля с Каштанкой в ММОМА. © AZ"><img loading="lazy" src="./stage/company.jpg" alt="Участники проекта вокруг Каштанки в выставочном зале"></a></div></figure>
+        <div class="stage-copy">
+          <h3>С высоты четырёх лап</h3>
+          <p>В зале московского музея почти темно. За колонной прячутся двое. Сначала слышен стук лап. Из-за колонны выбегает Каштанка, а следом появляется её будущий хозяин, месье Жорж.</p>
+          <p>Каштанка поворачивается к человеку, и его лицо вырастает на стене. Камера на голове робособаки передаёт в зал всё, что попадает в её поле зрения. Зрители вместе с ней знакомятся с обитателями дома Жоржа.</p>
+          
+          
+          
+          
+        <a class="text-link" href="#playbill">Архив показов</a></div>
       </div>
-      <section id="chekhov" aria-label="Чехов на сцене">
+    </section>
+<section class="content" id="scenes" aria-labelledby="scenes-title">
+      <div class="section-head">
+        <h2 id="scenes-title">За кулисами с Каштанкой</h2>
+        <p>Диалог, игры и библиотека Чехова дополняют спектакль. До показа познакомьтесь с Каштанкой, а после спросите её о том, что увидели на сцене.</p>
+      </div>
+      <div class="extras">
+  <img src="./character.webp" width="1260" height="840" alt="" loading="lazy">
+  <div><p class="pretitle">Дополнение к спектаклю</p>
+  <a href="./simulator.html" class="hero-cta">Поговорить с Каштанкой</a>
+  <div class="extras-links"><a href="./simulator.html?scene=backstage">Как создавали спектакль</a>
+  <a href="./simulator.html#chekhov">Библиотека Чехова</a></div></div></div><section id="chekhov" aria-label="Чехов на сцене">
         <div><blockquote>«Иван Иваныч, пожалуйте!»</blockquote><p class="signature">А. П. Чехов · «Каштанка» · Глава IV</p></div>
         <div><p class="remark">Гусь не выходит. Как Жоржу позвать его ещё раз? На всю арену или так тихо, чтобы услышала только Каштанка?</p><div class="reader-links"><a href="./simulator.html?scene=chekhov">Сыграть Чехова</a><a href="./simulator.html?scene=text">Читать Чехова</a><a href="./simulator.html?scene=goose">Позвать Гуся</a></div></div>
       </section>
@@ -84,51 +283,7 @@
         </a>
       </div>
     </section>
-    <section class="content" id="history" aria-labelledby="history-title">
-      <div class="section-head">
-        <h2 id="history-title">В учёном обществе</h2>
-        <p>Спектакль Иры Криворуковой и Вани Заславца по рассказу А. П. Чехова «Каштанка». <a class="text-link" href="#playbill">Афиша и показы</a></p>
-      </div>
-      <div class="stage-layout">
-        <figure class="gallery " id="photos">
- <a href="./stage/performance.jpg" aria-label="Увеличить фотографию" class="full-photo"><img src="./stage/performance.jpg" alt="Жорж сидит напротив Каштанки. За ними видны проекции с зелёными рамками" loading="lazy"></a>
- <figcaption aria-live="polite">Каштанка и месье Жорж на сцене. © AZ</figcaption>
- <div class="thumbnails" role="group" aria-label="Фотографии спектакля"><a href="./stage/performance.jpg" aria-current="true" data-caption="Каштанка и месье Жорж на сцене. © AZ"><img loading="lazy" src="./stage/performance.jpg" alt="Жорж сидит напротив Каштанки. За ними видны проекции с зелёными рамками"></a><a href="./stage/kashtanka-unitree.png"  data-caption="Каштанка на выставке «Формы диалога». Фото пресс-службы Политеха для Metro."><img loading="lazy" src="./stage/kashtanka-unitree.png" alt="Чёрная робособака Unitree A1 на белом постаменте"></a><a href="./stage/georges.png"  data-caption="Евгений Рыжик в роли месье Жоржа. Кадр из публикации журнала «Театръ». © AZ"><img loading="lazy" src="./stage/georges.png" alt="Месье Жорж протягивает ладони Каштанке"></a><a href="./stage/company.jpg"  data-caption="Команда спектакля с Каштанкой в ММОМА. © AZ"><img loading="lazy" src="./stage/company.jpg" alt="Участники проекта вокруг Каштанки в выставочном зале"></a></div></figure>
-        <div class="stage-copy">
-          <h3>С высоты четырёх лап</h3>
-          <p>В зале московского музея почти темно. За колонной прячутся двое. Сначала слышен стук лап. Из-за колонны выбегает Каштанка, а следом появляется её будущий хозяин, месье Жорж.</p>
-          <p>Каштанка поворачивается к человеку, и его лицо вырастает на стене. Камера на голове робособаки передаёт в зал всё, что попадает в её поле зрения. Зрители вместе с ней знакомятся с обитателями дома Жоржа.</p>
-          
-          <details class="cast" id="cast">
-            <summary>Кто играет в спектакле</summary>
-            <dl class="credits">
-              <dt>Каштанка</dt><dd>Робособака Unitree A1. Оператор Ваня Заславец</dd>
-              <dt>Кот Фёдор Тимофеевич</dt><dd>Робот «Глазастик». Робототехник Элина Родионова</dd>
-              <dt>Гусь Иван Иванович</dt><dd>Манипулятор Doosan A0509s. Оператор <a href="/creators/olga/">Ольга Виноградова</a></dd>
-              <dt>Свинья Хавронья Ивановна</dt><dd>Самодельный робот. Оператор Виктория Самохина</dd>
-              <dt>Месье Жорж</dt><dd>Евгений Рыжик</dd>
-              <dt>Ангел сцены</dt><dd><a href="/creators/konstantin/">Константин Мошников</a></dd>
-            </dl>
-          </details>
-          <details class="cast">
-            <summary>Постановочная команда</summary>
-            <dl class="credits">
-              <dt>Режиссура</dt><dd>Ира Криворукова и Ваня Заславец</dd>
-              <dt>Компьютерное зрение и видео</dt><dd><a href="/creators/kamila/">Камила Юсупова</a></dd>
-              <dt>Свет</dt><dd>Оля Ефремова</dd>
-              <dt>Костюмы</dt><dd>Амалия Алмаева, по программе «Территории.Kids»</dd>
-              <dt>Помощник режиссёра</dt><dd><a href="/creators/konstantin/">Константин Мошников</a></dd>
-              <dt>Звук на «Нейро-ночи»</dt><dd><a href="/creators/daniil/">Даниил Колотов</a></dd>
-              <dt>Социальные сети</dt><dd><a href="/creators/konstantin/">Константин Мошников</a></dd>
-              <dt>Продюсер в Москве</dt><dd><a href="/creators/anastasia/">Анастасия Демакина</a>, «Территория.Kids»</dd>
-              <dt>Продюсер в Петербурге</dt><dd>Алина Петруханова, Новая сцена</dd>
-            </dl>
-          </details>
-          <a class="section-cta" href="./simulator.html?scene=backstage">Спросить Каштанку о спектакле</a>
-        </div>
-      </div>
-    </section>
-    <section class="content playbill" id="playbill" aria-labelledby="playbill-title">
+<section class="content playbill" id="playbill" aria-labelledby="playbill-title">
       <div class="route">
         <h2 id="playbill-title">Архив показов</h2>
         <article><p class="date dateline">2 и 3 июня 2023 года · Санкт-Петербург</p><h3>STAGE, галерея AIR ИТМО</h3><p>Петербургские зрители увидели «В учёном обществе» в галерее Университета ИТМО. В магистерской работе Иван Заславец описал репетиции с роботами и отклики первых зрителей.</p></article><article><p class="date dateline">16 и 17 сентября 2023 года · Москва · 16+</p><h3>«Формы диалога»</h3><p>Московскую премьеру сыграли в Образовательном центре ММОМА. В проекте Политехнического музея и ММОМА Каштанка была и героиней спектакля, и экспонатом выставки.</p></article><article><p class="date dateline">2 и 3 ноября 2023 года · Москва · 12+</p><h3>«Территория.Kids» и «Чехонте_фест»</h3><p>Три показа в Ермолаевском переулке, 17. В программе фестиваля — 2 ноября в 20:00 и 3 ноября в 18:00 и 20:00.</p></article><article><p class="date dateline">18 и 19 мая 2024 года · Санкт-Петербург · 6+</p><h3>Новая сцена Александринского театра</h3><p>На фестивале «М.150.11» Каштанка играла в Медиацентре Новой сцены имени Вс. Мейерхольда. В оба вечера спектакль начинался в 18:30 и 20:00.</p></article><article><p class="date dateline">Март 2026 года · Москва</p><h3>«Ночь театров» в «Новом Манеже»</h3><p>Каштанка вышла в Театральный зал на открытии городской акции «Ночь театров». Вечер объединил «В учёном обществе», фрагменты «Без Есенина» и концертную версию «Вальса Бостон».</p></article>
@@ -140,10 +295,8 @@
         </a>
       </figure>
     </section>
-
-
-    <section class="content history people-links"><h2>Создатели</h2><div><a href="./creators/ira/">Ирина Криворукова</a><a href="./creators/ivan/">Иван Заславец</a><a href="/creators/kamila/">Камила Юсупова</a><a href="/creators/konstantin/">Константин Мошников</a><a href="/creators/daniil/">Даниил Колотов</a><a href="/creators/anastasia/">Анастасия Демакина</a><a href="/creators/olga/">Ольга Виноградова</a><a class="more-link" href="./creators/#together">Совместные проекты</a></div></section><section class="content history" id="more"><div><h2>Публикации</h2><p class="about-edition">Рецензии, интервью, телесюжеты и исследования о спектакле «В учёном обществе» по рассказу «Каштанка».</p><a class="section-cta" href="./press/">Читать публикации</a></div><ul class="sources"><li><a class="" href="./stage/afisha.pdf" rel="noopener noreferrer" target="_blank"><span class="source-title">Афиша Новой сцены</span><span class="source-type">PDF · 6,9 МБ</span></a></li><li><a class="" href="https://ru.wikisource.org/wiki/Каштанка_(Чехов)" rel="noopener noreferrer" target="_blank"><span class="source-title">«Каштанка»</span><span class="source-type">Текст Чехова</span></a></li><li><a class="" href="https://www.instagram.com/kashtanka_artist/" rel="noopener noreferrer" target="_blank"><span class="source-title">@kashtanka_artist</span><span class="source-type">Instagram</span></a></li></ul></section>
-    <dialog id="photo-viewer" aria-labelledby="photo-description"><form method="dialog"><button autofocus>Закрыть</button></form><img alt=""><p id="photo-description"></p></dialog><script src="./gallery.js" defer></script>
+<section class="content history" id="more"><div><h2>Публикации</h2><p class="about-edition">Рецензии, интервью, телесюжеты и исследования о спектакле «В учёном обществе» по рассказу «Каштанка».</p><a class="section-cta" href="./press/">Читать публикации</a></div><ul class="sources"><li><a class="" href="./stage/afisha.pdf" rel="noopener noreferrer" target="_blank"><span class="source-title">Афиша Новой сцены</span><span class="source-type">PDF · 6,9 МБ</span></a></li><li><a class="" href="https://ru.wikisource.org/wiki/%D0%9A%D0%B0%D1%88%D1%82%D0%B0%D0%BD%D0%BA%D0%B0_(%D0%A7%D0%B5%D1%85%D0%BE%D0%B2)" rel="noopener noreferrer" target="_blank"><span class="source-title">«Каштанка»</span><span class="source-type">Текст Чехова</span></a></li><li><a class="" href="https://www.instagram.com/kashtanka_artist/" rel="noopener noreferrer" target="_blank"><span class="source-title">@kashtanka_artist</span><span class="source-type">Instagram</span></a></li></ul></section>
+<dialog id="photo-viewer" aria-labelledby="photo-description"><form method="dialog"><button autofocus>Закрыть</button></form><img alt=""><p id="photo-description"></p></dialog><script src="./gallery.js" defer></script>
   </main>
   <footer class="frame foot">
     <a href="./press/">Публикации</a><a href="./simulator.html?view=archive">Архив спектаклей</a>
