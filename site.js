@@ -191,7 +191,7 @@
       img.alt=r.alt;img.loading='lazy';img.src=thumb.href;thumb.append(img);
       return thumb;
     }));
-    bar.firstElementChild.click();
+    bar.firstElementChild.addEventListener('click',e=>e.preventDefault(),{once:true});bar.firstElementChild.click();
   }
   function updateEvents(rows){
     function show(r) {
@@ -232,10 +232,50 @@
     historyList.replaceChildren(historyList.querySelector('h2'), ...archive.map(show));
     if (night) addNightToArchive();
   }
+
+// Project-owned public data only. Keep static pages as a fallback when offline.
+function applyEditionText(data){
+ const base=data.defaults;
+ if(!base||!Array.isArray(data.texts))return;
+ const q=s=>document.querySelector(s);
+ const put=(el,value)=>{if(el&&typeof value==='string')el.textContent=value};
+ if(data.description!==base.description){
+  put(q('#more .about-edition')||q('.press-head p')||q('.press-intro p'),data.description);
+  const meta=q('meta[name=description]');if(meta)meta.content=data.description;
+ }
+ if(!q('#playbill'))return;
+ if(data.title!==base.title){put(q('h1'),data.title);document.title=data.title}
+ const norm=t=>t.replace(/\s+/g,' ').trim();
+ const walk=document.createTreeWalker(q('main')||document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ for(let n=walk.nextNode();n;n=walk.nextNode())if(norm(n.data)&&!n.parentElement.closest('script,style,svg,template,dialog,form'))nodes.push(n);
+ const used=new Set();
+ data.texts.forEach((value,i)=>{
+  const original=base.texts[i];
+  if(typeof value!=='string'||!original)return;
+  const node=nodes.find(n=>!used.has(n)&&norm(n.data)===norm(original));
+  if(node)used.add(node);
+  if(value===original)return;
+  if(node){node.data=node.data.replace(node.data.trim(),value);return}
+  if(i===1&&q('h1+p:not(.directors)')){put(q('h1+p:not(.directors)'),value);return}
+  const block=i<2?q('h1')?.parentElement:i<10?q('#scenes'):i===data.texts.length-1?q('#playbill'):i>=25&&q('#performance')||q('#history');
+  if(block){const p=document.createElement('p');put(p,value);block.append(p)}
+ });
+ const links=q('#more .sources');
+ if(links&&Array.isArray(data.links)){
+  const items=data.links.filter(r=>/^https:\/\//i.test(r.url)).map(r=>{
+   const li=document.createElement('li'),a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';
+   for(const [key,cls] of [['title','source-title'],['outlet','source-type']]){const span=document.createElement('span');span.className=cls;put(span,r[key]);a.append(span)}
+   li.append(a);return li;
+  });
+  links.replaceChildren(...items)
+ }
+}
   fetch(editor+locale+'api/published',{credentials:'omit',referrerPolicy:'no-referrer'})
     .then(r=>r.status===200?r.json():null)
     .then(data=>{
       if(!data)return;
+      applyEditionText(data);
       if(list&&Array.isArray(data.press))updatePress(data.press);
       if(historyList&&Array.isArray(data.events))updateEvents(data.events);
       if(historyList&&Array.isArray(data.photos))updateGallery(data.photos);
