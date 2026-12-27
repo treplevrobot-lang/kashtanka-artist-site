@@ -18,6 +18,10 @@ def update(file, data):
     if not check:
         file.write_text(data, encoding="utf-8")
 
+# The offline chat cannot load external JS. Mirror the same Moscow clock everywhere.
+clock = (ROOT / "neuro-night.js").read_text(encoding="utf-8")
+update(ROOT / "app" / "neuro-night.js", clock)
+
 for root in [ROOT, ROOT / "app"]:
     app = root != ROOT
     update(root / "people.js", browser_script(team))
@@ -70,6 +74,10 @@ for root in [ROOT, ROOT / "app"]:
         chat = root / ("simulator-en.html" if i else "simulator.html")
         data = chat.read_text(encoding="utf-8")
         if app:
+            data, count = re.subn(r'<script data-app id="night-clock">.*?</script>',
+                                  lambda _: '<script data-app id="night-clock">\n' +
+                                  clock.replace("</", r"<\/") + '</script>', data, flags=re.S)
+            assert count == 1, chat
             # The offline chat only permits inline scripts. Keep its CSP unchanged.
             data, count = re.subn(r'<script data-app id="people-links">.*?</script>',
                                   lambda _: '<script data-app id="people-links">\n' +

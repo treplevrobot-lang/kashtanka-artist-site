@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://kashtanka-dialogue.kostyamoshnikov.workers.dev; script-src 'unsafe-inline' 'self' https://telegram.org/js/; style-src 'unsafe-inline' 'self'; frame-src 'self'; img-src data:; font-src data:; media-src data:; base-uri 'none'; form-action 'none';">
 <title>Поговорить с Каштанкой · «В учёном обществе»</title>
 <meta property="og:title" content="Поговорить с Каштанкой · «В учёном обществе»">
-<meta property="og:description" content="Поговорите с Каштанкой из спектакля «В учёном обществе», поиграйте и почитайте Чехова вместе. Познакомьтесь с командой и приходите на показы 29 января в Москве.">
+<meta property="og:description" content="Поговорите с Каштанкой из спектакля «В учёном обществе», поиграйте и почитайте Чехова вместе. Познакомьтесь с командой и загляните за кулисы спектакля.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kashtanka-artist.ru/simulator.html">
 <meta property="og:site_name" content="Робот Каштанка">
@@ -25,7 +25,7 @@
       "@type": "WebPage",
       "url": "https://kashtanka-artist.ru/simulator.html",
       "name": "Поговорить с Каштанкой · «В учёном обществе»",
-      "description": "Поговорите с Каштанкой из спектакля «В учёном обществе», поиграйте и почитайте Чехова вместе. Познакомьтесь с командой и приходите на показы 29 января в Москве.",
+      "description": "Поговорите с Каштанкой из спектакля «В учёном обществе», поиграйте и почитайте Чехова вместе. Познакомьтесь с командой и загляните за кулисы спектакля.",
       "inLanguage": "ru",
       "isPartOf": {
         "@id": "https://kashtanka-artist.ru/#website"
@@ -610,7 +610,7 @@ header .top{padding-left:calc(var(--pad) + 52px)}
 <link rel="alternate" hreflang="ru" href="https://kashtanka-artist.ru/simulator.html">
 <link rel="alternate" hreflang="en" href="https://kashtanka-artist.ru/simulator-en.html">
 <link rel="alternate" hreflang="x-default" href="https://kashtanka-artist.ru/simulator.html">
-<meta name="description" content="Поговорите с Каштанкой из спектакля «В учёном обществе», поиграйте и почитайте Чехова вместе. Познакомьтесь с командой и приходите на показы 29 января в Москве.">
+<meta name="description" content="Поговорите с Каштанкой из спектакля «В учёном обществе», поиграйте и почитайте Чехова вместе. Познакомьтесь с командой и загляните за кулисы спектакля.">
 <style>
 .showRibbon{display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;margin:0 var(--pad);padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
 .showRibbon a{color:var(--accent);display:flex;align-items:center;text-decoration:none;gap:6px;min-height:31px;font-weight:700}
@@ -650,7 +650,7 @@ header .top{padding-left:calc(var(--pad) + 52px)}
 <link rel="stylesheet" href="/kashtanka-metrika.css">
 <script defer src="/kashtanka-metrika.js"></script>
 <style>a.k-person{display:inline;color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.18em}.dossier-card a.k-person{display:inline;padding:0;background:none;font:inherit;color:inherit;min-height:0}</style>
-<script src="/people.js"></script></head>
+<script src="/neuro-night.js"></script><script src="/people.js"></script></head>
 <body class="dog"><main id="app" class="welcome">
 <header>
 <div class="photo" aria-hidden="true"></div><a class="return" href="./" aria-label="На главную"><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><span>На главную</span></a>
@@ -2784,6 +2784,22 @@ function stageWords(box,m){
  if(m.take)box.append(btn(t('Послушать вариант','Listen to this take'),'on',()=>speakTake(m.take),'listen-take'));
 }
 const ui=(ru,en)=>performanceEN?en:ru;
+const showPath=document.querySelector('.showRibbon a[href$="#afisha"]').getAttribute('href');
+const archivePath=showPath.replace('#afisha','#neuro-night-2027');
+const archiveText=ui('Архив показов','Past shows');
+function archiveMenu(){
+ const button=document.querySelector('#sheet .nightSlot');
+ if(!button)return;
+ button.setAttribute('aria-label',archiveText);
+ button.replaceChildren(button.querySelector('svg'),document.createTextNode(archiveText),node('span','','2027'));
+}
+neuroNight.onEnd(()=>{
+ for(const link of document.querySelectorAll('.showRibbon a[href$="#afisha"],.chatLink[href$="#afisha"]')){
+  link.href=archivePath;
+  link.textContent=archiveText;
+ }
+ archiveMenu();
+});
 function shortcut(label,icon,action,cls=''){
  const b=btn(label,icon,action,cls);
  b.append(node('span','stepTitle',label));b.childNodes[1].remove();
@@ -2915,7 +2931,7 @@ const dialogue=(()=>{
  const links={"olga": ["Ольга Виноградова", "/creators/olga/"], "team": ["Познакомиться с командой", "./#team"], "show": ["Открыть афишу", "./#afisha"]};
  function attach(box,m){
   if(!m.me&&Object.prototype.hasOwnProperty.call(links,m.topic)){
-   const [label,url]=links[m.topic], link=node('a','chatLink',label);
+   const [label,url]=m.topic==='show'&&neuroNight.ended()?[archiveText,archivePath]:links[m.topic], link=node('a','chatLink',label);
    link.href=url;link.onclick=e=>e.stopPropagation();box.append(link)
   }
  }
@@ -2951,9 +2967,10 @@ const dialogue=(()=>{
   const more=previous?.topic==='show'&&/^(а |и |and )?(где|куда|когда|адрес|время|во сколько|сколько стоит|как попасть|на какой сцене|где именно|where|when|what time|how much|where exactly)( же| именно| это| они)?$/.test(x);
   const date=/афиш|нейро ?ноч|когда (.* )?(выступ|показ|спектакл|игра|тебя|вас)|где (.* )?(показ|спектакл|выступ|увидеть|посмотреть|играете)|когда и где|где и когда|во сколько|ближайш.*(показ|спектакл)|расписание показов|дата показа|29 января|next (performance|show)|where (.* )?(see you|show|perform)|when (.* )?(show|perform|see you)|neuro night|showtime|playbill/.test(x);
   if(ticket||more||date){
-   const times=Date.now()<Date.parse('2027-01-29T23:00:00+03:00')?tr('29 января 2027 года, в день рождения Чехова, мы дважды сыграем «В учёном обществе» в Москве на «Нейро-ночи». Начинаем в 21:30 и 22:50 в Новом Пространстве Театра Наций на Страстном бульваре, 12, стр. 2.','We’re performing In a Learned Society twice at Neuro Night in Moscow on 29 January 2027, Chekhov’s birthday. Join us at 21:30 or 22:50 at the New Space of the Theatre of Nations, 12 Strastnoy Boulevard, Building 2.'):'';
+   if(neuroNight.ended())return ['show',tr('Оба показа 29 января 2027 года уже прошли. Мы дважды сыграли «В учёном обществе» в Новом Пространстве Театра Наций в Москве. В архиве остались оба показа.','Both performances on 29 January 2027 have ended. We played In a Learned Society twice at the New Space of the Theatre of Nations in Moscow. You can find both shows in the archive.')];
+   const times=tr('29 января 2027 года, в день рождения Чехова, мы дважды сыграем «В учёном обществе» в Москве на «Нейро-ночи». Начинаем в 21:30 и 22:50 в Новом Пространстве Театра Наций на Страстном бульваре, 12, стр. 2.','We’re performing In a Learned Society twice at Neuro Night in Moscow on 29 January 2027, Chekhov’s birthday. Join us at 21:30 or 22:50 at the New Space of the Theatre of Nations, 12 Strastnoy Boulevard, Building 2.');
    const note=tr('Загляни в афишу за свежими датами и условиями входа.','Check the showtimes and ticket information on our website.');
-   return ['show',times&&ticket?times+' '+note:times||note]
+   return ['show',ticket?times+' '+note:times]
   }
  }
  function voiced(fields){
@@ -3141,7 +3158,8 @@ function menu(){
  panel(ui('Меню','Menu'));
  const group=(r,e)=>sheet.append(node('h3','sectionHeading',ui(r,e)));
  group('Спектакль «В учёном обществе»','In a Learned Society');
- row(ui('29 января · Москва','29 January · Moscow'),'stage',()=>location.assign('./#afisha'),'21:30 / 22:50');
+ row(ui('29 января · Москва','29 January · Moscow'),'stage',()=>location.assign(neuroNight.ended()?archivePath:showPath),'21:30 / 22:50','nightSlot');
+ if(neuroNight.ended())archiveMenu();
  row(ui('Команда спектакля','Cast and crew'),'person',()=>location.assign('./#team'));
  group('Диалог','Conversation');dialogue.menu();
  row('Избранное','bookmark',favs,String(store.favs.length));row('Память','person',memory,store.state.name);

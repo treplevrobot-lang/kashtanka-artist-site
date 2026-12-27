@@ -220,7 +220,7 @@
     e.preventDefault();
     const next = a.href;
     let opened = false;
-    const follow = () => { if (!opened) { opened = true; location.assign(next); } };
+    const follow = () => { if (!opened && a.isConnected && !window.neuroNight?.ended()) { opened = true; location.assign(next); } };
     setTimeout(follow, 300);
     goal('ticket_notify', follow);
   });

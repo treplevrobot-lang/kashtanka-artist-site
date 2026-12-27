@@ -10,7 +10,7 @@
   
   <title>«В учёном обществе» — спектакль по «Каштанке» Чехова</title>
 <meta property="og:title" content="«В учёном обществе» — спектакль по «Каштанке» Чехова">
-<meta property="og:description" content="Спектакль Ирины Криворуковой и Ивана Заславца. 29 января 2027 года в Москве, на «Нейро-ночи» в Новом пространстве Театра Наций. Афиша и команда спектакля.">
+<meta property="og:description" content="Спектакль Ирины Криворуковой и Ивана Заславца. Роботы, команда и история постановки по рассказу Антона Чехова.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kashtanka-artist.ru/">
 <meta property="og:site_name" content="Робот Каштанка">
@@ -30,7 +30,7 @@
       "@type": "WebPage",
       "url": "https://kashtanka-artist.ru/",
       "name": "«В учёном обществе» — спектакль по «Каштанке» Чехова",
-      "description": "Спектакль Ирины Криворуковой и Ивана Заславца. 29 января 2027 года в Москве, на «Нейро-ночи» в Новом пространстве Театра Наций. Афиша и команда спектакля.",
+      "description": "Спектакль Ирины Криворуковой и Ивана Заславца. Роботы, команда и история постановки по рассказу Антона Чехова.",
       "inLanguage": "ru",
       "isPartOf": {
         "@id": "https://kashtanka-artist.ru/#website"
@@ -90,7 +90,7 @@
 <link rel="alternate" hreflang="ru" href="https://kashtanka-artist.ru/">
 <link rel="alternate" hreflang="en" href="https://kashtanka-artist.ru/en/">
 <link rel="alternate" hreflang="x-default" href="https://kashtanka-artist.ru/">
-<meta name="description" content="Спектакль Ирины Криворуковой и Ивана Заславца. 29 января 2027 года в Москве, на «Нейро-ночи» в Новом пространстве Театра Наций. Афиша и команда спектакля.">
+<meta name="description" content="Спектакль Ирины Криворуковой и Ивана Заславца. Роботы, команда и история постановки по рассказу Антона Чехова.">
 <style>
 #chekhov{scroll-margin-top:88px;margin:0 0 clamp(20px,3.4vw,40px);border-top:1px solid var(--line);padding:clamp(20px,3vw,34px) 0 0;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:18px 38px;align-items:center}
 #chekhov blockquote{margin:0 0 10px;color:var(--text);font:normal clamp(24px,2.55vw,35px)/1.19 Georgia,"Times New Roman",serif;letter-spacing:-.023em;text-wrap:balance}
@@ -124,6 +124,16 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
 .theatre #afisha .pretitle{color:#523125;letter-spacing:.075em}
 #afisha time,.slot{font-variant-numeric:tabular-nums}
 .theatre #afisha h2{margin:6px 0 0;font-size:clamp(35px,3.7vw,52px);font-weight:700;white-space:nowrap;line-height:1.12}
+.theatre #afisha[hidden]{display:none}
+.theatre #afisha.night-past{background:var(--k-raised);color:var(--k-text);border-top:1px solid var(--k-rule)}
+.theatre #afisha.night-past .pretitle,.night-past .slot,.night-past .alertLink a{color:var(--k-peach)}
+.night-past .place{border-color:var(--k-rule)}
+.night-past .slot{font-size:clamp(1.1rem,1.85vw,1.45rem);white-space:normal}
+.night-past .venue-link,.night-past .alertLink a,#neuro-night-2027 a{text-decoration:underline;text-decoration-color:var(--k-rule);text-underline-offset:.22em}
+.night-past .alertLink a,#neuro-night-2027 .night-times a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+#neuro-night-2027{scroll-margin-top:24px}
+#neuro-night-2027 .night-times{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px;color:var(--k-peach);font-size:1.17rem}
+.night-past a:hover,#neuro-night-2027 a:hover{text-decoration-color:currentColor}
 .dateBlock h2 span{font-size:.55em;font-weight:400;letter-spacing:-.04em}
 .place{border-left:1px solid #49231047;padding-left:clamp(16px,3vw,44px);font-size:clamp(14px,1.15vw,17px);font-weight:500;line-height:1.4}
 .slot{font-weight:700;font-size:clamp(23px,2.25vw,32px);line-height:1.2;letter-spacing:-.04em;margin-bottom:6px;white-space:nowrap}
@@ -280,7 +290,7 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
 </style>
 <link rel="stylesheet" href="/kashtanka-metrika.css">
 <script defer src="/kashtanka-metrika.js"></script>
-<link rel="stylesheet" href="/design.css"><script defer src="/site.js"></script>
+<link rel="stylesheet" href="/design.css"><script defer src="/neuro-night.js"></script><script defer src="/site.js?v=20270129"></script>
 <script defer src="/people.js"></script>
 </head>
 <body id="top" class="kashtanka">
@@ -308,17 +318,17 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
   <a href="./simulator.html" class="hero-cta quickTalk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M21 11.5c0 4.7-4 8.5-9 8.5a10 10 0 0 1-4.3-.95L3 20.5l1.45-4.4A8.05 8.05 0 0 1 3 11.5C3 6.81 7 3 12 3s9 3.81 9 8.5Z"/><path stroke-width="2.6" d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg><span class="callLabel">Поговорить с Каштанкой</span></a>
   <small class="photoBy">© AZ</small>
  </div>
- <section id="afisha" aria-label="Афиша">
+ <section id="afisha" data-night-banner aria-label="Афиша">
   <div class="dateBlock">
    <p class="pretitle">Москва · «Нейро-ночь»</p>
    <h2><time datetime="2027-01-29">29 января <span>2027</span></time></h2>
   </div>
   <div class="place">
-   <p class="slot"><a href="/afisha/2027-01-29-2130/" aria-label="О показе в 21:30"><time datetime="2027-01-29T21:30:00+03:00">21:30</time></a><span aria-hidden="true"> / </span><a href="/afisha/2027-01-29-2250/" aria-label="О показе в 22:50"><time datetime="2027-01-29T22:50:00+03:00">22:50</time></a></p>
+   <p class="slot" aria-live="polite" data-night-past="Показы прошли"><a href="/afisha/2027-01-29-2130/" aria-label="О показе в 21:30"><time datetime="2027-01-29T21:30:00+03:00">21:30</time></a><span aria-hidden="true"> / </span><a href="/afisha/2027-01-29-2250/" aria-label="О показе в 22:50"><time datetime="2027-01-29T22:50:00+03:00">22:50</time></a></p>
    <p><a class="venue-link" href="/theatre-of-nations/">Новое Пространство Театра Наций</a><br>Страстной бульвар, 12, стр. 2</p><div class="k-tools"><a class="k-map" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A1%D1%82%D1%80%D0%B0%D1%81%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%2C%2012%2C%20%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%202%2C%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%82%D0%B2%D0%BE%20%D0%A2%D0%B5%D0%B0%D1%82%D1%80%D0%B0%20%D0%9D%D0%B0%D1%86%D0%B8%D0%B9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>На карте</a>
 <button class="k-share" hidden type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg>Поделиться</button><span role="status"></span></div>
   </div>
-  <div class="alertLink"><p>Продажи скоро откроются</p><a class="section-cta notify-cta" href="https://robot-kashtanka-teatr.devotedsnipe8.chatgpt.site/notify" aria-label="Узнать о начале продажи билетов">Узнать о билетах</a></div>
+  <div class="alertLink"><template data-night-sales><p>Продажи скоро откроются</p><a data-night-ticket class="section-cta notify-cta" href="https://robot-kashtanka-teatr.devotedsnipe8.chatgpt.site/notify" aria-label="Узнать о начале продажи билетов">Узнать о билетах</a></template></div>
  </section></div>
 <section class="content ensemble" id="team" aria-labelledby="team-title">
  <div class="portrait">
@@ -348,7 +358,7 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
 <section class="extras" id="backstage" aria-labelledby="backstage-title">
   <img src="./character.webp" width="1260" height="840" alt="" loading="lazy">
   <div><h2 id="backstage-title">За кулисами с Каштанкой</h2>
-  <p>До показа познакомьтесь с Каштанкой, а после расскажите ей, что вам запомнилось.</p>
+  <p data-night-past="Какой момент вам запомнился? Расскажите Каштанке или загляните за кулисы спектакля.">До показа познакомьтесь с Каштанкой, а после расскажите ей, что вам запомнилось.</p>
   <a href="./simulator.html" class="hero-cta">Поговорить с Каштанкой</a>
   <div class="extras-links"><a href="./simulator.html?scene=backstage">История спектакля</a>
   <a href="./simulator.html#chekhov">Библиотека Чехова</a>
@@ -356,7 +366,7 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
 <section class="content" id="history" aria-labelledby="history-title">
       <div class="section-head">
         <h2 id="history-title">О спектакле</h2>
-        <p>Чеховскую Каштанку играет четырёхногий робот с камерой. 29 января, в день рождения писателя, спектакль дважды покажут в Москве.</p></div>
+        <p>Чеховскую Каштанку играет четырёхногий робот с камерой. 29 января, в день рождения писателя, <span data-night-past="спектакль дважды сыграли в Москве.">спектакль дважды покажут в Москве.</span></p></div>
       <div class="stage-layout">
         <figure class="gallery " id="photos">
  <a href="./stage/performance.jpg" aria-label="Увеличить фотографию" class="full-photo"><img src="./stage/performance.jpg" alt="Жорж сидит напротив Каштанки. За ними видны проекции с зелёными рамками" loading="lazy"></a>
@@ -397,6 +407,15 @@ body.kashtanka .theatre h1{font-size:clamp(58px,8vw,115px);margin:clamp(20px,2.1
         </a>
       </div>
     </section>
+<template id="night-record">
+  <article id="neuro-night-2027">
+    <p class="date dateline">29 января 2027 года · Москва</p>
+    <h3>«Нейро-ночь»</h3>
+    <p>В день рождения <a class="k-person" href="/creators/chekhov/">Чехова</a> состоялись два показа спектакля «В учёном обществе».</p>
+    <p><a class="venue-link" href="/theatre-of-nations/">Новое Пространство Театра Наций</a></p>
+    <div class="night-times"><a href="/afisha/2027-01-29-2130/" aria-label="О показе в 21:30"><time datetime="2027-01-29T21:30:00+03:00">21:30</time></a> <a href="/afisha/2027-01-29-2250/" aria-label="О показе в 22:50"><time datetime="2027-01-29T22:50:00+03:00">22:50</time></a></div>
+  </article>
+</template>
 <section class="content playbill" id="playbill" aria-labelledby="playbill-title">
       <div class="route">
         <h2 id="playbill-title">Архив показов</h2>
