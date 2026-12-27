@@ -7,7 +7,7 @@
   const locale = en ? '/en/' : '/';
   const lang = document.querySelector('a[hreflang="'+(en?'ru':'en')+'"]');
   const original = lang && lang.href;
-  const sections = 'top team cast afisha history photos scenes backstage playbill more together works about media stage letter press announcements'.split(' ');
+  const sections = 'top team cast afisha neuro-night-2027 history photos scenes backstage playbill more together works about media stage letter press announcements'.split(' ');
   function preserve() {
     if (!lang) return;
     const target = new URL(original);
@@ -59,7 +59,82 @@
     };
   }
   // The static version stays usable offline and until the first explicit publication.
-  const list=one('.pressList'), historyList=one('#playbill .route');
+  // Only the two 29 January performances expire. Other editor entries stay independent.
+  const night = window.neuroNight;
+  const list = one('.pressList'), historyList = one('#playbill .route');
+  const banner = one('.theatre [data-night-banner]');
+  let otherShows;
+  function isNight(row) {
+    if (/\/afisha\/2027-01-29-(2130|2250)\b/.test(row.url || '')) return true;
+    const date = String(row.date || '');
+    if (/20\d\d/.test(date) && !/2027/.test(date)) return false;
+    const jan29 = /2027[-./]01[-./]29|29[./]01[./]2027|29\s+(?:января|Jan(?:uary)?)|January\s+29/i;
+    const show = /нейро.ноч|neuro[ -]?night|в уч[её]ном обществе|in a learned society|21:30|22:50/i;
+    return jan29.test(date) && show.test(date + ' ' + row.title);
+  }
+  // Keep #afisha useful when the editor publishes a subsequent date.
+  function showArchiveBanner() {
+    banner.hidden = !!otherShows;
+    if (otherShows) {
+      banner.removeAttribute('id');
+      otherShows.id = 'afisha';
+    }
+    for (const a of document.querySelectorAll('header a[href$="#afisha"],footer a[href$="#afisha"]')) {
+      a.textContent = otherShows ? (en ? 'Showtimes' : 'Афиша') : (en ? 'Archive' : 'Архив');
+    }
+  }
+  function archiveNight() {
+    const archiveLabel = en ? 'Performance archive' : 'Архив показов';
+    const details = one('[data-night-show]');
+    document.querySelectorAll('[data-night-past]').forEach(el => {
+      el.textContent = el.dataset.nightPast;
+    });
+    if (details) {
+      document.title = (en ? 'Past performance' : 'Показ прошёл') + ' · ' + document.title;
+      const action = details.querySelector('.actions');
+      const link = document.createElement('a');
+      link.className = 'primary';
+      link.href = locale + '#neuro-night-2027';
+      link.textContent = archiveLabel;
+      const ticket = action.querySelector('[data-night-ticket]');
+      const focused = ticket && document.activeElement === ticket;
+      ticket?.remove();
+      action.prepend(link);
+      if (focused) link.focus({preventScroll:true});
+    }
+    if (!banner) return;
+    const hadFocus = banner.querySelector('.alertLink').contains(document.activeElement);
+    banner.classList.add('night-past');
+    banner.setAttribute('aria-label', en ? 'Past performances' : 'Прошедшие показы');
+    banner.querySelector('.k-tools')?.remove();
+    const jump = document.createElement('a');
+    jump.href = '#neuro-night-2027';
+    jump.textContent = archiveLabel + ' ↓';
+    banner.querySelector('.alertLink').replaceChildren(jump);
+    showArchiveBanner();
+    if (hadFocus) (otherShows?.querySelector('a') || jump).focus({preventScroll:true});
+    addNightToArchive();
+  }
+  function addNightToArchive() {
+    if (!banner || !night.ended() || one('#neuro-night-2027')) return;
+    const article = one('#night-record').content.cloneNode(true);
+    historyList.append(article);
+  }
+  if (night) {
+    // Ticket controls are inert until the deadline has been checked.
+    for (const tpl of document.querySelectorAll('template[data-night-sales]')) {
+      if (night.ended()) tpl.remove();
+      else tpl.replaceWith(tpl.content);
+    }
+    function blockLateSale(e) {
+      if (night.ended() && e.target.closest('[data-night-ticket]')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }
+    for (const type of ['click','auxclick']) document.addEventListener(type, blockLateSale, true);
+    night.onEnd(archiveNight);
+  }
   if(onApp||(!list&&!historyList))return;
   const editor='https://robot-kashtanka-teatr.devotedsnipe8.chatgpt.site';
   const make=(tag,value,cls)=>{
@@ -126,27 +201,36 @@
       if(r.url)el.append(link(r,r.label||(en?'Details':'Подробнее')));
       return el;
     }
-    const future=rows.filter(r=>r.upcoming);
-    const current=future.find(r=>/29 (января|January) 2027/i.test(r.date)&&/нейро.ноч|neuro night/i.test(r.title));
-    const banner=one('#afisha');
-    if(banner) {
-      banner.hidden=!current;
-      if(current?.url&&/^https:\/\//i.test(current.url)){
-        const action=one('.alertLink');
-        const button=link(current,current.label||(en?'Details':'Подробнее'));
-        button.className='section-cta';action.replaceChildren(button);
-      }
-      const others=future.filter(r=>r!==current);
-      if(others.length){
-        const block=make('section','','content playbill');
-        const group=make('div','','route');
-        group.append(make('h2',en?'Upcoming performances':'Ближайшие показы'),...others.map(show));
-        block.append(group);
-        banner.after(block);
-        if(!current){banner.removeAttribute('id');block.id='afisha';}
+    const current = rows.find(r => r.upcoming && isNight(r));
+    const others = rows.filter(r => r.upcoming && !isNight(r));
+    if (banner && others.length) {
+      otherShows = make('section','','content playbill');
+      const group = make('div','','route');
+      group.append(make('h2',en?'Upcoming performances':'Ближайшие показы'),...others.map(show));
+      otherShows.append(group);
+      banner.after(otherShows);
+    }
+    if (banner && night) {
+      if (!night.ended()) {
+        banner.hidden = !current;
+        if (current?.url && /^https:\/\//i.test(current.url)) {
+          const button = link(current,current.label || (en?'Tickets':'Билеты'));
+          button.className = 'section-cta notify-cta';
+          button.dataset.nightTicket = '';
+          banner.querySelector('.alertLink').replaceChildren(button);
+        }
+        if (!current && otherShows) {
+          banner.removeAttribute('id');
+          otherShows.id = 'afisha';
+        }
+      } else {
+        // The editor can reply after the clock switched the page.
+        showArchiveBanner();
       }
     }
-    historyList.replaceChildren(historyList.querySelector('h2'),...rows.filter(r=>!r.upcoming).map(show));
+    const archive = rows.filter(r => !r.upcoming && !isNight(r));
+    historyList.replaceChildren(historyList.querySelector('h2'), ...archive.map(show));
+    if (night) addNightToArchive();
   }
   fetch(editor+locale+'api/published',{credentials:'omit',referrerPolicy:'no-referrer'})
     .then(r=>r.status===200?r.json():null)
