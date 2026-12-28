@@ -70,10 +70,13 @@
     if (/20\d\d/.test(date) && !/2027/.test(date)) return false;
     const jan29 = /2027[-./]01[-./]29|29[./]01[./]2027|29\s+(?:января|Jan(?:uary)?)|January\s+29/i;
     const show = /нейро.ноч|neuro[ -]?night|в уч[её]ном обществе|in a learned society|21:30|22:50/i;
-    return jan29.test(date) && show.test(date + ' ' + row.title);
+    return jan29.test(date) && show.test(date + ' ' + row.title + ' ' + row.summary);
   }
   // Keep #afisha useful when the editor publishes a subsequent date.
   function showArchiveBanner() {
+    one('[data-editor-anchor]')?.remove();
+    banner.id = 'afisha';
+    banner.querySelector('.night-edition')?.remove();
     banner.hidden = !!otherShows;
     if (otherShows) {
       banner.removeAttribute('id');
@@ -135,7 +138,8 @@
     for (const type of ['click','auxclick']) document.addEventListener(type, blockLateSale, true);
     night.onEnd(archiveNight);
   }
-  if(onApp||(!list&&!historyList))return;
+  if (!list && !historyList) return;
+  const language = en ? 'en' : 'ru';
   const editor='https://robot-kashtanka-teatr.devotedsnipe8.chatgpt.site';
   const make=(tag,value,cls)=>{
     const el=document.createElement(tag);
@@ -144,15 +148,16 @@
     return el;
   };
   function link(row,text) {
-    if(!/^https:\/\//i.test(row.url))return document.createTextNode(text);
+    if(!row.url)return document.createTextNode(text);
     const a=make('a',text);
     a.href=row.url;a.rel='noopener noreferrer';a.target='_blank';
     return a;
   }
+  const translations = new Map([...document.querySelectorAll('.pressList article')]
+    .map(el => [el.querySelector('a')?.href, el.dataset.translation]));
   function updatePress(rows) {
-    const translations=new Map([...list.querySelectorAll('article')].map(el=>[el.querySelector('a')?.href||'',el.dataset.translation]));
     const years=new Set();
-    const articles=rows.sort((a,b)=>b.date.localeCompare(a.date)).map(row=>{
+    const articles=rows.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(row=>{
       const card=make('article'),meta=make('div','','meta'),body=make('div'),title=make('h2');
       const [year,month,day]=row.date.split('-');
       const date=month?new Intl.DateTimeFormat(en?'en-GB':'ru-RU',{
@@ -171,114 +176,292 @@
       years.add(year);
       return card;
     });
-    const select=one('#year'),selected=select.value;
+    const select=one('#year'),selected=select.value || new URLSearchParams(location.search).get('year');
     select.replaceChildren(select.options[0],...[...years].map(y=>new Option(y,y)));
     if(years.has(selected))select.value=selected;
     list.replaceChildren(...articles);
     document.dispatchEvent(new Event('press:updated'));
   }
-  function updateGallery(rows) {
-    const gallery=one('#photos');
-    if(!gallery||one('#photo-viewer[open]'))return;
-    const bar=gallery.querySelector('.thumbnails');
-    const images=rows.filter(r=>/^\/(stage\/[\w.-]+|media\/(en\/)?[0-9a-f-]+\.(png|webp|jpg))$/.test(r.src));
-    gallery.hidden=!images.length;
-    if(!images.length)return;
-    bar.replaceChildren(...images.map(r=>{
-      const thumb=make('a'),img=make('img');
-      thumb.href=r.src.startsWith('/stage/')?r.src:editor+(en?'/en':'')+r.src;
-      thumb.dataset.caption=r.caption;
-      img.alt=r.alt;img.loading='lazy';img.src=thumb.href;thumb.append(img);
-      return thumb;
-    }));
-    bar.firstElementChild.addEventListener('click',e=>e.preventDefault(),{once:true});bar.firstElementChild.click();
+
+  // /stage files are bundled at the root of /app/. Upload IDs are immutable.
+  const bundled = /^\/stage\/(?:performance\.jpg|company\.jpg|kashtanka-unitree\.png|georges\.png)$/;
+  const uploaded = /^\/media\/(en\/)?[0-9a-f-]{36}\.(?:jpg|png|webp)$/;
+  function photoURL(src, code) {
+    if (bundled.test(src)) return onApp ? new URL(src.slice(7), location.href).href : src;
+    const match = uploaded.exec(src);
+    if (match && !!match[1] === (code === 'en')) return editor + (code === 'en' ? '/en' : '') + src;
   }
-  function updateEvents(rows){
-    function show(r) {
-      const el=make('article');
-      el.append(make('p',r.date,'date dateline'),make('h3',r.title),make('p',r.summary));
-      window.linkPeople?.(el.lastElementChild);
-      if(r.url)el.append(link(r,r.label||(en?'Details':'Подробнее')));
-      return el;
+
+  const viewer = one('#photo-viewer');
+  let pendingPhotos;
+  viewer?.addEventListener('close', () => {
+    if (pendingPhotos) updateGallery(pendingPhotos);
+  });
+  function updateGallery(rows) {
+    const gallery = one('#photos');
+    if (!gallery) return;
+    if (viewer?.open) { pendingPhotos = rows; return; }
+    pendingPhotos = null;
+    const bar = gallery.querySelector('.thumbnails');
+    const main = gallery.querySelector('.full-photo');
+    const selected = bar.querySelector('[aria-current][data-picked]')?.href;
+    function select(thumb) {
+      gallery.hidden = !thumb;
+      if (!thumb) return;
+      thumb.setAttribute('aria-current','true');
+      main.href = thumb.href;
+      const img = main.querySelector('img');
+      img.referrerPolicy = 'no-referrer';
+      img.alt = thumb.firstChild.alt;
+      img.src = thumb.href;
+      const caption = gallery.querySelector('figcaption');
+      caption.textContent = thumb.dataset.caption;
+      window.linkPeople?.(caption);
     }
-    const current = rows.find(r => r.upcoming && isNight(r));
-    const others = rows.filter(r => r.upcoming && !isNight(r));
+    const thumbs = rows.map(row => {
+      const thumb = make('a'), img = make('img');
+      thumb.href = photoURL(row.src, language);
+      thumb.dataset.caption = row.caption;
+      if (thumb.href === selected) thumb.dataset.picked = '';
+      thumb.addEventListener('click',() => { thumb.dataset.picked = ''; });
+      img.alt = row.alt;
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = () => {
+        if (!bar.contains(thumb)) return;
+        if (onApp && uploaded.test(row.src)) {
+          navigator.serviceWorker?.controller?.postMessage({type:'broken-photo',url:thumb.href});
+        }
+        thumb.remove();
+        if (thumb.hasAttribute('aria-current')) select(bar.firstElementChild);
+      };
+      img.src = thumb.href;
+      thumb.append(img);
+      return thumb;
+    });
+    bar.replaceChildren(...thumbs);
+    select(thumbs.find(t => t.href === selected) || thumbs[0]);
+  }
+
+  const sales = banner?.querySelector('.alertLink').cloneNode(true);
+  const agenda = [...document.querySelectorAll('header a[href$="#afisha"],footer a[href$="#afisha"]')];
+  const labels = agenda.map(a => a.textContent);
+  function updateEvents(rows) {
+    function show(row) {
+      const card = make('article');
+      card.append(make('p',row.date,'date dateline'),make('h3',row.title),make('p',row.summary));
+      window.linkPeople?.(card.lastElementChild);
+      if (row.url) card.append(link(row,row.label || (en ? 'Details' : 'Подробнее')));
+      return card;
+    }
+    const upcoming = rows.filter(r => r.upcoming);
+    const current = upcoming.filter(isNight);
+    const others = upcoming.filter(r => !isNight(r));
+    otherShows?.remove();
+    otherShows = null;
     if (banner && others.length) {
       otherShows = make('section','','content playbill');
       const group = make('div','','route');
-      group.append(make('h2',en?'Upcoming performances':'Ближайшие показы'),...others.map(show));
+      group.append(make('h2',en ? 'Upcoming performances' : 'Ближайшие показы'),...others.map(show));
       otherShows.append(group);
       banner.after(otherShows);
     }
     if (banner && night) {
-      if (!night.ended()) {
-        banner.hidden = !current;
-        if (current?.url && /^https:\/\//i.test(current.url)) {
-          const button = link(current,current.label || (en?'Tickets':'Билеты'));
+      // The deadline wins even when revalidating a saved edition after midnight.
+      if (night.ended()) showArchiveBanner();
+      else {
+        banner.hidden = !current.length;
+        banner.id = current.length ? 'afisha' : '';
+        document.querySelectorAll('[data-editor-anchor]').forEach(el => el.remove());
+        if (!current.length && otherShows) otherShows.id = 'afisha';
+        if (!current.length && !otherShows) {
+          const anchor = make('span');
+          anchor.id = 'afisha';
+          anchor.dataset.editorAnchor = '';
+          historyList.before(anchor);
+        }
+        agenda.forEach((a,i) => {
+          a.textContent = current.length ? labels[i] :
+            others.length ? (en ? 'Showtimes' : 'Афиша') : (en ? 'Archive' : 'Архив');
+        });
+        const alert = banner.querySelector('.alertLink');
+        const buttons = current.filter(r => r.url).map(r => {
+          const button = link(r,r.label || (en ? 'Tickets' : 'Билеты'));
           button.className = 'section-cta notify-cta';
           button.dataset.nightTicket = '';
-          banner.querySelector('.alertLink').replaceChildren(button);
+          return button;
+        });
+        alert.replaceChildren(...(buttons.length ? buttons : sales.cloneNode(true).childNodes));
+        banner.querySelector('.night-edition')?.remove();
+        const info = make('div','','night-edition');
+        for (const r of current) {
+          info.append(make('strong',r.title),make('p',r.date),make('p',r.summary));
         }
-        if (!current && otherShows) {
-          banner.removeAttribute('id');
-          otherShows.id = 'afisha';
-        }
-      } else {
-        // The editor can reply after the clock switched the page.
-        showArchiveBanner();
+        if (current.length) banner.querySelector('.place').append(info);
       }
     }
     const archive = rows.filter(r => !r.upcoming && !isNight(r));
-    historyList.replaceChildren(historyList.querySelector('h2'), ...archive.map(show));
+    historyList.replaceChildren(historyList.querySelector('h2'),...archive.map(show));
     if (night) addNightToArchive();
   }
 
-// Project-owned public data only. Keep static pages as a fallback when offline.
-function applyEditionText(data){
- const base=data.defaults;
- if(!base||!Array.isArray(data.texts))return;
- const q=s=>document.querySelector(s);
- const put=(el,value)=>{if(el&&typeof value==='string')el.textContent=value};
- if(data.description!==base.description){
-  put(q('#more .about-edition')||q('.press-head p')||q('.press-intro p'),data.description);
-  const meta=q('meta[name=description]');if(meta)meta.content=data.description;
- }
- if(!q('#playbill'))return;
- if(data.title!==base.title){put(q('h1'),data.title);document.title=data.title}
- const norm=t=>t.replace(/\s+/g,' ').trim();
- const walk=document.createTreeWalker(q('main')||document.body,NodeFilter.SHOW_TEXT);
- const nodes=[];
- for(let n=walk.nextNode();n;n=walk.nextNode())if(norm(n.data)&&!n.parentElement.closest('script,style,svg,template,dialog,form'))nodes.push(n);
- const used=new Set();
- data.texts.forEach((value,i)=>{
-  const original=base.texts[i];
-  if(typeof value!=='string'||!original)return;
-  const node=nodes.find(n=>!used.has(n)&&norm(n.data)===norm(original));
-  if(node)used.add(node);
-  if(value===original)return;
-  if(node){node.data=node.data.replace(node.data.trim(),value);return}
-  if(i===1&&q('h1+p:not(.directors)')){put(q('h1+p:not(.directors)'),value);return}
-  const block=i<2?q('h1')?.parentElement:i<10?q('#scenes'):i===data.texts.length-1?q('#playbill'):i>=25&&q('#performance')||q('#history');
-  if(block){const p=document.createElement('p');put(p,value);block.append(p)}
- });
- const links=q('#more .sources');
- if(links&&Array.isArray(data.links)){
-  const items=data.links.filter(r=>/^https:\/\//i.test(r.url)).map(r=>{
-   const li=document.createElement('li'),a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';
-   for(const [key,cls] of [['title','source-title'],['outlet','source-type']]){const span=document.createElement('span');span.className=cls;put(span,r[key]);a.append(span)}
-   li.append(a);return li;
-  });
-  links.replaceChildren(...items)
- }
-}
-  fetch(editor+locale+'api/published',{credentials:'omit',referrerPolicy:'no-referrer'})
-    .then(r=>r.status===200?r.json():null)
-    .then(data=>{
-      if(!data)return;
-      applyEditionText(data);
-      if(list&&Array.isArray(data.press))updatePress(data.press);
-      if(historyList&&Array.isArray(data.events))updateEvents(data.events);
-      if(historyList&&Array.isArray(data.photos))updateGallery(data.photos);
-    })
-    .catch(()=>{ /* Keep the last checked static edition if the editor is unavailable. */ });
+  // Field order follows worker/config{,-en}.json. Keep original nodes for rollback,
+  // including links to creators, without replacing the clock-controlled night text.
+  function textSlot(el) {
+    if (!el) return () => {};
+    const original = [...el.childNodes];
+    return value => {
+      if (value == null) el.replaceChildren(...original);
+      else {
+        el.textContent = value;
+        if (el.tagName !== 'A') window.linkPeople?.(el);
+      }
+    };
+  }
+  function extraAfter(selector) {
+    const paragraph = make('p');
+    return value => {
+      if (value == null) { paragraph.remove(); return; }
+      paragraph.textContent = value;
+      window.linkPeople?.(paragraph);
+      one(selector)?.after(paragraph);
+    };
+  }
+  const all = selector => [...document.querySelectorAll(selector)];
+  function creditSlot(el) {
+    const a = el?.querySelector('a');
+    return textSlot(a && a.textContent === el.textContent ? a : el);
+  }
+  const [cast,crew] = all('#cast .roster');
+  const fields = historyList ? [
+    textSlot(one('.coverText .pretitle')), extraAfter('.coverText h1'),
+    textSlot(one('#scenes-title')), extraAfter('#scenes-title'),
+    ...all('#scenes .scene h3, #scenes .scene p').map(textSlot),
+    textSlot(one('.coverText h1')), extraAfter('#history-title'),
+    ...all('#history .stage-copy h3, #history .stage-copy p').map(textSlot),
+    textSlot(one('#cast h3')),
+    ...[...cast?.children || []].map(creditSlot),
+    textSlot(all('#cast h3')[1]),
+    ...[...crew?.children || []].slice(2).map(creditSlot), // Skip the fixed author credit.
+    textSlot(one('#playbill-title'))
+  ] : [];
+  const initialTitle = document.title;
+  const meta = one('meta[name=description]');
+  const initialDescription = meta?.content;
+  const description = one('#more .about-edition') || one('.journalHead > p');
+  const intro = textSlot(description);
+  const pressKit = description?.querySelector('.kit');
+  function applyEditionText(data) {
+    const base = data.defaults;
+    const changed = data.description !== base.description;
+    intro(changed ? data.description : null);
+    if (changed && pressKit) description.append(make('br'),pressKit);
+    if (meta) meta.content = changed ? data.description : initialDescription;
+    if (!historyList) return;
+    const renamed = data.title !== base.title;
+    document.title = renamed ? data.title : initialTitle;
+    fields.forEach((put,i) => {
+      const value = data.texts[i];
+      put(value !== base.texts[i] ? value : i === 10 && renamed ? data.title : null);
+    });
+    const sources = one('#more .sources');
+    if (sources) sources.replaceChildren(...data.links.map(row => {
+      const item = make('li'), a = link(row,'');
+      a.append(make('span',row.title,'source-title'),make('span',row.outlet,'source-type'));
+      item.append(a);
+      return item;
+    }));
+  }
+
+  function https(value) {
+    try {
+      const url = new URL(value);
+      return /^https:\/\//i.test(value) && !url.username && !url.password;
+    } catch { return false; }
+  }
+  // Reject incomplete responses before touching either the DOM or persistent storage.
+  function valid(data, code) {
+    const string = s => typeof s === 'string' && !!s.trim();
+    const texts = d => d && string(d.title) && string(d.description) &&
+      Array.isArray(d.texts) && d.texts.length === 40 && d.texts.every(string);
+    const rows = (key,max,names,check) => Array.isArray(data[key]) &&
+      data[key].length <= max && data[key].every(r => r && !r.hidden &&
+        names.every(name => string(r[name])) && check(r));
+    const optionalURL = r => r.url == null || r.url === '' || (typeof r.url === 'string' && https(r.url));
+    return texts(data) && texts(data.defaults) && Number.isFinite(Date.parse(data.published)) &&
+      rows('events',150,['date','title','summary'],r => (r.upcoming === undefined || typeof r.upcoming === 'boolean') &&
+        (!r.label || typeof r.label === 'string') && optionalURL(r)) &&
+      rows('links',50,['title','outlet','url'],r => https(r.url)) &&
+      rows('photos',70,['src','alt','caption'],r => photoURL(r.src,code)) &&
+      rows('press',400,['date','kind','title','outlet','summary'],r =>
+        /^(19|20)\d\d(-(?:0[1-9]|1[012])(-(?:0[1-9]|[12]\d|3[01]))?)?$/.test(r.date) &&
+        (r.date.length !== 10 || new Date(r.date).toISOString().startsWith(r.date)) && optionalURL(r));
+  }
+
+  const key = code => 'kashtanka:published:v1:' + code;
+  function saved(code) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key(code)));
+      if (valid(data,code)) return data;
+    } catch { /* Storage can be unavailable or corrupt. */ }
+  }
+  let rendered;
+  function render(data) {
+    if (!data) return;
+    if (rendered?.published === data.published) {
+      // A failed thumbnail can be retried after reconnecting without a new publication.
+      if (historyList && all('#photos .thumbnails a').length !== data.photos.length) updateGallery(data.photos);
+      return;
+    }
+    applyEditionText(data);
+    if (list) updatePress(data.press);
+    if (historyList) {
+      updateEvents(data.events);
+      updateGallery(data.photos);
+    }
+    rendered = data;
+  }
+
+  async function refresh(code) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    try {
+      const url = editor + (code === 'en' ? '/en' : '') + '/api/published';
+      const response = await fetch(url, {credentials:'omit',referrerPolicy:'no-referrer',
+        cache:'no-store',redirect:'error',signal:controller.signal});
+      // 204 means no publication yet. Never erase a working edition on failure.
+      if (response.status !== 200) return;
+      const data = await response.json();
+      if (!valid(data,code)) return;
+      const previous = saved(code);
+      const newest = previous && Date.parse(previous.published) > Date.parse(data.published) ? previous : data;
+      if (code === language && !(Date.parse(rendered?.published) > Date.parse(newest.published))) render(newest);
+      if (previous?.published !== newest.published) {
+        try { localStorage.setItem(key(code),JSON.stringify(newest)); } catch { /* Quota or privacy mode. */ }
+      }
+      if (onApp && navigator.serviceWorker) {
+        navigator.serviceWorker.ready.then(reg => reg.active?.postMessage({
+          type:'published-photos',code,urls:newest.photos.filter(r => uploaded.test(r.src)).map(r => photoURL(r.src,code))
+        })).catch(() => {});
+      }
+    } catch { /* Keep the cached or bundled edition. */ }
+    finally { clearTimeout(timer); }
+  }
+  let running = false;
+  async function sync() {
+    if (running || navigator.onLine === false) return;
+    running = true;
+    try {
+      await Promise.all(onApp ? [refresh(language),refresh(en ? 'ru' : 'en')] : [refresh(language)]);
+    } finally { running = false; }
+  }
+  // Deferred gallery, press filters and people links must be ready for a cache hit.
+  document.addEventListener('DOMContentLoaded', () => {
+    render(saved(language));
+    sync();
+    addEventListener('online',sync);
+    addEventListener('pageshow',event => { if (event.persisted) sync(); });
+    document.addEventListener('visibilitychange',() => { if (!document.hidden) sync(); });
+    setInterval(() => { if (!document.hidden && navigator.onLine) sync(); },300000);
+  },{once:true});
 })();
