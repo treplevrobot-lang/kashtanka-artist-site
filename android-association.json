@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /.well-known/assetlinks.json
+---
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ru.kashtankaartist.web",
+      "sha256_cert_fingerprints": [
+        "BD:0D:E0:57:31:36:51:12:EE:87:A1:E8:96:35:24:7E:38:06:DF:91:AA:92:DC:2E:91:D1:5D:9F:6F:F7:33:12"
+      ]
+    }
+  }
+]
