@@ -3308,6 +3308,7 @@ function favs(){
 function about(back){
  panel(C.title,back);sheet.append(node('p','',C.about),node('p','',C.note),node('small','',"Сцены можно играть по сценарию, а для свободного разговора включить ИИ. Нажми на ответ, чтобы узнать его источник. ИИ может ошибаться."),node('p','',"Версия 1.2"),node('small','','Тексты А. П. Чехова по электронным изданиям RusDraCor и RusLit. Шрифт Manrope, SIL OFL 1.1.'))
  row('Архив спектаклей','edit',()=>showArchive(()=>about(back)),'36 источников');
+ const developmentFooter=node('footer','site-credit');developmentFooter.setAttribute('data-orgculture-credit','');developmentFooter.style.cssText='margin:1rem 0 0;font-size:.875rem;line-height:1.55;font-weight:400;letter-spacing:normal;text-transform:none;max-width:100%;overflow-wrap:anywhere;flex-basis:100%;border-top:1px solid currentColor;padding-top:1rem';developmentFooter.append(document.createTextNode('Разработка — '));const developmentLink=node('a','','Организованная Культурность');developmentLink.href='https://orgculture.ru/';developmentLink.target='_blank';developmentLink.rel='noopener noreferrer';developmentLink.style.cssText='color:inherit;display:inline;font-size:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:.18em;white-space:normal';developmentFooter.append(developmentLink);sheet.append(developmentFooter);
 }
 function memory(){
  panel('Память',menu);
@@ -4415,3 +4416,4 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 </body></html>
+

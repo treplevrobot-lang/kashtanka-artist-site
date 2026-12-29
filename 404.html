@@ -18,7 +18,7 @@ main a+a{margin:0 16px;white-space:nowrap;display:inline-block;padding-block:14p
 <div lang="en" id="en" hidden><div class="k-eyebrow">404 · Kashtanka</div><h1>I’ve lost the scent</h1><p>I can’t find this page. Shall we head back to the show or look up the next performance?</p>
 <a class="k-button" href="/en/">About the show</a><a href="/en/#afisha">Showtimes</a></div>
 <img src="/character.webp" alt="">
-</main>
+<footer data-orgculture-footer style="display:block;position:static;grid-column:1/-1;width:100%;max-width:75rem;box-sizing:border-box;margin:1.5rem auto;padding:0 1rem 1rem;background:transparent;color:inherit;border:0"><p class="site-credit" data-orgculture-credit style="margin:1rem 0 0;font-size:.875rem;line-height:1.55;font-weight:400;letter-spacing:normal;text-transform:none;max-width:100%;overflow-wrap:anywhere;flex-basis:100%">Разработка — <a href="https://orgculture.ru/" rel="noopener noreferrer" target="_blank" style="color:inherit;display:inline;font-size:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:.18em;white-space:normal">Организованная Культурность</a></p></footer></main>
 <script>
 function localise(){
  const english=location.hash==='#en'||(location.hash!=='#ru'&&/^\/en(?:\/|$)/.test(location.pathname));
@@ -32,4 +32,5 @@ function localise(){
  link.href=english?'#ru':'#en';link.lang=english?'ru':'en';link.textContent=link.lang.toUpperCase();
 }
 addEventListener('hashchange',localise);localise();
-</script></body></html>
+</script><script data-orgculture-credit-language>(()=>{function update(){const en=document.documentElement.lang.toLowerCase().startsWith('en');for(const el of document.querySelectorAll('[data-orgculture-credit]')){const a=el.querySelector('a');if(!a)continue;el.firstChild.textContent=en?'Developed by ':'Разработка — ';a.textContent=en?'Organized Culturality':'Организованная Культурность';a.href=en?'https://orgculture.ru/en/':'https://orgculture.ru/';}}update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script></body></html>
+
