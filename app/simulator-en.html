@@ -796,7 +796,25 @@ window.neuroNight = (() => {
     }
   };
 })();
-</script></head>
+</script><style>
+/* Keep the greeting in view. Activities open above the chat on demand. */
+#app.welcome #initial .stageStart{margin:16px 0 4px}
+#app.welcome #initial .moreActivities{display:flex;gap:10px;align-items:center;justify-content:center;min-height:44px;font:700 14px/1.3 Manrope,sans-serif;color:var(--accent);padding:9px 0}
+.moreActivities svg{height:18px;width:18px}
+#sheet .tabline{display:flex;gap:16px;justify-content:space-between;border-bottom:1px solid var(--line);padding-top:6px}
+#sheet .tabline button{font-size:clamp(13px,3.7vw,16px);white-space:normal;min-height:44px}
+#sheet .optionsArea button{min-height:48px}
+#sheet .optionsArea .sound-keys{display:contents}
+#sheet .optionsArea .stepTitle{overflow-wrap:anywhere}
+@media(max-height:690px){#app.welcome #initial .stageStart{margin:10px 0 0}#app.welcome .stageStart button{min-height:44px}}
+@media(max-width:355px){#sheet .tabline{gap:6px}}
+@media(max-height:570px) and (max-width:839px){
+ #app.welcome:not(.small) header{height:min(23dvh,126px)}
+ #app.welcome:not(.small) #head h1{font-size:clamp(19px,5dvh,26px)}
+ #app.welcome #tape .text{font-size:15px}
+}
+</style>
+</head>
 <body class="dog"><main id="app" class="welcome">
 <header>
 <div class="photo" aria-hidden="true"></div><a class="return" href="en.html" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><span>Home</span></a>
@@ -1585,7 +1603,7 @@ function render(){
 
  tape.replaceChildren();opts.replaceChildren();app.classList.toggle('welcome',intro());app.classList.toggle('small',!intro());
  store.log.forEach((m,i)=>bubble(m,store.log[i-1]));
- showOptions();repaintVoice();fit();if(!intro())toEnd()
+ showOptions();repaintVoice();fit();if(!intro())toEnd();else tape.scrollTop=0
 }
 const bioSources=[
  ['Дом-музей Чехова · Ялта','https://yalta-museum.ru/ru/biografija-ap-chehova.html'],
@@ -2212,12 +2230,19 @@ function roleButtons(target){
  const play=shortcut(first,'paw',()=>send(first),'first');
  play.insertAdjacentHTML('beforeend',svg('arrow'));
  prompt.append(play,shortcut(meet,'chat',()=>send(meet),'meet'));
+ const more=btn(ui('Игры, Чехов и звуки','Games, Chekhov and sounds'),'plus',()=>activitiesPanel(),'moreActivities');
+ more.setAttribute('aria-haspopup','dialog');
+ target.append(prompt,more)
+}
+function activitiesPanel(){
+ panel(ui('С Каштанкой','With Kashtanka'));
+ const begin=label=>{close();send(label)};
  const tabs=node('div','tabline'),area=node('div','optionsArea');
  tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',ui('Выбрать занятие','Things to do'));
  area.id='activities';area.setAttribute('role','tabpanel');
  const groups=[
-  [ui('Игры','Play'),()=>[shortcut(C.tune,'wave',()=>send(C.tune)),shortcut(C.story,'walk',()=>send(C.story)),shortcut(bot.pick,'cast',()=>send(bot.pick))]],
-  [ui('Чехов','Chekhov'),()=>[shortcut(ui('Собрание сочинений','Collected works'),'book',()=>library()),shortcut(ui('Жизнь Чехова','Chekhov’s life'),'feather',()=>life()),shortcut(bot.play,'stage',()=>send(bot.play)),shortcut(ui('Читать отрывки','Read passages'),'quote',()=>showTexts())]],
+  [ui('Игры','Play'),()=>[shortcut(C.tune,'wave',()=>begin(C.tune)),shortcut(C.story,'walk',()=>begin(C.story)),shortcut(bot.pick,'cast',()=>begin(bot.pick))]],
+  [ui('Чехов','Chekhov'),()=>[shortcut(ui('Собрание сочинений','Collected works'),'book',()=>library(activitiesPanel)),shortcut(ui('Жизнь Чехова','Chekhov’s life'),'feather',()=>life(activitiesPanel)),shortcut(bot.play,'stage',()=>begin(bot.play)),shortcut(ui('Читать отрывки','Read passages'),'quote',()=>showTexts(activitiesPanel))]],
   [ui('Звуки сцены','Stage sounds'),()=>[soundKeys()]]
  ];
  function pick(i){
@@ -2227,7 +2252,7 @@ function roleButtons(target){
   area.setAttribute('aria-labelledby','activity-'+i);
   area.className='optionsArea group'+i;
   area.replaceChildren(...groups[i][1]());
-  if(tape.scrollHeight>tape.clientHeight&&tabs.getBoundingClientRect().top>tape.getBoundingClientRect().top)tape.scrollTop+=Math.min(tape.scrollHeight-tape.scrollTop-tape.clientHeight,Math.max(0,tabs.getBoundingClientRect().top-tape.getBoundingClientRect().top-8))
+  sheet.scrollTop=0;
  }
  groups.forEach(([label],i)=>{
   const button=btn(label,'',()=>pick(i));
@@ -2238,7 +2263,13 @@ function roleButtons(target){
   };
   tabs.append(button)
  });
- pick(0);target.append(prompt,tabs,area)
+ sheet.append(tabs,area);pick(0);
+ sheet.onkeydown=e=>{
+  if(e.key!=='Tab' || !sheet.contains(tabs))return;
+  const items=Array.from(sheet.querySelectorAll('button:not([disabled]):not([tabindex="-1"]),a[href]'));
+  if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus()}
+  else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus()}
+ }
 }
 function soundKeys(){
  const t=(ru,en)=>true?en:ru;
@@ -2486,7 +2517,7 @@ async function send(t,typed=false,choice=null){
   if(store.voice){if(result.take)speakTake(result.take);else readAloud(result.excerpt||result.text)}
  },response.ai||matchMedia('(prefers-reduced-motion: reduce)').matches?15:Math.min(800,290+response.text.length*2))
 }
-function close(){if(sheet.querySelector(".page-lines,select"))hush();sheet.classList.remove('reading');id('veil').classList.remove('open');sheet.replaceChildren();backAction=null}
+function close(){const returning=sheet.querySelector('#activities');if(sheet.querySelector(".page-lines,select"))hush();sheet.classList.remove('reading');id('veil').classList.remove('open');sheet.replaceChildren();backAction=null;if(returning)document.querySelector('.moreActivities')?.focus({preventScroll:true})}
 let backAction;
 function panel(title,back){sheet.classList.remove('reading');
  input.blur();backAction=back;sheet.replaceChildren();
@@ -2560,6 +2591,7 @@ function menu(){
  group('Спектакль «В учёном обществе»','In a Learned Society');
  row(ui('29 января · Москва','29 January · Moscow'),'stage',()=>location.assign(neuroNight.ended()?archivePath:showPath),'21:30 / 22:50','nightSlot');
  if(neuroNight.ended())archiveMenu();
+ row(ui('Программка','Programme'),'book',()=>location.assign('en-programme.html'));
  row(ui('Команда спектакля','Cast and crew'),'person',()=>location.assign('en.html#team'));
  group('Диалог','Conversation');dialogue.menu();
  row("Favourites",'bookmark',favs,String(store.favs.length));row("Memory",'person',memory,store.state.name);

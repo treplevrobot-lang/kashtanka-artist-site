@@ -19,6 +19,7 @@
     const section = visible.at(-1)?.id || (sections.includes(id) && document.getElementById(id) ? id : '');
     target.hash = section;
     if (one('.pressList')) {
+      if (/^#(?:saved|read=[a-z0-9.]{1,1400})$/.test(location.hash)) target.hash = location.hash;
       for (const key of ['q','year']) {
         const value = one('#'+key)?.value;
         if (value) target.searchParams.set(key,value);
@@ -170,6 +171,7 @@
       title.append(headline);
       body.append(make('p',row.outlet,'outlet'),title,make('p',row.summary));
       card.dataset.translation=translations.get(headline.href||'')||'';
+      if (!row.url && row.date==='2023-10-24' && /territory|территори/i.test(row.title)) card.dataset.pressKey='kids2023';
       card.dataset.year=year;card.dataset.kind=row.kind;
       window.linkPeople?.(body.lastElementChild);
       card.append(meta,body);

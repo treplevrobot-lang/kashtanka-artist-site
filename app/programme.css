@@ -1,0 +1,115 @@
+/* A single spread at a time. The headings and links also work without JS. */
+.programme {padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.programme main {position:relative;overflow-wrap:anywhere;min-height:66vh}
+.programme [hidden] {display:none!important}
+.programme .k-bar {border-bottom:0;padding-block:18px}
+.programme .k-bar a {min-height:44px;display:inline-flex;align-items:center}
+.folio,.turn,.choose,.switch,.tools-row,.times,.folio summary,.turn a,.tools-row a,.remember,.choose button,.switch button,.fold summary{display:flex;align-items:center}
+.folio,.turn,.fold summary,.folio summary{justify-content:space-between;gap:12px}
+.programme .folio{position:relative;border-block:1px solid var(--k-rule);padding:8px 0}
+.programme .folio h1{font-size:1.1rem;line-height:1.3;letter-spacing:-.02em;margin:0}
+.programme summary,.programme button,.times label{font:700 .94rem/1.3 var(--k-font);color:inherit;cursor:pointer;min-height:44px}
+.programme summary{list-style:none}
+.programme summary::-webkit-details-marker{display:none}
+.programme button{background:transparent;border:0;padding:10px 15px}
+.programme button:disabled{opacity:.5;cursor:default}
+.folio summary,.programme .turn a,.programme .tools-row a,.programme .remember,.programme .credits a,.programme .fold a,.programme .location a,.programme #feedback,.programme .clear{color:var(--k-peach);font-weight:700}
+.folio summary span,.fold summary:after{font-size:1.25rem;line-height:1}
+.folio details[open] summary span,.fold[open] summary:after{transform:rotate(45deg)}
+.folio nav{position:absolute;top:calc(100% + 6px);right:0;z-index:3;width:min(100%,410px);padding:6px 20px;background:var(--k-raised);border:1px solid var(--k-rule);border-radius:20px;box-shadow:0 16px 48px #11080680}
+.programme .folio nav a{display:flex;gap:20px;align-items:center;text-decoration:none;font-size:1rem;padding:14px 2px;min-height:48px}
+.folio nav a+a{border-top:1px solid var(--k-rule)}
+.programme .folio nav a:is([aria-current],:hover),.programme .k-eyebrow,.programme .dateline{color:var(--k-peach)}
+.programme section[data-chapter]{border:0;padding:clamp(26px,3vw,44px) 0 24px}
+.programme section .k-eyebrow{font-size:.78rem;letter-spacing:.09em;margin-bottom:12px}
+.programme section h2{font-size:clamp(2.1rem,5vw,4.7rem);margin-bottom:clamp(22px,2.8vw,40px)}
+.programme section h2:focus{outline:0}
+.programme h3,.programme blockquote{font-weight:700;font-size:clamp(1.5rem,2.8vw,2.5rem);line-height:1.14;letter-spacing:-.04em;margin:.4em 0;text-wrap:pretty}
+.programme blockquote{white-space:pre-line;margin:.48em 0 1.2em}
+.programme p{line-height:1.56;margin:12px 0;text-wrap:pretty}
+.programme small,.programme figcaption,.programme .fine,.programme .credits,.programme .dateline,.programme .turn a{font-size:.875rem;line-height:1.5;letter-spacing:0}
+.programme small,.programme figcaption,.programme .fine{color:var(--k-soft)}
+.programme figure{margin:0;min-width:0}
+.programme figcaption{padding:10px 0 0}
+.programme figure img,.programme canvas{display:block;width:100%;height:auto;border-radius:var(--k-radius);object-fit:cover}
+.vision,.split{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);gap:clamp(24px,4.4vw,70px);align-items:center}
+.vision>div,.split>div{min-width:0}
+.vision .stage-photo{border-radius:var(--k-radius);overflow:hidden;position:relative;aspect-ratio:1.5;background:#120c0c}
+.vision .stage-photo img{width:100%;height:100%;transform-origin:72% 33%;transition:transform .65s cubic-bezier(.19,1,.22,1);border-radius:0}
+.vision .stage-photo.closeup img{transform:scale(2.70) translate(-2%,-1.5%)}
+.vision .switch{margin-bottom:clamp(18px,2vw,32px);background:#150f0f;padding:4px;border-radius:28px;max-width:max-content}
+.vision .switch button{border-radius:26px;justify-content:center;padding:10px clamp(10px,1.3vw,24px);min-width:0}
+.programme main button[aria-pressed=true]{background:var(--k-peach);color:var(--k-night);border-color:var(--k-peach)}
+.vision .credits{border-top:1px solid var(--k-rule);margin:24px 0 0;padding-top:18px}
+.choose,.tools-row,.times{gap:8px;flex-wrap:wrap}
+.choose{margin:0 0 24px}
+.choose button,.times label{border-radius:28px;border:1px solid var(--k-rule);justify-content:center;min-width:58px}
+.choose button:hover,.times label:hover,.switch button:hover{background:#ffffff12}
+.programme .split figure img{aspect-ratio:1.5;object-fit:contain;background:#150f0f}
+.programme .poster-art img{aspect-ratio:auto;max-height:480px}
+.programme .tools-row,.programme .reading{gap:8px 24px;margin-top:18px}
+.programme .tools-row a,.programme .remember{gap:6px;min-height:44px;font-size:.96rem}
+.programme .tools-row a:hover,.programme .remember:hover,.programme .turn a:hover{color:var(--k-text)}
+.programme .fold,.programme .reading{margin-top:28px;padding-top:14px;border-top:1px solid var(--k-rule)}
+.fold summary{font-size:1.12rem}
+.fold summary:after{content:'＋';color:var(--k-peach)}
+.fold dl{display:grid;grid-template-columns:1fr 1.4fr;gap:0;margin:12px 0}
+.fold dt,.fold dd{margin:0;padding:12px 0;border-top:1px solid var(--k-rule)}
+.fold dt{color:var(--k-soft)}
+.visit,.postcard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.visit fieldset{border:none;min-width:0;margin:12px 0 0;padding:0}
+.visit legend,.field{font:700 .9rem/1.5 var(--k-font);color:var(--k-soft)}
+.times{margin-top:8px}
+.times label{flex:1;display:flex;align-items:center;gap:9px;padding:12px;font-size:1.08rem}
+.times label:has(:checked){border-color:var(--k-peach);background:#ffb59e12}
+.times input{accent-color:var(--k-peach);width:18px;height:18px;margin:0}
+.times label:has(:disabled){opacity:.48;cursor:default}
+.programme .location{margin-top:22px;border-top:1px solid var(--k-rule);padding-top:20px}
+.field{display:block;min-width:0;margin:16px 0}
+.field input,.field textarea,.field select{background:var(--k-raised);width:100%;max-width:100%;min-width:0;font:400 1rem/1.45 var(--k-font);padding:12px 14px;border:1px solid var(--k-rule);border-radius:12px;display:block;margin-top:7px;color:var(--k-text)}
+.field textarea{resize:vertical}
+.field ::placeholder{color:#d3b9af}
+.postcard figure{max-width:470px;margin:0 auto;width:100%}
+.postcard canvas{aspect-ratio:4/5;background:var(--k-raised)}
+.programme .turn{padding:15px 0 26px;border-top:1px solid var(--k-rule)}
+.programme .turn a{display:flex;align-items:center;min-height:48px;gap:12px;text-decoration:none;font-size:1rem}
+.programme #prev{color:var(--k-soft)}
+#next{text-align:right;justify-content:flex-end}
+.turn .arrow{font-size:1.4rem;flex-shrink:0}
+@media(max-width:820px){
+ .vision,.split{grid-template-columns:minmax(0,1fr);gap:18px}
+ .programme figure{--k-radius:18px}
+ .programme .k-bar{padding-block:10px}
+ .programme .folio{padding-block:3px}
+ .vision .switch{margin-bottom:18px}
+ .vision .credits{margin-top:14px;padding-top:12px}
+ .programme .visit>figure{order:2}
+ .programme .postcard figure{max-width:320px}
+ .programme .postcard h3{margin-top:0}
+ .programme .split .poster-art img{max-height:380px}
+ .programme .turn a{font-size:.9rem}
+ .choose{gap:6px;margin-bottom:18px}
+ .choose button{flex:1;padding:10px 12px;white-space:nowrap}
+ .programme .fold dl{display:block}
+ .programme .fold dt{padding-bottom:4px}
+ .programme .fold dd{border-top:0;padding-top:0}
+}
+@media(max-width:500px){
+ .programme .k-bar,.programme .folio h1{font-size:.98rem}
+ .programme .k-logo{gap:8px}
+ .programme .k-logo img{width:34px;height:34px}
+ .programme .folio summary{font-size:.875rem;gap:6px}
+ .programme section h2{font-size:clamp(2rem,9vw,2.7rem)}
+ .vision .switch{width:100%;max-width:none}
+ .vision .switch button{flex:auto;font-size:.875rem}
+ .programme .turn{gap:18px}
+ .turn #prev span:not(.arrow){display:none}
+ .programme .turn #prev{min-width:44px}
+ .programme .postcard figure{max-width:224px}
+ .programme .postcard .tools-row{gap:6px}
+ .programme main .k-button{font-size:.94rem}
+ .programme .choose button{min-width:0;font-size:.87rem;padding:10px}
+ .programme .choose button[aria-pressed]{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.vision .stage-photo img{transition:none}}
+@media print{.programme .folio,.programme .turn,.programme .k-footer,.programme button,.programme .plan{display:none}.programme,.programme main *{background:white!important;color:black!important}.programme main{min-height:0}.programme .split{display:block}.programme figure img{max-height:35vh;object-fit:contain!important}.programme .fold dl{display:grid}.programme .fold{break-before:page}}
