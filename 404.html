@@ -32,5 +32,5 @@ function localise(){
  link.href=english?'#ru':'#en';link.lang=english?'ru':'en';link.textContent=link.lang.toUpperCase();
 }
 addEventListener('hashchange',localise);localise();
-</script></body></html>
+</script><script data-orgculture-credit-language>(()=>{function update(){const en=document.documentElement.lang.toLowerCase().startsWith('en');for(const el of document.querySelectorAll('[data-orgculture-credit]')){const a=el.querySelector('a');if(!a)continue;el.firstChild.textContent=en?'Developed by ':'Разработка — ';a.textContent=en?'Organized Culturality':'Организованная Культурность';a.href=en?'https://orgculture.ru/en/':'https://orgculture.ru/';}}update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script></body></html>
 
