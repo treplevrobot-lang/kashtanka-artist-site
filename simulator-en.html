@@ -2417,6 +2417,7 @@ function favs(){
 function about(back){
  panel(C.title,back);sheet.append(node('p','',C.about),node('p','',C.note),node('small','',"Play scripted scenes or turn on AI for an improvised conversation. Tap a reply to see its source. AI replies may contain mistakes."),node('p','',"Version 1.2"),node('small','',"Texts by Anton Chekhov from the RusDraCor and RusLit digital editions, translated into English for these sites. Manrope font, SIL OFL 1.1."))
  row("Performance archive",'edit',()=>showArchive(()=>about(back)),"36 sources");
+ const developmentFooter=node('footer','site-credit');developmentFooter.setAttribute('data-orgculture-credit','');developmentFooter.style.cssText='margin:1rem 0 0;font-size:.875rem;line-height:1.55;font-weight:400;letter-spacing:normal;text-transform:none;max-width:100%;overflow-wrap:anywhere;flex-basis:100%;border-top:1px solid currentColor;padding-top:1rem';developmentFooter.append(document.createTextNode('Developed by '));const developmentLink=node('a','','Organized Culturality');developmentLink.href='https://orgculture.ru/en/';developmentLink.target='_blank';developmentLink.rel='noopener noreferrer';developmentLink.style.cssText='color:inherit;display:inline;font-size:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:.18em;white-space:normal';developmentFooter.append(developmentLink);sheet.append(developmentFooter);
 }
 function memory(){
  panel("Memory",menu);
@@ -2742,3 +2743,4 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 </body></html>
+
