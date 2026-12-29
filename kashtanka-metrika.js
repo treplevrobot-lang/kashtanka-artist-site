@@ -6,7 +6,7 @@
   const expiry = 180 * 86400000;
   const path = location.pathname;
   const chat = /^\/simulator(?:-en)?\.html$/.test(path);
-  const policy = /^\/(?:en\/)?privacy\/(?:metrika\/)?$/.test(path);
+  const policy = /^\/(?:en\/)?privacy\/(?:metrika\/)?$/.test(path) || /^\/(?:en\/)?programme\/$/.test(path);
   const regular = /^\/(?:en\/)?(?:press\/|creators\/(?:[a-z-]+\/)?|afisha\/\d{4}-\d{2}-\d{2}-\d{4}\/)?$/.test(path);
   const en = document.documentElement.lang === 'en';
   const translate = (ru, english) => en ? english : ru;
@@ -21,37 +21,68 @@
   }
   if (location.origin !== site || (!chat && !policy && !regular) || inApp()) return;
 
-  function readChoice() {
+  function readConsent() {
     try {
       const record = JSON.parse(localStorage.getItem(key));
-      if (record && record.until > Date.now() && ['yes', 'no'].includes(record.choice)) return record.choice;
+      if (record && Number.isFinite(record.until) && record.until > Date.now() && ['yes', 'no'].includes(record.choice)) return record;
     } catch { /* Analytics stays off if the browser denies storage. */ }
-    return '';
+    return null;
   }
+  const readChoice = () => readConsent()?.choice || '';
   const protectedBrowser = () => navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1';
   const allowed = () => !policy && !inApp() && !protectedBrowser() && readChoice() === 'yes';
   let started = false;
   let frame = null;
-  let counterWindow = null;
+  let port = null;
   let waiting = [];
-  let teamObserved, teamTimer;
+  let expiryTimer, teamObserved, teamTimer;
   const seen = new Set();
+  const chatGoals = new Set(['chat_start', 'ticket_notify', 'team_view']);
 
   function goal(name, done) {
-    if (!started || !allowed()) return;
+    if (!started || !allowed() || (chat && !chatGoals.has(name))) return;
     if (name !== 'ticket_notify') {
       if (seen.has(name)) return;
       seen.add(name);
     }
-    if (!counterWindow) {
+    if (!chat) {
+      window.ym(id, 'reachGoal', name, {}, done);
+    } else if (port) {
+      port.postMessage(name);
+    } else if (waiting.length < 32) {
       waiting.push(name);
-      return;
     }
-    counterWindow.ym(id, 'reachGoal', name, {}, done);
   }
 
-  function install(w) {
-    if (!started || !allowed()) return;
+  // A sandboxed frame has an opaque origin. Bind its one-time offer to
+  // this exact window and keep all further traffic on the transferred port.
+  function connect(event) {
+    if (!event.isTrusted || !frame || !frame.isConnected || port ||
+        event.source !== frame.contentWindow || event.origin !== 'null' ||
+        event.data !== 'kashtanka:metrics-ready:v2' || event.ports.length !== 1 ||
+        !started || !allowed()) return;
+    window.removeEventListener('message', connect);
+    const channel = port = event.ports[0];
+    channel.postMessage(path === '/simulator-en.html' ? 'en' : 'ru');
+    for (const name of waiting) channel.postMessage(name);
+    waiting = [];
+  }
+
+  function installChat() {
+    frame = document.createElement('iframe');
+    frame.hidden = true;
+    frame.setAttribute('aria-hidden', 'true');
+    frame.tabIndex = -1;
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.setAttribute('allow', "microphone 'none'; camera 'none'; geolocation 'none'");
+    frame.referrerPolicy = 'no-referrer';
+    frame.src = '/metrika-frame.html';
+    window.addEventListener('message', connect);
+    document.body.append(frame);
+  }
+
+  function installPage() {
+    if (chat || !started || !allowed()) return;
     const url = site + path;
     let source = '';
     try {
@@ -60,43 +91,37 @@
     } catch { /* Direct visit */ }
 
     // No query strings, URL fragments, form data, visitor IDs or chat content.
-    const tag = w.document.createElement('script');
+    const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
     tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
-    w.ym = w.ym || function () { (w.ym.a = w.ym.a || []).push(arguments); };
-    w.ym.l = Date.now();
-    w.ym(id, 'init', {
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    window.ym(id, 'init', {
       ssr: true, url, referrer: source, defer: true, webvisor: false, clickmap: false,
       trackLinks: false, trackHash: false, ecommerce: false, disableYtm: true,
       sendTitle: false, accurateTrackBounce: true
     });
-    w.ym(id, 'hit', url, {title: document.title, referer: source});
-    counterWindow = w;
-    for (const name of waiting) w.ym(id, 'reachGoal', name);
-    waiting = [];
-    w.document.head.append(tag);
+    window.ym(id, 'hit', url, {title: document.title, referer: source});
+    document.head.append(tag);
+  }
+
+  function checkExpiry() {
+    clearTimeout(expiryTimer);
+    const record = readConsent();
+    if (!started) return;
+    if (!record || !allowed()) { stop(); return; }
+    expiryTimer = setTimeout(checkExpiry, Math.min(record.until - Date.now(), 86400000));
   }
 
   function start() {
     if (started || !allowed() || document.visibilityState !== 'visible') return;
     started = true;
-    if (chat) {
-      // Keep the third-party library out of the document containing messages.
-      frame = document.createElement('iframe');
-      frame.hidden = true;
-      frame.setAttribute('aria-hidden', 'true');
-      frame.tabIndex = -1;
-      frame.referrerPolicy = 'no-referrer';
-      frame.src = '/metrika-frame.html';
-      frame.addEventListener('load', () => {
-        if (!frame || !allowed() || !frame.contentDocument?.querySelector('meta[name="kashtanka-frame"]')) return;
-        install(frame.contentWindow);
-      }, {once: true});
-      document.body.append(frame);
-    } else {
-      install(window);
-    }
+    checkExpiry();
+    if (!started) return;
+    if (chat) installChat();
+    else installPage();
+
     if (path.includes('/afisha/')) goal('show_view');
     if (path.includes('/creators/') || location.hash === '#team') goal('team_view');
     const team = document.getElementById('team');
@@ -116,12 +141,16 @@
     started = false;
     clearTimeout(teamTimer);
     teamObserved?.disconnect();
-    if (counterWindow) {
-      counterWindow['disableYaCounter' + id] = true;
-      if (Array.isArray(counterWindow.ym?.a)) counterWindow.ym.a.length = 0;
+    clearTimeout(expiryTimer);
+    window.removeEventListener('message', connect);
+    if (!chat) {
+      window['disableYaCounter' + id] = true;
+      if (Array.isArray(window.ym?.a)) window.ym.a.length = 0;
     }
+    for (const name of waiting) seen.delete(name);
     waiting = [];
-    counterWindow = null;
+    port?.close();
+    port = null;
     frame?.remove();
     frame = null;
     // Unload a running top-level tag. The conversation never needs to be reloaded.
@@ -227,7 +256,8 @@
 
   function sync() {
     if (readChoice() || inApp() || protectedBrowser()) panel.close();
-    if (allowed()) start();
+    if (started && allowed()) checkExpiry();
+    else if (allowed()) start();
     else stop();
   }
   window.addEventListener('storage', e => { if (e.key === key || !e.key) sync(); });
