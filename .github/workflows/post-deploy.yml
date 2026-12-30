@@ -49,6 +49,7 @@ jobs:
                     "/landing.css",
                     "/edition.css",
                     "/masthead.js",
+                    "/theatre-reader.js",
                     "/character.webp",
                     "/gallery.js"
                   ],
@@ -87,6 +88,8 @@ jobs:
 
           REDIRECTS = {301, 302, 303, 307, 308}
           LIMIT = 100
+          # Four redirect probes, sitemap and the missing-page check are separate from page assets.
+          REQUEST_LIMIT = LIMIT + 6
           WARN_DAYS = 14
           TIMEOUT = 12
           MIME = {
@@ -313,7 +316,7 @@ jobs:
 
               def get(self, url):
                   if url not in self.cache:
-                      require(len(self.cache) < LIMIT, "превышен лимит адресов")
+                      require(len(self.cache) < REQUEST_LIMIT, "превышен лимит адресов")
                       self.cache[url] = fetch(url)
                   return self.cache[url]
 
