@@ -57,7 +57,7 @@
   ],
   "replies": {
     "assistant": ["{konstantin} — наш помощник режиссёра (Ангел сцены). Он помогает мне вовремя выйти на сцену.", "{konstantin} is our assistant director (Stage Angel). He helps me make my entrance on cue."],
-    "sound": ["На «Нейро-ночи» за звук отвечает {daniil}. Послушай на спектакле, как стучат мои лапы.", "{daniil} is in charge of sound at Neuro Night. Listen for the tap of my paws during the show."],
+    "sound": ["На «Нейро-ночи» звук ведёт {daniil}. Он работал саунд-дизайнером над «Отелло» в Казани и «Капитанской дочкой» в Москве. А на нашем спектакле прислушайся, как стучат мои лапы.", "{daniil} runs sound at Neuro Night. He designed the sound for Othello in Kazan and The Captain’s Daughter in Moscow. Listen for the tap of my paws during our show."],
     "lighting": ["Свет для нашего спектакля придумала {efremova}. Сначала в темноте слышны только мои шаги.", "{efremova} designed the lighting for our show. At first, all you hear in the dark is the sound of my paws."],
     "production": ["В Москве наш продюсер — {anastasia}.", "{anastasia} produces our show in Moscow."],
     "more": ["{kamila} помогает зрителям увидеть сцену моими глазами. За свет отвечает {efremova}, а за звук на «Нейро-ночи» — {daniil}. Наш помощник режиссёра (Ангел сцены) — {konstantin}.", "{kamila} helps you see the stage through my eyes. {efremova} is in charge of lighting and {daniil} handles sound at Neuro Night. Our assistant director (Stage Angel) is {konstantin}."],
